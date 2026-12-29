@@ -294,12 +294,14 @@
     }
   }
 
-  /* ---------- Reading progress hairline ---------- */
+  /* ---------- Reading progress hairline & frosted header ---------- */
   const progressBar = $('#scrollBar');
+  const siteHeader = $('.site-header');
   let progressQueued = false;
 
   function updateProgress() {
     progressQueued = false;
+    if (siteHeader) siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
     if (!progressBar) return;
     const doc = document.documentElement;
     const max = doc.scrollHeight - window.innerHeight;

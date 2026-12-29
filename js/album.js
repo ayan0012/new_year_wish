@@ -22,7 +22,9 @@
   if (!book || !stage || !prevBtn || !nextBtn || !counterEl) return;
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const spreadQuery = window.matchMedia('(min-width: 760px)');
+  // Wide enough AND tall enough: tablets and desktops get the two-page spread,
+  // phones (including landscape phones) get the single-page book.
+  const spreadQuery = window.matchMedia('(min-width: 760px) and (min-height: 520px)');
 
   const MAX_PHOTOS = 10;
   const FALLBACK_PHOTO = 'assets/us-placeholder.svg';

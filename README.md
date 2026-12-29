@@ -48,7 +48,7 @@ The book is built from `album.photos` in `js/config.js`. There are two easy ways
 
 The **cover wording** (`coverKicker`, `coverTitle`, `coverSubtitle`) and the **closing page** (`closingTitle`, `closingText`) are the other fields in `album` — rename them to anything you like.
 
-**How the pages work.** The book opens on its cover, then shows photo 1 and onward, and ends on the closing page. On wide screens you see a two-page spread; on phones it becomes a single page at a time. When the number of photos is odd, a little *“to be continued…”* page is slipped in automatically so the closing page always lands on the back of the last leaf. If a photo ever fails to load, it becomes the illustrated placeholder (`assets/us-placeholder.svg`) instead of a broken image.
+**How the pages work.** The book opens on its cover, then shows photo 1 and onward, and ends on the closing page. On tablets and desktops (viewports at least 760 × 520 px) you see a two-page spread; on phones — portrait or landscape — it becomes a single page at a time. When the number of photos is odd, a little *“to be continued…”* page is slipped in automatically so the closing page always lands on the back of the last leaf. If a photo ever fails to load, it becomes the illustrated placeholder (`assets/us-placeholder.svg`) instead of a broken image.
 
 **Turning pages:** use the round arrow buttons, click/tap the left or right half of the book, drag/swipe sideways, or focus the album and press **← / →** (plus **Home** / **End** to jump to the cover or the closing page). Every turn sets off a little firework in the sky. The counter and a screen-reader status line keep track of where you are.
 
@@ -131,7 +131,7 @@ GitHub Pages republishes automatically in about a minute. If you still see the o
 
 ### Sharing it
 
-Send the link on New Year's Eve and add a little message of your own. On phones it opens as a single, smooth vertical story, with the chapters in a pill bar at the bottom. (Tip: you can also share a direct link to a chapter, e.g. `…/new-year-love/#moment` or `…/new-year-love/#letter`.)
+Send the link on New Year's Eve and add a little message of your own. On phones held upright it opens as a single, smooth vertical story, with the chapters in a pill bar at the bottom; turn the phone sideways and it rearranges itself into a compact landscape layout with the navigation along the top. On a computer or tablet it fills the screen with the full top navigation and the two-page album spread. (Tip: you can also share a direct link to a chapter, e.g. `…/new-year-love/#moment` or `…/new-year-love/#letter`.)
 
 ---
 
@@ -143,7 +143,7 @@ Send the link on New Year's Eve and add a little message of your own. On phones 
 | `css/styles.css` | The whole look: night sky, gold frame, the turnable album, paper letter, animations, responsive and reduced-motion styles. |
 | `css/fonts.css` | The three typefaces, embedded in the stylesheet so they load everywhere (including double-clicked files). |
 | `js/config.js` | **Your names, year, album photos and optional wording — edit this one.** |
-| `js/main.js` | Applies the config, glowing letter-by-letter title, shooting stars and golden motes, pointer parallax, reveal animations, chapter navigation, volleys and reading progress. |
+| `js/main.js` | Applies the config, glowing letter-by-letter title, shooting stars and golden motes, pointer parallax, reveal animations, chapter navigation, volleys, reading progress and the frosted header that fades in once you scroll. |
 | `js/album.js` | Builds the photo album from `config.js` and handles page turns (buttons, taps, swipes, keyboard), counter/status text and layout changes. |
 | `js/fireworks.js` | Canvas fireworks: peonies, chrysanthemums, willows, rings, hearts, kamuro, palms, crossettes, pinwheels, strobes and double rings, plus rising shell volleys, tap-to-launch, page-turn blooms and cursor sparkles. |
 | `js/music.js` | A soft music-box waltz generated live with the Web Audio API — no audio files. |
@@ -152,6 +152,16 @@ Send the link on New Year's Eve and add a little message of your own. On phones 
 | `assets/us.jpg` | Zero-photo fallback used only if `album.photos` is left completely empty. |
 | `assets/fonts/` | The original WOFF2 files for Cormorant Garamond, Great Vibes and Montserrat (already embedded in `css/fonts.css`; kept here for reference). |
 | `.nojekyll` | Tells GitHub Pages to serve the files as-is. |
+
+### Mobile & desktop
+
+The site is one responsive page — there is nothing to rebuild or maintain twice:
+
+- **Desktop & laptop (e.g. 1280×720, 1440×900, 1920×1080):** three chapters that each fit one screen, navigation in the top header, the album as a two-page spread, and the letter beside its introduction. When the page scrolls, a frosted bar fades in behind the header so passing text stays readable. Shorter windows (e.g. 1024×600 or 1366×640) automatically tighten the header, hero and album so the chapters still fit.
+- **Tablet (e.g. 768×1024, 820×1180, 1024×768):** the same spread album and a single-column, centred letter; the chapter switcher floats at the bottom on tablets up to 860 px wide, while wider tablets keep the top navigation. Smaller or squarer windows in that range (e.g. 600×800, 768×700, 800×600) shrink the hero and the book just enough that every button stays clear of the floating switcher.
+- **Phone, held upright (e.g. 430×932 down to 320×568):** the album turns one page at a time and the three chapters sit in a frosted pill bar at the bottom. The hero and album tighten automatically on shorter screens so the buttons always stay above the switcher, and every button, link and switcher tab has a comfortable touch target (44 px on the switcher and header controls).
+- **Phone, held sideways (e.g. 932×430, 844×390, 667×375, 568×320):** the floating switcher is replaced by a slim top navigation, the wish is compact enough to fit one screen, and the album chapter becomes a two-column layout — the book on the left, the title, note and button on the right — so it fits without scrolling. The letter simply scrolls.
+- The album switches between spread and single-page mode whenever the viewport crosses 760 px wide **and** 520 px tall (for example, rotating a phone or resizing a desktop window), and it keeps your place on the same photo.
 
 ### Little details worth knowing
 

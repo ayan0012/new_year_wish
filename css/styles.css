@@ -420,12 +420,30 @@ body[data-chapter="letter"] #fireworks {
   background: linear-gradient(180deg, rgba(5, 4, 14, 0.86) 0%, rgba(5, 4, 14, 0.48) 58%, transparent 100%);
   pointer-events: none;
 }
+/* Once the page scrolls, the header gets a frosted bar so text passing
+   underneath (phones, tablets and short laptops) stays readable. */
+.site-header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: rgba(7, 5, 19, 0.86);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.site-header.is-scrolled::after {
+  opacity: 1;
+}
 
 .brand {
   justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: 11px;
+  min-height: 44px;
   color: var(--gold);
   text-decoration: none;
   transition: color 0.3s ease;
@@ -471,8 +489,9 @@ body[data-chapter="letter"] #fireworks {
 .nav__link {
   position: relative;
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 7px;
+  min-height: 44px;
   padding: 10px 7px 12px;
   color: rgba(255, 239, 224, 0.62);
   font-family: var(--font-sans);
@@ -497,7 +516,7 @@ body[data-chapter="letter"] #fireworks {
   position: absolute;
   left: 7px;
   right: 7px;
-  bottom: 4px;
+  bottom: 9px;
   height: 1px;
   background: linear-gradient(90deg, var(--gold), var(--rose));
   transform: scaleX(0);
@@ -524,8 +543,10 @@ body[data-chapter="letter"] #fireworks {
   justify-self: end;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 9px;
-  height: 38px;
+  min-width: 40px;
+  height: 40px;
   padding: 0 15px 0 13px;
   border: 1px solid rgba(255, 218, 170, 0.26);
   border-radius: 999px;
@@ -613,8 +634,10 @@ body[data-chapter="letter"] #fireworks {
 .mobile-nav__link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
-  padding: 9px 14px;
+  min-height: 44px;
+  padding: 0 14px;
   border-radius: 999px;
   color: rgba(255, 239, 224, 0.66);
   font-family: var(--font-sans);
@@ -2735,7 +2758,7 @@ body[data-chapter="letter"] #fireworks {
     letter-spacing: 0.2em;
   }
   .sound {
-    height: 35px;
+    height: 40px;
     padding: 0 12px;
     gap: 7px;
     font-size: 0.52rem;
@@ -2758,7 +2781,8 @@ body[data-chapter="letter"] #fireworks {
   /* Hero */
   .chapter--wish {
     padding-top: calc(var(--header-h) + 22px);
-    padding-bottom: 38px;
+    /* leave room for the floating chapter switcher */
+    padding-bottom: 76px;
   }
   .hero__title {
     margin-top: 18px;
@@ -2834,7 +2858,7 @@ body[data-chapter="letter"] #fireworks {
   /* Our album */
   .chapter--moment {
     padding-top: calc(var(--header-h) + 16px);
-    padding-bottom: 70px;
+    padding-bottom: 74px;
   }
   .chapter__title {
     font-size: clamp(2.05rem, 9vw, 2.7rem);
@@ -2843,7 +2867,9 @@ body[data-chapter="letter"] #fireworks {
     margin-top: 10px;
   }
   .album[data-mode="single"] {
-    --book-w: min(78vw, 318px, 52vh);
+    /* the 31vh cap keeps the book (and the button below it) clear of the
+       floating switcher on in-between heights such as 430×800 or 600×844 */
+    --book-w: min(74vw, 318px, 31vh);
   }
   .album__stage {
     height: calc(var(--book-h) + 20px);
@@ -2963,10 +2989,10 @@ body[data-chapter="letter"] #fireworks {
 
   .mobile-nav {
     bottom: max(12px, env(safe-area-inset-bottom));
-    padding: 5px;
+    padding: 4px;
   }
   .mobile-nav__link {
-    padding: 9px 15px;
+    padding: 0 15px;
     font-size: 0.55rem;
   }
 }
@@ -2996,24 +3022,40 @@ body[data-chapter="letter"] #fireworks {
   }
 }
 
-/* Short phones (e.g. 360×740): shrink the album chapter so the button stays
-   above the floating chapter switcher */
+/* Short phones (e.g. 375×667, 360×740): tighten the hero and shrink the
+   album chapter so every button stays clear of the floating chapter switcher */
 @media (max-width: 600px) and (max-height: 780px) {
-  .chapter--moment {
-    padding-top: calc(var(--header-h) + 8px);
+  .chapter--wish {
     padding-bottom: 62px;
   }
+  .chapter--wish .hero__title {
+    margin-top: 12px;
+  }
+  .chapter--wish .hero__message {
+    margin-top: 14px;
+  }
+  .chapter--wish .hero__actions {
+    margin-top: 18px;
+  }
+  .chapter--wish .hero__hint {
+    margin-top: 14px;
+  }
+
+  .chapter--moment {
+    padding-top: calc(var(--header-h) + 6px);
+    padding-bottom: 68px;
+  }
   .chapter--moment .chapter__title {
-    margin-top: 8px;
+    margin-top: 6px;
     font-size: clamp(1.85rem, 8vw, 2.35rem);
   }
   .album,
   .album[data-mode="single"] {
-    --book-w: min(68vw, 268px, 42vh);
+    --book-w: min(60vw, 240px, 36vh);
     margin-top: 6px;
   }
   .album__stage {
-    height: calc(var(--book-h) + 12px);
+    height: calc(var(--book-h) + 8px);
   }
   .album-cover__body {
     padding-bottom: 0;
@@ -3040,20 +3082,20 @@ body[data-chapter="letter"] #fireworks {
     margin-top: 4px;
   }
   .album__hint {
-    margin-top: 3px;
+    display: none;
   }
   .moment__note {
-    margin-top: 10px;
+    margin-top: 8px;
   }
   .moment__note-mark {
-    margin-bottom: 5px;
+    margin-bottom: 4px;
   }
   .moment__note p {
-    font-size: 1.04rem;
-    line-height: 1.5;
+    font-size: 1rem;
+    line-height: 1.46;
   }
   .moment__actions {
-    margin-top: 10px;
+    margin-top: 8px;
   }
   .moment__actions .btn {
     min-height: 44px;
@@ -3062,11 +3104,651 @@ body[data-chapter="letter"] #fireworks {
   }
 }
 
-/* Very short landscape phones */
-@media (max-width: 860px) and (max-height: 520px) {
+/* Tiny phones (e.g. 320×568, 360×640): a more compact hero and album so the
+   whole chapter still fits on one screen above the chapter switcher */
+@media (max-width: 600px) and (max-height: 640px) {
+  .chapter--wish {
+    padding-top: calc(var(--header-h) + 12px);
+    padding-bottom: 56px;
+  }
+  .chapter--wish .hero__title {
+    margin-top: 10px;
+  }
+  .chapter--wish .hero__message {
+    margin-top: 12px;
+    font-size: 1.06rem;
+    line-height: 1.5;
+  }
+  .chapter--wish .hero__actions {
+    margin-top: 16px;
+  }
+  .chapter--wish .hero__hint {
+    margin-top: 14px;
+  }
+
+  .chapter--moment {
+    padding-top: calc(var(--header-h) + 2px);
+    padding-bottom: 58px;
+  }
+  .chapter--moment .eyebrow {
+    display: none;
+  }
+  .chapter--moment .chapter__title {
+    margin-top: 0;
+    font-size: clamp(1.6rem, 7vw, 2rem);
+  }
+  .album,
+  .album[data-mode="single"] {
+    --book-w: min(56vw, 190px, 32vh);
+  }
+  .album__stage {
+    height: calc(var(--book-h) + 6px);
+  }
+  .album__controls {
+    margin-top: 2px;
+  }
+  .moment__note {
+    margin-top: 6px;
+  }
+  .moment__note-mark {
+    display: none;
+  }
+  .moment__note p {
+    font-size: 0.96rem;
+    line-height: 1.42;
+  }
+  .moment__actions {
+    margin-top: 6px;
+  }
+  .moment__actions .btn {
+    gap: 7px;
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 0.54rem;
+    letter-spacing: 0.11em;
+    white-space: nowrap;
+  }
+}
+
+/* Compact tablets & large foldables (601–860 px wide with a shorter screen,
+   e.g. 768×800, 800×600, 640×800, 700×900): these still use the floating
+   chapter switcher, so the hero and the album tighten up enough to clear it. */
+@media (min-width: 601px) and (max-width: 860px) and (min-height: 520px) and (max-height: 900px) {
+  /* Hero */
+  .chapter--wish {
+    padding-top: calc(var(--header-h) + 12px);
+    padding-bottom: 84px;
+  }
+  .chapter--wish .eyebrow {
+    font-size: 0.56rem;
+  }
+  .chapter--wish .hero__title {
+    margin-top: 6px;
+  }
+  .chapter--wish .hero__happy {
+    font-size: clamp(1.8rem, 6.5vh, 2.9rem);
+  }
+  .chapter--wish .hero__newyear {
+    font-size: clamp(3.6rem, 18vh, 7.5rem);
+    filter: drop-shadow(0 8px 26px rgba(249, 166, 128, 0.24));
+  }
+  .chapter--wish .hero__year {
+    margin-top: 4px;
+  }
+  .chapter--wish .hero__year-num {
+    font-size: 1.2rem;
+  }
+  .chapter--wish .hero__message {
+    max-width: 500px;
+    margin-top: 10px;
+    font-size: clamp(0.98rem, 2.4vh, 1.16rem);
+    line-height: 1.5;
+  }
+  .chapter--wish .hero__actions {
+    margin-top: clamp(10px, 2.2vh, 20px);
+  }
+  .chapter--wish .hero__actions .btn {
+    min-height: 44px;
+    padding: 11px 22px 11px 25px;
+  }
+  .chapter--wish .hero__hint {
+    display: none;
+  }
+
+  /* Album (spread on 760–860 px wide screens, single page below that) */
+  .chapter--moment {
+    padding-top: calc(var(--header-h) + 6px);
+    padding-bottom: 88px;
+  }
+  .chapter--moment .eyebrow {
+    font-size: 0.54rem;
+  }
+  .chapter--moment .chapter__title {
+    margin-top: 6px;
+    font-size: clamp(1.85rem, 5vh, 2.35rem);
+  }
+  .album {
+    --book-w: min(64vw, 620px, 52vh);
+    margin-top: 6px;
+  }
+  .album[data-mode="single"] {
+    --book-w: min(38vh, 300px, 56vw);
+  }
+  .album__stage {
+    height: calc(var(--book-h) + 10px);
+  }
+  /* the book is small here, so the cover keeps just its title and subtitle */
+  .album-cover__hint {
+    display: none;
+  }
+  .album__controls {
+    margin-top: 6px;
+  }
+  .album__hint {
+    display: none;
+  }
+  .moment__note {
+    margin-top: 8px;
+  }
+  .moment__note-mark {
+    margin-bottom: 4px;
+  }
+  .moment__note p {
+    max-width: 600px;
+    font-size: 1.02rem;
+    line-height: 1.46;
+  }
+  .moment__actions {
+    width: auto;
+    max-width: 100%;
+    margin-top: 8px;
+  }
+  .moment__actions .btn {
+    min-height: 44px;
+    padding: 11px 22px 11px 24px;
+  }
+}
+
+/* Shorter compact tablets & small windows (e.g. 640×600, 700×560, 800×540,
+   760×520): slim the header and tighten the album chapter further, sizing
+   the book by height so it still fits one screen above the floating switcher. */
+@media (min-width: 601px) and (max-width: 860px) and (min-height: 520px) and (max-height: 749.98px) {
+  :root {
+    --header-h: 60px;
+  }
+  .site-header {
+    padding-top: 4px;
+  }
+  .brand__mark {
+    width: 30px;
+    height: 30px;
+  }
+  .brand__for {
+    font-size: 1.45rem;
+  }
+  .sound {
+    height: 40px;
+  }
+
+  .chapter--moment {
+    padding-top: calc(var(--header-h) + 4px);
+    padding-bottom: 80px;
+  }
+  .chapter--moment .eyebrow {
+    display: none;
+  }
+  .chapter--moment .chapter__title {
+    margin-top: 0;
+    font-size: clamp(1.7rem, 5.5vh, 2.1rem);
+  }
+  .album {
+    --book-w: min(56vh, 560px, 70vw);
+    margin-top: 4px;
+  }
+  .album[data-mode="single"] {
+    --book-w: min(27vh, 230px, 46vw);
+  }
+  .album__stage {
+    height: calc(var(--book-h) + 6px);
+  }
+  .album-cover__body {
+    padding-bottom: 0;
+  }
+  .album-cover__kicker {
+    font-size: 0.45rem;
+  }
+  .album-cover__mark {
+    width: 16px;
+    height: 16px;
+    margin-top: calc(var(--book-h) * 0.02);
+  }
+  .album-cover__title {
+    font-size: clamp(2.1rem, calc(var(--book-h) * 0.3), 3.6rem);
+  }
+  .album-cover__rule {
+    margin-top: calc(var(--book-h) * 0.016);
+  }
+  .album-cover__sub {
+    margin-top: calc(var(--book-h) * 0.02);
+    font-size: 0.86rem;
+  }
+  .album__controls {
+    margin-top: 2px;
+  }
+  .moment__note {
+    margin-top: 6px;
+  }
+  .moment__note-mark {
+    display: none;
+  }
+  .moment__note p {
+    font-size: 0.98rem;
+    line-height: 1.42;
+  }
+  .moment__actions {
+    margin-top: 6px;
+  }
+  .moment__actions .btn {
+    min-height: 44px;
+    padding: 10px 20px 10px 22px;
+  }
+}
+
+/* Short desktop / laptop windows (861+ px wide, under 720 px tall, e.g.
+   1024×600, 1366×640 or 900×520): the top navigation stays, but the header,
+   hero and album tighten up so each chapter still fits the window. */
+@media (min-width: 861px) and (min-height: 520px) and (max-height: 719.98px),
+  (min-width: 961px) and (max-height: 719.98px) {
+  :root {
+    --header-h: 64px;
+  }
+  .site-header {
+    padding-top: 4px;
+  }
+  .brand__mark {
+    width: 30px;
+    height: 30px;
+  }
+  .brand__for {
+    font-size: 1.45rem;
+  }
+
+  /* Hero */
+  .chapter--wish {
+    padding-top: calc(var(--header-h) + 8px);
+    padding-bottom: 12px;
+  }
+  .chapter--wish .eyebrow {
+    font-size: 0.54rem;
+  }
+  .chapter--wish .hero__title {
+    margin-top: 4px;
+  }
+  .chapter--wish .hero__happy {
+    font-size: clamp(1.8rem, 6vh, 2.6rem);
+  }
+  .chapter--wish .hero__newyear {
+    font-size: clamp(3.4rem, 18vh, 6rem);
+    filter: drop-shadow(0 8px 24px rgba(249, 166, 128, 0.24));
+  }
+  .chapter--wish .hero__year {
+    margin-top: 2px;
+  }
+  .chapter--wish .hero__year-num {
+    font-size: 1.1rem;
+  }
+  .chapter--wish .hero__message {
+    max-width: 560px;
+    margin-top: 8px;
+    font-size: clamp(0.96rem, 3.2vh, 1.12rem);
+    line-height: 1.46;
+  }
+  .chapter--wish .hero__actions {
+    margin-top: 10px;
+  }
+  .chapter--wish .hero__hint {
+    display: none;
+  }
+
+  /* Album */
+  .chapter--moment {
+    padding-top: calc(var(--header-h) + 4px);
+    padding-bottom: 12px;
+  }
+  .chapter--moment .eyebrow {
+    display: none;
+  }
+  .chapter--moment .chapter__title {
+    margin-top: 0;
+    font-size: clamp(1.7rem, 5.5vh, 2.2rem);
+  }
+  .album {
+    --book-w: min(560px, 70vw, 86vh);
+    margin-top: 4px;
+  }
+  .album[data-mode="single"] {
+    --book-w: min(34vh, 250px, 46vw);
+  }
+  .album__stage {
+    height: calc(var(--book-h) + 6px);
+  }
+  .album-cover__body {
+    padding-bottom: 0;
+  }
+  .album-cover__kicker {
+    font-size: 0.45rem;
+  }
+  .album-cover__mark {
+    width: 16px;
+    height: 16px;
+    margin-top: calc(var(--book-h) * 0.02);
+  }
+  .album-cover__title {
+    font-size: clamp(2.1rem, calc(var(--book-h) * 0.3), 3.6rem);
+  }
+  .album-cover__rule {
+    margin-top: calc(var(--book-h) * 0.016);
+  }
+  .album-cover__sub {
+    margin-top: calc(var(--book-h) * 0.02);
+    font-size: 0.86rem;
+  }
+  .album__controls {
+    margin-top: 2px;
+  }
+  .album__hint {
+    display: none;
+  }
+  .moment__note {
+    margin-top: 6px;
+  }
+  .moment__note-mark {
+    display: none;
+  }
+  .moment__note p {
+    font-size: 0.98rem;
+    line-height: 1.42;
+  }
+  .moment__actions {
+    margin-top: 6px;
+  }
+  .moment__actions .btn {
+    min-height: 44px;
+    padding: 10px 20px 10px 22px;
+  }
+}
+
+/* Landscape phones (e.g. 844×390, 667×375, 568×320): the header slims down,
+   the hero tightens to fit the short screen, and the album chapter becomes a
+   two-column spread — book on the left, words and button on the right — so
+   everything stays reachable without scrolling. */
+@media (max-width: 960px) and (max-height: 519.98px) and (orientation: landscape) {
+  :root {
+    --header-h: 52px;
+  }
+  .site-header {
+    grid-template-columns: 1fr auto 1fr;
+    padding: 4px 18px 0;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand__mark {
+    width: 27px;
+    height: 27px;
+  }
+  .brand__for {
+    font-size: 1.3rem;
+  }
+  .brand__name {
+    font-size: 0.47rem;
+    letter-spacing: 0.17em;
+  }
+  .sound {
+    height: 38px;
+    padding: 0 12px;
+    gap: 7px;
+    font-size: 0.5rem;
+    letter-spacing: 0.16em;
+  }
+  .mobile-nav {
+    display: none;
+  }
   .chapter {
-    min-height: auto;
-    padding-top: calc(var(--header-h) + 30px);
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  /* Hero */
+  .chapter--wish {
+    padding-top: calc(var(--header-h) + 6px);
+    padding-bottom: 14px;
+  }
+  .chapter--wish .eyebrow {
+    gap: 10px;
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+  }
+  .chapter--wish .eyebrow__line {
+    width: 24px;
+  }
+  .chapter--wish .hero__title {
+    margin-top: 4px;
+  }
+  .chapter--wish .hero__happy {
+    margin-right: 0.12em;
+    font-size: clamp(1.4rem, 6.4vh, 2.1rem);
+  }
+  .chapter--wish .hero__newyear {
+    font-size: clamp(2.9rem, 19vh, 5.2rem);
+    filter: drop-shadow(0 6px 20px rgba(249, 166, 128, 0.24));
+  }
+  .chapter--wish .hero__year {
+    gap: 9px;
+    margin-top: 3px;
+  }
+  .chapter--wish .hero__year-num {
+    font-size: 1.02rem;
+  }
+  .chapter--wish .hero__year-star {
+    width: 9px;
+    height: 9px;
+  }
+  .chapter--wish .ornament-line {
+    width: 34px;
+  }
+  .chapter--wish .hero__message {
+    max-width: 560px;
+    margin-top: 8px;
+    font-size: clamp(0.94rem, 4.2vh, 1.06rem);
+    line-height: 1.45;
+  }
+  .chapter--wish .hero__actions {
+    margin-top: 10px;
+  }
+  .chapter--wish .hero__actions .btn {
+    min-height: 40px;
+    padding: 10px 20px 10px 23px;
+    font-size: 0.56rem;
+    letter-spacing: 0.17em;
+  }
+  .chapter--wish .btn__icon {
+    width: 14px;
+    height: 14px;
+  }
+  .chapter--wish .hero__hint {
+    margin-top: 8px;
+    font-size: 0.46rem;
+  }
+  .chapter--wish .hero__dot--1,
+  .chapter--wish .hero__dot--3,
+  .chapter--wish .sparkle--3,
+  .chapter--wish .sparkle--5,
+  .chapter--wish .sparkle--6 {
+    display: none;
+  }
+
+  /* Album: book on the left, title + note + button on the right */
+  .chapter--moment {
+    padding-top: calc(var(--header-h) + 6px);
+    padding-bottom: 14px;
+    justify-content: center;
+  }
+  .moment {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      "album head"
+      "album note"
+      "album actions";
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+    column-gap: clamp(18px, 4.2vw, 42px);
+    max-width: 720px;
+  }
+  .moment__head {
+    grid-area: head;
+    justify-self: center;
+  }
+  .chapter--moment .eyebrow {
+    gap: 8px;
+    font-size: 0.46rem;
+    letter-spacing: 0.17em;
+  }
+  .chapter--moment .eyebrow__line {
+    width: 18px;
+  }
+  .chapter--moment .chapter__title {
+    margin-top: 3px;
+    font-size: clamp(1.35rem, 6vh, 1.85rem);
+  }
+  .album,
+  .album[data-mode="single"] {
+    grid-area: album;
+    --book-w: min(46vh, 215px, 30vw);
+    width: auto;
+    max-width: none;
+    margin-top: 0;
+  }
+  .album__stage {
+    height: calc(var(--book-h) + 8px);
+  }
+  .album-cover__body {
+    padding-bottom: 0;
+  }
+  .album-cover__kicker {
+    font-size: 0.45rem;
+  }
+  .album-cover__mark {
+    width: 16px;
+    height: 16px;
+    margin-top: calc(var(--book-h) * 0.02);
+  }
+  .album-cover__title {
+    font-size: clamp(2.7rem, calc(var(--book-h) * 0.3), 3.6rem);
+  }
+  .album-cover__rule {
+    margin-top: calc(var(--book-h) * 0.016);
+  }
+  .album-cover__sub {
+    margin-top: calc(var(--book-h) * 0.02);
+    font-size: 0.86rem;
+  }
+  .album-cover__hint {
+    display: none;
+  }
+  .album__controls {
+    margin-top: 4px;
+    gap: 12px;
+  }
+  .album__arrow {
+    width: 38px;
+    height: 38px;
+  }
+  .album__hint {
+    display: none;
+  }
+  .moment__note {
+    grid-area: note;
+    margin-top: 0;
+  }
+  .moment__note-mark {
+    display: none;
+  }
+  .moment__note p {
+    max-width: 340px;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  .moment__actions {
+    grid-area: actions;
+    width: auto;
+    max-width: 100%;
+    margin-top: 0;
+  }
+  .moment__actions .btn {
+    min-height: 42px;
+    padding: 11px 20px 11px 22px;
+    font-size: 0.56rem;
+    letter-spacing: 0.15em;
+    white-space: normal;
+  }
+  .moment__actions .btn__icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Letter: no floating switcher to clear, so the page needs far less padding */
+  .chapter--letter {
+    padding-top: calc(var(--header-h) + 22px);
+    padding-bottom: 28px;
+  }
+  .site-footer {
+    margin-top: 20px;
+  }
+}
+
+/* Landscape phones with room for the full navigation: swap the floating
+   chapter switcher for the slim top navigation. */
+@media (min-width: 560px) and (max-width: 960px) and (max-height: 519.98px) and (orientation: landscape) {
+  .site-header {
+    grid-template-columns: 1fr auto 1fr;
+  }
+  .nav {
+    display: flex;
+    gap: 0;
+  }
+  .nav__link {
+    gap: 0;
+    min-height: 40px;
+    padding: 0 6px;
+    font-size: 0.5rem;
+    letter-spacing: 0.12em;
+  }
+  .nav__num {
+    display: none;
+  }
+  .nav__link::after {
+    left: 6px;
+    right: 6px;
+    bottom: 8px;
+  }
+}
+
+/* Landscape tablets/phones that still use the stacked letter layout */
+@media (max-width: 860px) and (max-height: 519.98px) and (orientation: landscape) {
+  .letter-wrap {
+    gap: 24px;
+  }
+}
+
+/* Very short landscape screens (e.g. 480×320): drop the hero hint so the
+   wish still fits on one screen */
+@media (max-width: 960px) and (max-height: 360px) and (orientation: landscape) {
+  .chapter--wish .hero__hint {
+    display: none;
   }
 }
 
