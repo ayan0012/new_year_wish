@@ -1,6 +1,8 @@
 /* ============================================================
    Fireworks — hand-painted in canvas, no libraries.
-   Types: peony, chrysanthemum, willow, ring, double ring & hearts.
+   Shells: peony, chrysanthemum, willow, kamuro (gold brocade),
+   ring, double ring, palm, crossette (splitting comets), strobe,
+   pinwheel & hearts. Small volleys join in every few seconds.
    Tap / click anywhere on the night sky to set one off yourself.
    ============================================================ */
 (() => {
@@ -27,6 +29,9 @@
   ];
   const HEART_PALETTES = [PALETTES[1], PALETTES[1], PALETTES[0], PALETTES[4]];
   const WARM_PALETTES = [PALETTES[2], PALETTES[0], PALETTES[4], PALETTES[5]];
+  const STROBE_PALETTES = [PALETTES[2], PALETTES[0], PALETTES[5]];
+  const GOLD_TONES = ['#ffe0a0', '#ffd27d', '#fff0c9', '#f6bb7c', '#ffcf8a'];
+  const HEART_TONES = ['#ff7fae', '#ff6e9d', '#ff9cbe', '#ffb8d0', '#ff7fae', '#ff6e9d', '#ffd58a'];
 
   const rgbCache = new Map();
   function rgba(hex, alpha) {
@@ -46,7 +51,7 @@
   let H = 0;
   let DPR = 1;
   let quality = 1;
-  let maxParticles = 1400;
+  let maxParticles = 2100;
   let particles = [];
   let dust = [];
   let rockets = [];
@@ -57,23 +62,26 @@
   let rafId = 0;
   let lastTs = 0;
   let clock = 0;
-  let nextLaunchAt = 0.25;
+  let nextLaunchAt = 0.3;
+  let nextVolleyAt = 6;
   let launchIndex = 0;
   let burstCount = 0;
   let lastDustAt = 0;
   let resizeTimer = 0;
+  let frameAvg = 1 / 60;
+  let slowTime = 0;
 
   /* ---------- Sizing ---------- */
   function resize() {
     W = Math.max(1, window.innerWidth);
     H = Math.max(1, window.innerHeight);
     const mobile = W < 700;
-    DPR = Math.min(window.devicePixelRatio || 1, mobile ? 2 : 1.75);
+    DPR = Math.min(window.devicePixelRatio || 1, mobile ? 2 : 1.5);
     canvas.width = Math.round(W * DPR);
     canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    quality = W < 640 ? 0.6 : W < 1024 ? 0.8 : 1;
-    maxParticles = mobile ? 720 : 1500;
+    quality = W < 640 ? 0.62 : W < 1024 ? 0.8 : 1;
+    maxParticles = mobile ? 950 : 2100;
   }
 
   /* ---------- Particle helpers ---------- */
@@ -96,24 +104,31 @@
       flicker: Boolean(options.flicker),
       star: Boolean(options.star),
       phase: Math.random() * TAU,
+      splitAt: options.splitAt || 0,
     });
   }
 
   function pickPalette(kind) {
     if (kind === 'heart') return pick(HEART_PALETTES);
-    if (kind === 'willow' || kind === 'chrysanthemum') return pick(WARM_PALETTES);
+    if (kind === 'willow' || kind === 'kamuro' || kind === 'chrysanthemum' || kind === 'palm') return pick(WARM_PALETTES);
+    if (kind === 'strobe') return pick(STROBE_PALETTES);
     return pick(PALETTES);
   }
 
   function pickKind() {
     burstCount += 1;
-    if (burstCount % 5 === 0) return 'heart';
+    if (burstCount % 4 === 0) return 'heart';
     const r = Math.random();
-    if (r < 0.3) return 'peony';
-    if (r < 0.5) return 'chrysanthemum';
-    if (r < 0.67) return 'ring';
-    if (r < 0.8) return 'doubleRing';
-    if (r < 0.9) return 'willow';
+    if (r < 0.15) return 'peony';
+    if (r < 0.27) return 'chrysanthemum';
+    if (r < 0.35) return 'willow';
+    if (r < 0.42) return 'kamuro';
+    if (r < 0.51) return 'ring';
+    if (r < 0.58) return 'doubleRing';
+    if (r < 0.67) return 'palm';
+    if (r < 0.76) return 'crossette';
+    if (r < 0.84) return 'strobe';
+    if (r < 0.91) return 'pinwheel';
     return 'heart';
   }
 
@@ -122,30 +137,42 @@
     const unit = Math.min(W, H);
     const mobile = W < 700;
     const scale = quality * (countScale === undefined ? 1 : countScale);
-    const base = unit * (mobile ? 0.42 : 0.39) + Math.random() * unit * 0.065;
+    const base = unit * (mobile ? 0.44 : 0.42) * (countScale === undefined ? 1 : Math.min(1.18, countScale)) + Math.random() * unit * 0.06;
     const colors = palette.colors;
     const main = colors[0];
-    const accent = colors[2];
+    const accent = colors[2] || colors[0];
     const n = (min, max) => Math.max(10, Math.round(rand(min, max) * scale));
 
     if (kind === 'peony') {
-      const total = n(70, 98);
+      const total = n(88, 116);
       for (let i = 0; i < total; i += 1) {
         const angle = (i / total) * TAU + rand(-0.07, 0.07);
         const speed = base * Math.sqrt(rand(0.08, 1));
         const color = Math.random() < 0.62 ? main : pick(colors);
-        addParticle(list, x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, color, rand(1.25, 1.95), rand(1.7, 3), {
+        addParticle(list, x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, color, rand(1.3, 2), rand(1.7, 3), {
           drag: 1.55,
           gravity: 68,
           flicker: Math.random() < 0.16,
           star: Math.random() < 0.12,
         });
       }
+      // a few bright pollen sparks in the middle
+      const core = n(10, 16);
+      for (let i = 0; i < core; i += 1) {
+        const angle = rand(0, TAU);
+        const speed = base * 0.3 * Math.sqrt(rand(0.05, 1));
+        addParticle(list, x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, '#fff5e0', rand(0.8, 1.3), rand(1.6, 2.2), {
+          drag: 1.8,
+          gravity: 50,
+          flicker: true,
+          star: Math.random() < 0.3,
+        });
+      }
       return;
     }
 
     if (kind === 'chrysanthemum') {
-      const total = n(76, 104);
+      const total = n(88, 114);
       for (let i = 0; i < total; i += 1) {
         const angle = (i / total) * TAU + rand(-0.05, 0.05);
         const speed = base * rand(0.55, 1.02);
@@ -161,12 +188,11 @@
     }
 
     if (kind === 'willow') {
-      const total = n(64, 86);
-      const golds = ['#ffe0a0', '#ffd27d', '#fff0c9', '#f6bb7c'];
+      const total = n(68, 90);
       for (let i = 0; i < total; i += 1) {
         const angle = (i / total) * TAU + rand(-0.06, 0.06);
         const speed = base * rand(0.45, 0.95);
-        addParticle(list, x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, pick(golds), rand(2.5, 3.3), rand(2.1, 3), {
+        addParticle(list, x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, pick(GOLD_TONES), rand(2.5, 3.3), rand(2.1, 3), {
           drag: 1.14,
           gravity: 112,
           flicker: Math.random() < 0.42,
@@ -176,8 +202,24 @@
       return;
     }
 
+    if (kind === 'kamuro') {
+      // Dense golden brocade: heavy, slow, glittering all the way down.
+      const total = n(120, 148);
+      for (let i = 0; i < total; i += 1) {
+        const angle = (i / total) * TAU + rand(-0.08, 0.08);
+        const speed = base * Math.sqrt(rand(0.1, 1.05));
+        addParticle(list, x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, pick(GOLD_TONES), rand(2.9, 3.8), rand(1.7, 2.6), {
+          drag: 1.18,
+          gravity: 104,
+          flicker: Math.random() < 0.46,
+          star: Math.random() < 0.1,
+        });
+      }
+      return;
+    }
+
     if (kind === 'ring') {
-      const total = n(58, 72);
+      const total = n(62, 78);
       for (let i = 0; i < total; i += 1) {
         const angle = (i / total) * TAU + rand(-0.025, 0.025);
         const speed = base * rand(0.92, 1.02);
@@ -189,10 +231,10 @@
           star: Math.random() < 0.1,
         });
       }
-      const core = n(16, 24);
+      const core = n(22, 30);
       for (let i = 0; i < core; i += 1) {
         const angle = rand(0, TAU);
-        const speed = base * 0.34 * Math.sqrt(rand(0.05, 1));
+        const speed = base * 0.36 * Math.sqrt(rand(0.05, 1));
         addParticle(list, x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, pick(colors), rand(0.9, 1.4), rand(1.7, 2.4), {
           drag: 1.7,
           gravity: 50,
@@ -204,7 +246,7 @@
     }
 
     if (kind === 'doubleRing') {
-      const outer = n(52, 64);
+      const outer = n(56, 68);
       for (let i = 0; i < outer; i += 1) {
         const angle = (i / outer) * TAU + rand(-0.02, 0.02);
         const speed = base * rand(0.94, 1.02);
@@ -214,7 +256,7 @@
           star: Math.random() < 0.1,
         });
       }
-      const inner = n(34, 44);
+      const inner = n(38, 48);
       const innerColor = pick([colors[1], colors[2], '#ffffff']);
       for (let i = 0; i < inner; i += 1) {
         const angle = (i / inner) * TAU + 0.2;
@@ -229,10 +271,115 @@
       return;
     }
 
+    if (kind === 'palm') {
+      // A handful of thick, drooping arms — like a palm tree of fire.
+      const arms = n(11, 15);
+      const body = pick(GOLD_TONES);
+      const tip = pick(['#ffb3c4', '#fff0cf', '#ffd58a']);
+      for (let a = 0; a < arms; a += 1) {
+        const angle = (a / arms) * TAU + rand(-0.09, 0.09);
+        const speed = base * rand(0.86, 1.06);
+        const strands = 4;
+        for (let s = 0; s < strands; s += 1) {
+          const jitter = (s - (strands - 1) / 2) * 0.035;
+          const sp = speed * (1 - s * 0.045);
+          addParticle(
+            list,
+            x + rand(-2, 2),
+            y + rand(-2, 2),
+            Math.cos(angle + jitter) * sp,
+            Math.sin(angle + jitter) * sp,
+            s === 0 ? tip : body,
+            rand(1.7, 2.5),
+            s === 0 ? rand(2.6, 3.4) : rand(1.6, 2.4),
+            { drag: 1.05, gravity: 118, flicker: s === 0 && Math.random() < 0.5, star: s === 0 && Math.random() < 0.35 }
+          );
+        }
+      }
+      return;
+    }
+
+    if (kind === 'crossette') {
+      // Comets that split into little crosses halfway through their flight.
+      const total = n(16, 22);
+      const tones = [colors[0], colors[1], colors[2] || '#ffffff', colors[3] || '#ffe7c2'];
+      for (let i = 0; i < total; i += 1) {
+        const angle = (i / total) * TAU + rand(-0.06, 0.06);
+        const speed = base * rand(0.9, 1.04);
+        addParticle(list, x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, tones[i % 2], rand(1.2, 1.45), rand(2.6, 3.4), {
+          drag: 1.32,
+          gravity: 46,
+          splitAt: rand(0.5, 0.62),
+        });
+      }
+      const dust = n(26, 34);
+      for (let i = 0; i < dust; i += 1) {
+        const angle = rand(0, TAU);
+        const speed = base * 0.3 * Math.sqrt(rand(0.05, 1));
+        addParticle(list, x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, pick(tones), rand(0.7, 1.1), rand(1.4, 2), {
+          drag: 1.8,
+          gravity: 40,
+          flicker: true,
+        });
+      }
+      return;
+    }
+
+    if (kind === 'strobe') {
+      // A hanging cloud of glitter that blinks in and out.
+      const total = n(140, 174);
+      const silvers = ['#fff6e4', '#ffe7b8', '#ffd58a', '#ffc2d2', '#e8f1ff'];
+      for (let i = 0; i < total; i += 1) {
+        const angle = i * 2.39996 + rand(-0.1, 0.1);
+        const speed = base * Math.sqrt(rand(0.06, 0.92));
+        addParticle(list, x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, pick(silvers), rand(1.5, 2.1), rand(1.5, 2.3), {
+          drag: 2.25,
+          gravity: 42,
+          flicker: true,
+          star: Math.random() < 0.16,
+        });
+      }
+      return;
+    }
+
+    if (kind === 'pinwheel') {
+      // Curved arms of two alternating colours, spinning out from the core.
+      const arms = n(6, 8);
+      const perArm = n(13, 16);
+      const first = colors[0];
+      const second = pick([colors[1], colors[2] || '#ffffff', '#ffffff']);
+      const curl = rand(0.95, 1.45) * (Math.random() < 0.5 ? 1 : -1);
+      for (let a = 0; a < arms; a += 1) {
+        const armAngle = (a / arms) * TAU;
+        for (let k = 0; k < perArm; k += 1) {
+          const t = (k + 0.6) / perArm;
+          const angle = armAngle + curl * t * 0.95;
+          const speed = base * (0.35 + 0.7 * t) * rand(0.94, 1.03);
+          addParticle(list, x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, a % 2 === 0 ? first : second, rand(1.45, 1.95), rand(1.8, 2.6), {
+            drag: 1.55,
+            gravity: 58,
+            flicker: Math.random() < 0.18,
+            star: k === perArm - 1 && Math.random() < 0.5,
+          });
+        }
+      }
+      const core = n(12, 18);
+      for (let i = 0; i < core; i += 1) {
+        const angle = rand(0, TAU);
+        const speed = base * 0.22 * Math.sqrt(rand(0.05, 1));
+        addParticle(list, x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, '#fff3dc', rand(0.8, 1.2), rand(1.5, 2.1), {
+          drag: 1.8,
+          gravity: 48,
+          flicker: true,
+          star: Math.random() < 0.3,
+        });
+      }
+      return;
+    }
+
     // Heart
-    const total = n(88, 108);
-    const heartSize = unit * (mobile ? 0.19 : 0.17) * rand(0.92, 1.08);
-    const heartColors = ['#ff7fae', '#ff6e9d', '#ff9cbe', '#ffb8d0', '#ff7fae', '#ff6e9d', '#ffd58a'];
+    const total = n(96, 118);
+    const heartSize = unit * (mobile ? 0.2 : 0.18) * rand(0.92, 1.08);
     for (let i = 0; i < total; i += 1) {
       const t = (i / total) * TAU;
       const hx = 16 * Math.pow(Math.sin(t), 3);
@@ -240,14 +387,14 @@
       const jitter = rand(0.95, 1.04);
       const vx = (hx / 16) * heartSize * 1.65 * jitter;
       const vy = (hy / 17) * heartSize * 1.65 * jitter;
-      addParticle(list, x, y, vx, vy, pick(heartColors), rand(1.85, 2.2), rand(2.1, 3.1), {
+      addParticle(list, x, y, vx, vy, pick(HEART_TONES), rand(1.85, 2.25), rand(2.1, 3.1), {
         drag: 1.45,
         gravity: 18,
         flicker: Math.random() < 0.28,
         star: Math.random() < 0.22,
       });
     }
-    const fill = n(16, 22);
+    const fill = n(18, 24);
     for (let i = 0; i < fill; i += 1) {
       const angle = rand(0, TAU);
       const speed = heartSize * 0.32 * Math.sqrt(rand(0.05, 1));
@@ -260,22 +407,44 @@
     }
   }
 
+  function splitParticle(p) {
+    const speed = Math.hypot(p.vx, p.vy) || 1;
+    const heading = Math.atan2(p.vy, p.vx);
+    const pieces = 3;
+    for (let i = 0; i < pieces; i += 1) {
+      const angle = heading + (i - 1) * rand(0.52, 0.74);
+      const sp = speed * rand(0.82, 1.05);
+      addParticle(
+        particles,
+        p.x,
+        p.y,
+        Math.cos(angle) * sp,
+        Math.sin(angle) * sp,
+        i === 1 ? '#fff2d8' : p.color,
+        rand(0.7, 1.05),
+        rand(1.6, 2.3),
+        { drag: 1.9, gravity: 74, flicker: Math.random() < 0.3, star: Math.random() < 0.55 }
+      );
+    }
+  }
+
   function explode(rocket) {
     const x = rocket.targetX;
     const y = rocket.targetY;
+    const scale = rocket.scale || 1;
     flashes.push({
       x,
       y,
-      radius: Math.min(W, H) * (rocket.kind === 'heart' ? rand(0.15, 0.19) : rand(0.11, 0.15)),
+      radius: Math.min(W, H) * (rocket.kind === 'heart' ? rand(0.16, 0.2) : rand(0.12, 0.17)) * Math.min(1.25, scale),
       color: rocket.palette.colors[0],
-      life: 0.42,
-      maxLife: 0.42,
+      life: 0.45,
+      maxLife: 0.45,
     });
-    buildBurst(particles, x, y, rocket.kind, rocket.palette);
+    buildBurst(particles, x, y, rocket.kind, rocket.palette, scale);
   }
 
   /* ---------- Launching ---------- */
-  function makeRocket(targetX, targetY, duration, kind, palette) {
+  function makeRocket(targetX, targetY, duration, kind, palette, scale) {
     const startX = Math.max(W * 0.04, Math.min(W * 0.96, targetX + rand(-W * 0.045, W * 0.045)));
     return {
       startX,
@@ -290,84 +459,156 @@
       dur: duration,
       kind,
       palette: palette || pickPalette(kind),
+      scale: scale || 1,
       emitAt: 0,
     };
   }
 
+  function launchOne(kind, palette, target, duration, scale) {
+    rockets.push(makeRocket(target.x, target.y, duration, kind, palette || pickPalette(kind), scale));
+  }
+
   function autoTarget() {
-    const sideBias = mode === 'letter' ? 0.86 : mode === 'moment' ? 0.55 : 0.5;
+    const compact = W < 700;
+    const medium = W >= 700 && W < 1150;
+    const sideBias = mode === 'letter' ? 0.9 : mode === 'moment' ? 0.82 : 0.55;
     const useSide = Math.random() < sideBias;
     const left = Math.random() < 0.5;
     let x;
 
-    if (W < 700) {
+    if (compact) {
       // Small screens: keep the whole bloom on stage.
-      x = rand(0.27, 0.73) * W;
-    } else if (W < 1150) {
-      x = useSide ? (left ? rand(0.24, 0.34) : rand(0.66, 0.76)) * W : rand(0.35, 0.65) * W;
+      x = rand(0.28, 0.72) * W;
+    } else if (medium) {
+      x = useSide ? (left ? rand(0.12, 0.26) : rand(0.74, 0.88)) * W : rand(0.34, 0.66) * W;
     } else {
-      x = useSide ? (left ? rand(0.14, 0.3) : rand(0.7, 0.86)) * W : rand(0.31, 0.69) * W;
+      // The album takes up the middle of the stage: bloom in the sky beside it.
+      x = useSide ? (left ? rand(0.08, 0.22) : rand(0.78, 0.92)) * W : rand(0.32, 0.68) * W;
     }
 
     let y;
-    if (mode === 'letter' && W < 700) {
+    if (mode === 'letter' && compact) {
       // On phones the letter is the star: keep fireworks high & quiet in the sky.
       y = rand(0.05, 0.15) * H;
     } else if (mode === 'letter') {
-      y = useSide ? rand(0.22, 0.42) * H : rand(0.17, 0.28) * H;
-    } else if (W < 640) {
-      y = rand(0.17, 0.37) * H;
+      y = useSide ? rand(0.18, 0.36) * H : rand(0.14, 0.26) * H;
+    } else if (mode === 'moment') {
+      if (compact) y = rand(0.06, 0.2) * H; // above the album on phones
+      else if (!useSide) y = rand(0.12, 0.25) * H;
+      else y = rand(0.14, 0.44) * H;
+    } else if (compact) {
+      y = rand(0.14, 0.34) * H;
     } else {
-      y = rand(0.23, 0.46) * H;
+      y = rand(0.16, 0.42) * H;
     }
     return { x, y };
   }
 
   function autoInterval() {
-    if (mode === 'letter') return W < 700 ? rand(1.9, 3.2) : rand(1.45, 2.65);
-    if (mode === 'moment') return rand(1.05, 2.05);
-    return rand(0.8, 1.65);
+    const compact = W < 700;
+    if (mode === 'letter') return compact ? rand(1.7, 2.8) : rand(1.25, 2.15);
+    if (mode === 'moment') return compact ? rand(0.85, 1.5) : rand(0.65, 1.25);
+    return compact ? rand(0.7, 1.3) : rand(0.5, 1.05);
   }
 
   function launchAuto() {
     let kind;
     let palette;
+    let scale = 1;
+
     if (launchIndex === 0) {
       kind = 'peony';
       palette = PALETTES[2];
+      scale = 1.28;
     } else if (launchIndex === 1) {
       kind = 'heart';
       palette = PALETTES[1];
+      scale = 1.08;
     } else if (launchIndex === 2) {
       kind = 'ring';
       palette = PALETTES[3];
+      scale = 1.05;
+    } else if (launchIndex === 3) {
+      kind = 'palm';
+      palette = PALETTES[0];
     } else {
       kind = pickKind();
       palette = pickPalette(kind);
     }
     launchIndex += 1;
 
-    const target = autoTarget();
-    const duration = rand(0.95, 1.35);
-    rockets.push(makeRocket(target.x, target.y, duration, kind, palette));
+    launchOne(kind, palette, autoTarget(), rand(0.95, 1.3), scale);
 
-    if (launchIndex === 2 && rockets.length < 2) {
-      // A rose heart with a soft golden willow beside it — the opening flourish.
-      const second = autoTarget();
-      rockets.push(makeRocket(second.x, second.y, rand(0.9, 1.25), 'willow', pickPalette('willow')));
+    if (launchIndex === 2) {
+      // Opening flourish: a rose heart with a soft golden willow beside it.
+      launchOne('willow', pickPalette('willow'), autoTarget(), rand(0.9, 1.2));
+    } else if (launchIndex === 4) {
+      launchOne('pinwheel', pickPalette('pinwheel'), autoTarget(), rand(0.95, 1.25));
     }
 
-    nextLaunchAt = clock + (launchIndex <= 3 ? rand(0.42, 0.66) : autoInterval());
+    if (launchIndex <= 4) {
+      nextLaunchAt = clock + rand(0.36, 0.56);
+      return;
+    }
+
+    nextLaunchAt = clock + autoInterval();
+
+    // Every few seconds a little volley answers the solo shells.
+    if (mode !== 'letter' && clock >= nextVolleyAt) {
+      nextVolleyAt = clock + rand(6.5, 10.5);
+      const extras = ['heart', 'palm', 'crossette', 'doubleRing', 'kamuro', 'pinwheel', 'strobe'];
+      const count = mode === 'wish' ? (Math.random() < 0.55 ? 3 : 2) : Math.random() < 0.35 ? 2 : 1;
+      for (let i = 0; i < count; i += 1) {
+        const extraKind = Math.random() < 0.45 ? 'heart' : pick(extras);
+        launchOne(extraKind, pickPalette(extraKind), autoTarget(), rand(0.95, 1.35));
+      }
+    } else if (nextVolleyAt < clock - 20) {
+      nextVolleyAt = clock + rand(8, 12);
+    }
   }
 
-  function launchAt(clientX, clientY) {
+  // Tap / click: set one off right where you touched. `forcedKind` is for tests.
+  function launchAt(clientX, clientY, forcedKind) {
     if (reduced) return;
     const targetX = Math.max(W * 0.06, Math.min(W * 0.94, clientX));
     const targetY = Math.max(H * 0.09, Math.min(H * 0.74, clientY));
-    const kind = Math.random() < 0.32 ? 'heart' : pickKind();
-    rockets.push(makeRocket(targetX, targetY, rand(0.5, 0.76), kind, pickPalette(kind)));
-    spawnDust(targetX, targetY, 6, 1.4);
-    nextLaunchAt = Math.max(nextLaunchAt, clock + 0.35);
+    const kind = forcedKind || (Math.random() < 0.36 ? 'heart' : pickKind());
+    launchOne(kind, pickPalette(kind), { x: targetX, y: targetY }, rand(0.5, 0.76), 1.05);
+    spawnDust(targetX, targetY, 8, 1.5);
+    nextLaunchAt = Math.max(nextLaunchAt, clock + 0.32);
+  }
+
+  // A single quick bloom near the top corner — used when an album page turns.
+  function celebrate(side) {
+    if (reduced) return;
+    const compact = W < 700;
+    const left = side === 0;
+    let tx;
+    let ty;
+    if (compact) {
+      tx = rand(0.26, 0.74) * W;
+      ty = rand(0.06, 0.14) * H;
+    } else if (mode === 'letter') {
+      tx = (left ? rand(0.16, 0.34) : rand(0.66, 0.84)) * W;
+      ty = rand(0.14, 0.24) * H;
+    } else {
+      tx = (left ? rand(0.08, 0.2) : rand(0.8, 0.92)) * W;
+      ty = rand(0.1, 0.24) * H;
+    }
+    const kind = pick(['heart', 'willow', 'peony', 'pinwheel', 'ring', 'chrysanthemum']);
+    launchOne(kind, pickPalette(kind), { x: tx, y: ty }, rand(0.55, 0.8), 1);
+  }
+
+  // A celebratory handful of shells all at once (buttons, arriving at the letter).
+  function volley(count) {
+    if (reduced) return;
+    const total = Math.max(1, Math.min(6, count || 3));
+    const kinds = ['peony', 'palm', 'ring', 'crossette', 'pinwheel', 'willow', 'doubleRing', 'kamuro', 'strobe'];
+    for (let i = 0; i < total; i += 1) {
+      const kind = i === 0 ? 'heart' : kinds[(i + ((Math.random() * 3) | 0)) % kinds.length];
+      launchOne(kind, pickPalette(kind), autoTarget(), rand(0.8, 1.15) + i * 0.04, i === 0 ? 1.1 : 1);
+    }
+    nextLaunchAt = Math.min(nextLaunchAt, clock + rand(0.45, 0.8));
   }
 
   /* ---------- Sparkling cursor dust ---------- */
@@ -375,7 +616,7 @@
     if (reduced) return;
     const power = energy || 1;
     for (let i = 0; i < count; i += 1) {
-      if (dust.length > 130) dust.shift();
+      if (dust.length > 150) dust.shift();
       const angle = rand(0, TAU);
       const speed = rand(8, 42) * power;
       dust.push({
@@ -390,6 +631,11 @@
         size: rand(1, 2.2),
         color: pick(['#ffe3b0', '#ffd18c', '#ffb6c5', '#fff4df']),
         phase: Math.random() * TAU,
+        drag: 1.6,
+        gravity: 65,
+        flicker: false,
+        star: false,
+        splitAt: 0,
       });
     }
   }
@@ -400,8 +646,8 @@
   function drawParticle(p, alphaScale) {
     const lifeRatio = Math.max(0, p.life / p.maxLife);
     let alpha = Math.min(1, lifeRatio * 2.4) * (0.5 + 0.5 * lifeRatio);
-    if (p.flicker && lifeRatio < 0.62) {
-      alpha *= 0.28 + 0.72 * Math.abs(Math.sin(p.phase + p.life * 34));
+    if (p.flicker && lifeRatio < 0.68) {
+      alpha *= 0.24 + 0.76 * Math.abs(Math.sin(p.phase + p.life * 34));
     }
     alpha *= alphaScale === undefined ? 1 : alphaScale;
     if (alpha <= 0.01) return;
@@ -448,8 +694,8 @@
 
     // Soft sparkling trail behind the shell.
     r.emitAt += dt;
-    while (r.emitAt > 0.018) {
-      r.emitAt -= 0.018;
+    while (r.emitAt > 0.016) {
+      r.emitAt -= 0.016;
       addParticle(
         particles,
         r.x + rand(-2.2, 2.2),
@@ -469,15 +715,28 @@
     rafId = requestAnimationFrame(renderFrame);
 
     if (!lastTs) lastTs = ts;
-    const dt = Math.min(0.045, Math.max(0.001, (ts - lastTs) / 1000));
+    const rawDt = (ts - lastTs) / 1000;
+    const dt = Math.min(0.045, Math.max(0.001, rawDt));
     lastTs = ts;
     clock += dt;
 
+    // If the device is struggling with all this sparkle, quietly lighten the load.
+    frameAvg = frameAvg * 0.95 + Math.min(rawDt, 0.12) * 0.05;
+    slowTime += dt;
+    if (slowTime > 2.5) {
+      slowTime = 0;
+      if (frameAvg > 0.03 && quality > 0.5) {
+        quality = Math.max(0.5, quality * 0.84);
+        maxParticles = Math.max(500, Math.round(maxParticles * 0.82));
+        if (particles.length > maxParticles) particles.splice(0, particles.length - maxParticles);
+      }
+    }
+
     /* Auto-launch a new firework every little while */
     if (clock >= nextLaunchAt) {
-      const limit = mode === 'letter' ? (W < 700 ? 1 : 2) : W < 700 ? 2 : 3;
+      const limit = mode === 'letter' ? (W < 700 ? 1 : 2) : W < 700 ? 3 : 6;
       if (rockets.length < limit) launchAuto();
-      nextLaunchAt = Math.max(nextLaunchAt + autoInterval(), clock + 0.3);
+      else nextLaunchAt = clock + rand(0.3, 0.6);
     }
 
     /* Fade the previous frame slightly → dreamy trails, transparent background */
@@ -550,7 +809,8 @@
     for (let i = particles.length - 1; i >= 0; i -= 1) {
       const p = particles[i];
       updateParticle(p, dt);
-      if (p.life <= 0) {
+      if (p.life <= 0 || (p.splitAt && p.life <= p.maxLife * p.splitAt)) {
+        if (p.life > 0 && p.splitAt) splitParticle(p);
         // Swap-pop keeps things fast when there are lots of sparks.
         particles[i] = particles[particles.length - 1];
         particles.pop();
@@ -570,15 +830,16 @@
     ctx.globalCompositeOperation = 'lighter';
 
     const bursts = [
-      { x: W * 0.2, y: H * 0.25, kind: 'peony', palette: PALETTES[2], seconds: 0.72 },
-      { x: W * 0.8, y: H * 0.22, kind: 'heart', palette: PALETTES[1], seconds: 0.86 },
-      { x: W * 0.72, y: H * 0.43, kind: 'willow', palette: PALETTES[0], seconds: 0.95 },
-      { x: W * 0.12, y: H * 0.46, kind: 'ring', palette: PALETTES[3], seconds: 0.8 },
+      { x: W * 0.52, y: H * 0.14, kind: 'palm', palette: PALETTES[0], seconds: 0.72 },
+      { x: W * 0.2, y: H * 0.28, kind: 'peony', palette: PALETTES[2], seconds: 0.74 },
+      { x: W * 0.8, y: H * 0.24, kind: 'heart', palette: PALETTES[1], seconds: 0.86 },
+      { x: W * 0.72, y: H * 0.46, kind: 'willow', palette: PALETTES[0], seconds: 0.95 },
+      { x: W * 0.12, y: H * 0.48, kind: 'ring', palette: PALETTES[3], seconds: 0.8 },
     ];
 
     bursts.forEach((b) => {
       const list = [];
-      buildBurst(list, b.x, b.y, b.kind, b.palette, 0.85);
+      buildBurst(list, b.x, b.y, b.kind, b.palette, 0.82);
       const steps = Math.round(b.seconds / STEP);
       for (let s = 0; s < steps; s += 1) {
         for (let i = 0; i < list.length; i += 1) updateParticle(list[i], STEP);
@@ -607,6 +868,8 @@
     if (running || reduced) return;
     running = true;
     lastTs = 0;
+    frameAvg = 1 / 60;
+    slowTime = 0;
     nextLaunchAt = clock + 0.2;
     rafId = requestAnimationFrame(renderFrame);
   }
@@ -626,7 +889,11 @@
     ctx.clearRect(0, 0, W, H);
     clock = 0;
     launchIndex = 0;
-    nextLaunchAt = 0.25;
+    burstCount = 0;
+    nextLaunchAt = 0.3;
+    nextVolleyAt = rand(5.5, 8.5);
+    frameAvg = 1 / 60;
+    slowTime = 0;
   }
 
   function setMode(nextMode) {
@@ -637,7 +904,10 @@
 
   /* ---------- Gentle interactions ---------- */
   function isInteractive(target) {
-    return target instanceof Element && Boolean(target.closest('a, button, input, textarea, select, label, [role="button"]'));
+    return (
+      target instanceof Element &&
+      Boolean(target.closest('a, button, input, textarea, select, label, [role="button"], .album__stage'))
+    );
   }
 
   window.addEventListener('click', (event) => {
@@ -651,9 +921,9 @@
     (event) => {
       if (event.pointerType === 'touch' || reduced || coarseQuery.matches) return;
       const now = performance.now();
-      if (now - lastDustAt < 65) return;
+      if (now - lastDustAt < 55) return;
       lastDustAt = now;
-      spawnDust(event.clientX + rand(-3, 3), event.clientY + rand(-3, 3), 1, 0.55);
+      spawnDust(event.clientX + rand(-3, 3), event.clientY + rand(-3, 3), 1, 0.6);
     },
     { passive: true }
   );
@@ -680,7 +950,11 @@
   });
 
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) lastTs = 0;
+    if (document.hidden) {
+      stopLoop();
+    } else if (!reduced) {
+      startLoop();
+    }
   });
 
   /* ---------- Go! ---------- */
@@ -694,5 +968,7 @@
   window.Fireworks = {
     setChapter: setMode,
     launchAt,
+    celebrate,
+    volley,
   };
 })();

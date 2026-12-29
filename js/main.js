@@ -8,9 +8,6 @@
     to: 'My Love',
     from: '',
     year: 'auto',
-    photo: 'assets/us.jpg',
-    photoAlt: 'A favourite photograph of us',
-    fallbackPhoto: 'assets/us-placeholder.svg',
   };
   const cfg = Object.assign({}, DEFAULTS, window.LOVE_CONFIG || {});
   const $ = (selector, root) => (root || document).querySelector(selector);
@@ -51,7 +48,6 @@
 
   // Optional wording overrides from config.js
   if (typeof cfg.heroMessage === 'string' && cfg.heroMessage.trim()) setText('heroMessage', cfg.heroMessage.trim());
-  if (typeof cfg.photoCaption === 'string' && cfg.photoCaption.trim()) setText('photoCaption', cfg.photoCaption.trim());
   if (typeof cfg.photoNote === 'string' && cfg.photoNote.trim()) setText('photoNote', cfg.photoNote.trim());
 
   document.title = `Happy New Year, ${to} ✦ A Little Love Note`;
@@ -59,27 +55,26 @@
   if (metaDescription) {
     metaDescription.setAttribute(
       'content',
-      `A New Year wish for ${to}: a little wish, our favourite frame, and a letter from my heart to yours.`
+      `A New Year wish for ${to}: a little wish, a turnable album of our favourite photos, and a letter from my heart to yours.`
     );
   }
 
-  /* ---------- Our photograph (with a graceful fallback) ---------- */
-  const photo = $('#couplePhoto');
-  if (photo) {
-    const fallback = cfg.fallbackPhoto || DEFAULTS.fallbackPhoto;
-    const useFallback = () => {
-      if (photo.getAttribute('src') === fallback) return;
-      photo.src = fallback;
-      photo.alt = 'An illustration of a couple watching New Year fireworks together';
-      photo.dataset.fallback = 'true';
-    };
-
-    photo.alt = cfg.photoAlt || DEFAULTS.photoAlt;
-    photo.addEventListener('error', useFallback);
-    if (cfg.photo && photo.getAttribute('src') !== cfg.photo) {
-      photo.src = cfg.photo;
-    }
-    if (photo.complete && photo.naturalWidth === 0) useFallback();
+  /* ---------- "Happy" rises letter by letter ---------- */
+  const happyWord = $('.hero__happy');
+  if (happyWord) {
+    const letters = Array.from(happyWord.textContent.trim());
+    const fragment = document.createDocumentFragment();
+    happyWord.setAttribute('aria-label', letters.join(''));
+    letters.forEach((letter, index) => {
+      const span = document.createElement('span');
+      span.className = 'hero__ch';
+      span.style.setProperty('--i', index);
+      span.setAttribute('aria-hidden', 'true');
+      span.textContent = letter === ' ' ? '\u00A0' : letter;
+      fragment.appendChild(span);
+    });
+    happyWord.textContent = '';
+    happyWord.appendChild(fragment);
   }
 
   /* ---------- A sky full of stars ---------- */
@@ -109,11 +104,75 @@
     starField.appendChild(fragment);
   }
 
+  /* ---------- Shooting stars & slowly rising golden motes ---------- */
+  const shootingLayer = $('#shootingStars');
+  if (shootingLayer) {
+    const count = window.innerWidth < 700 ? 2 : 3;
+    for (let i = 0; i < count; i += 1) {
+      const star = document.createElement('span');
+      star.className = 'shooting-star';
+      star.style.setProperty('--x', `${(16 + Math.random() * 66).toFixed(1)}vw`);
+      star.style.setProperty('--y', `${(4 + Math.random() * 24).toFixed(1)}vh`);
+      star.style.setProperty('--dx', `-${(26 + Math.random() * 22).toFixed(1)}vw`);
+      star.style.setProperty('--dy', `${(12 + Math.random() * 11).toFixed(1)}vw`);
+      star.style.setProperty('--dur', `${(9 + Math.random() * 6).toFixed(1)}s`);
+      star.style.setProperty('--delay', `${(i * (3.4 + Math.random() * 2.2) + Math.random() * 2).toFixed(2)}s`);
+      shootingLayer.appendChild(star);
+    }
+  }
+
+  const moteLayer = $('#motes');
+  if (moteLayer) {
+    const count = window.innerWidth < 700 ? 9 : 16;
+    for (let i = 0; i < count; i += 1) {
+      const mote = document.createElement('span');
+      mote.className = 'mote';
+      mote.style.setProperty('--x', `${(Math.random() * 100).toFixed(1)}%`);
+      mote.style.setProperty('--s', `${(1.6 + Math.random() * 3).toFixed(1)}px`);
+      mote.style.setProperty('--o', (0.24 + Math.random() * 0.42).toFixed(2));
+      mote.style.setProperty('--drift', `${(-36 + Math.random() * 72).toFixed(0)}px`);
+      mote.style.setProperty('--dur', `${(16 + Math.random() * 16).toFixed(1)}s`);
+      mote.style.setProperty('--delay', `${(-Math.random() * 28).toFixed(1)}s`);
+      mote.style.setProperty('--c', Math.random() < 0.3 ? '#ffc2d0' : '#ffdca4');
+      moteLayer.appendChild(mote);
+    }
+  }
+
+  /* ---------- Gentle parallax as the pointer moves (desktop) ---------- */
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  if (finePointer.matches) {
+    let px = 0;
+    let py = 0;
+    let queued = false;
+    const applyParallax = () => {
+      queued = false;
+      const style = document.documentElement.style;
+      style.setProperty('--mx', px.toFixed(3));
+      style.setProperty('--my', py.toFixed(3));
+    };
+    window.addEventListener(
+      'pointermove',
+      (event) => {
+        if (event.pointerType === 'touch' || reduceMotion.matches) return;
+        px = (event.clientX / window.innerWidth - 0.5) * 2;
+        py = (event.clientY / window.innerHeight - 0.5) * 2;
+        if (queued) return;
+        queued = true;
+        window.requestAnimationFrame(applyParallax);
+      },
+      { passive: true }
+    );
+  }
+
   /* ---------- Chapters: reveal, active nav & fireworks mood ---------- */
   const sections = $$('.chapter');
   const navLinks = $$('[data-nav]');
 
+  let lastActive = '';
+
   function setActive(id) {
+    const previous = lastActive;
+    lastActive = id;
     document.body.dataset.chapter = id;
     sections.forEach((section) => {
       section.classList.toggle('is-current', section.id === id);
@@ -124,8 +183,13 @@
       if (isActive) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
-    if (window.Fireworks && typeof window.Fireworks.setChapter === 'function') {
-      window.Fireworks.setChapter(id);
+    const fireworks = window.Fireworks;
+    if (fireworks && typeof fireworks.setChapter === 'function') {
+      fireworks.setChapter(id);
+    }
+    // Arriving at the letter deserves a quiet little send-off in the sky.
+    if (previous && previous !== id && id === 'letter' && fireworks && typeof fireworks.volley === 'function' && !reduceMotion.matches) {
+      fireworks.volley(2);
     }
   }
 
@@ -187,6 +251,13 @@
 
     event.preventDefault();
     scrollToChapter(target);
+
+    // A celebratory volley for the "turn the page" and "read it again" buttons.
+    const fireworks = window.Fireworks;
+    if (fireworks && typeof fireworks.volley === 'function' && !reduceMotion.matches) {
+      if (link.closest('.hero__actions')) fireworks.volley(2);
+      else if (link.closest('.site-footer')) fireworks.volley(4);
+    }
   });
 
   // If someone opens a link like yoursite.com/#letter, land on the right chapter

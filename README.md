@@ -1,9 +1,9 @@
 # ✦ A Little Love Note — New Year 2027
 
-A small, decorative New Year website you can send to the one you love: fireworks drifting over a midnight-plum sky, a heartfelt wish, a framed photo of the two of you, and a hand-written letter — revealed as a gentle, linear story in three chapters.
+A small, decorative New Year website you can send to the one you love: fireworks drifting over a midnight-plum sky, a heartfelt wish, a turnable photo album of the two of you, and a hand-written letter — revealed as a gentle, linear story in three chapters.
 
 - **Chapter One — The Wish:** a big calligraphic *Happy New Year*, the upcoming year, and your message.
-- **Chapter Two — Our Moment:** a polaroid-style frame (with a sweet caption) and a note underneath.
+- **Chapter Two — Our Album:** a velvet-bound book you can actually turn — page by page, with 3D flips, up to 10 photos, a cover and a closing page — with a note underneath.
 - **Chapter Three — My Letter:** a cream-paper letter with a wax-seal P.S. and your signature.
 
 No frameworks, no build step, no accounts, no external requests at runtime. Everything is plain HTML, CSS and JavaScript, and the fonts are bundled locally so it loads fast and works offline.
@@ -19,21 +19,48 @@ window.LOVE_CONFIG = {
   to: "My Love",          // their name → header, tab title, "For …" line, "My dearest …,"
   from: "",               // your name → signature. Leave "" for "with all my heart"
   year: "auto",           // "auto" = upcoming New Year (Dec 2026 → 2027)
-  photo: "assets/us.jpg",
-  photoAlt: "A favourite photograph of us",
+  album: {
+    coverKicker: "Our Album",
+    coverTitle: "Us",
+    coverSubtitle: "a little book of favourite days",
+    closingTitle: "…and the best is yet to come.",
+    closingText: "Every picture with you is my favourite one.",
+    photos: [
+      { src: "assets/album/01.jpg", caption: "where it all began", date: "The first hello" },
+      // … up to 10 photos
+    ],
+  },
 };
 ```
 
-**Add your photo.** The easiest way is to replace **`assets/us.jpg`** with your own picture, keeping the same file name. A landscape (4:3) photo looks best, around 1200–1600 px wide and under ~500 KB so the page stays quick to load.
+### The album (up to 10 photos)
 
-Prefer to keep the original file? Drop your image into `assets/` under a new name and point `photo` at it, e.g. `photo: "assets/our-trip.jpg"`. If the photo ever fails to load, the page automatically falls back to the illustrated placeholder (`assets/us-placeholder.svg`), so the layout never breaks.
+The book is built from `album.photos` in `js/config.js`. There are two easy ways to fill it:
 
-**Rewrite any words (optional).** Un-comment (or add) these lines in `js/config.js`:
+1. **Replace the files** in `assets/album/` named `01.jpg` … `10.jpg`, keeping the same names. Nothing else needs to change. (A landscape **4:3** photo looks best, about **1200×900 px** and under ~500 KB each so the page stays quick.)
+2. **Or add your own list** — drop your photos anywhere in `assets/` and edit `album.photos`. Add a line to add a photo, delete a line to remove one (the album shows 1–10). Each photo can be an object:
+
+   ```js
+   { src: "assets/our-trip.jpg", caption: "one more adventure", date: "Somewhere new", alt: "Us on the beach at sunset" }
+   ```
+
+   `caption` is the handwritten line under the photo, `date` is the tiny label above it, and `alt` describes the picture for screen readers. All three are optional, and a photo can also be just its path: `"assets/album/09.jpg"`. If `alt` is left out, the caption is used; otherwise a sensible default is generated.
+
+The **cover wording** (`coverKicker`, `coverTitle`, `coverSubtitle`) and the **closing page** (`closingTitle`, `closingText`) are the other fields in `album` — rename them to anything you like.
+
+**How the pages work.** The book opens on its cover, then shows photo 1 and onward, and ends on the closing page. On wide screens you see a two-page spread; on phones it becomes a single page at a time. When the number of photos is odd, a little *“to be continued…”* page is slipped in automatically so the closing page always lands on the back of the last leaf. If a photo ever fails to load, it becomes the illustrated placeholder (`assets/us-placeholder.svg`) instead of a broken image.
+
+**Turning pages:** use the round arrow buttons, click/tap the left or right half of the book, drag/swipe sideways, or focus the album and press **← / →** (plus **Home** / **End** to jump to the cover or the closing page). Every turn sets off a little firework in the sky. The counter and a screen-reader status line keep track of where you are.
+
+> The ten files currently in `assets/album/` are stylized placeholder illustrations (colour variations of the site's artwork). They are only there so the album looks complete out of the box — swap in your own photos.
+
+### Words (optional)
+
+Un-comment (or add) these lines in `js/config.js` to rewrite the wish and the note under the album:
 
 ```js
 heroMessage: "Your own New Year wish…",
-photoCaption: "the caption written on the polaroid…",
-photoNote: "the message right below the picture…",
+photoNote: "the message right below the album…",
 ```
 
 To change the **letter itself**, edit the paragraphs inside `<article class="letter">` in `index.html` — they are plain text between `<p>` tags. (The salutation, date, signature and footer are filled in automatically from `config.js`.)
@@ -64,7 +91,7 @@ You'll need a free [GitHub](https://github.com) account. On the free plan, the r
 
 1. On GitHub, click **+ → New repository**. Name it something like `new-year-love`, choose **Public**, and click **Create repository**.
 2. On the next page click **uploading an existing file**.
-3. Drag in **the contents of this folder** (not the folder itself): `index.html`, the `css`, `js` and `assets` folders, `.nojekyll`, and optionally this `README.md`. Commit the changes.
+3. Drag in **the contents of this folder** (not the folder itself): `index.html`, the `css`, `js` and `assets` folders (including `assets/album/`), `.nojekyll`, and optionally this `README.md`. Commit the changes.
 4. Go to the repository's **Settings → Pages**. Under *Build and deployment* choose **Deploy from a branch**, Branch: **`main`**, folder: **`/ (root)`**, then **Save**.
 5. Wait about a minute. Your site is live at:
 
@@ -92,11 +119,11 @@ Then enable Pages once, exactly as in step 4 above (**Settings → Pages → Dep
 
 ### Updating the live site later
 
-Edit `js/config.js` (or swap `assets/us.jpg`), save, then either upload the changed file again on GitHub (**Add file → Upload files**) or run:
+Edit `js/config.js` or swap the photos in `assets/album/`, save, then either upload the changed files again on GitHub (**Add file → Upload files**) or run:
 
 ```powershell
 git add .
-git commit -m "Update photo and names"
+git commit -m "Update our photos and names"
 git push
 ```
 
@@ -104,7 +131,7 @@ GitHub Pages republishes automatically in about a minute. If you still see the o
 
 ### Sharing it
 
-Send the link on New Year's Eve and add a little message of your own. On phones it opens as a single, smooth vertical story, with the chapters in a pill bar at the bottom. (Tip: you can also share a direct link to a chapter, e.g. `…/new-year-love/#letter`.)
+Send the link on New Year's Eve and add a little message of your own. On phones it opens as a single, smooth vertical story, with the chapters in a pill bar at the bottom. (Tip: you can also share a direct link to a chapter, e.g. `…/new-year-love/#moment` or `…/new-year-love/#letter`.)
 
 ---
 
@@ -113,28 +140,31 @@ Send the link on New Year's Eve and add a little message of your own. On phones 
 | Path | What it does |
 | --- | --- |
 | `index.html` | All the page structure and the letter's text. |
-| `css/styles.css` | The whole look: night sky, gold frame, polaroid, paper letter, responsive and reduced-motion styles. |
+| `css/styles.css` | The whole look: night sky, gold frame, the turnable album, paper letter, animations, responsive and reduced-motion styles. |
 | `css/fonts.css` | The three typefaces, embedded in the stylesheet so they load everywhere (including double-clicked files). |
-| `js/config.js` | **Your names, year, photo and optional wording — edit this one.** |
-| `js/main.js` | Applies the config, random stars, reveal animations, chapter navigation and reading progress. |
-| `js/fireworks.js` | Canvas fireworks: peonies, chrysanthemums, willows, rings and hearts, plus tap-to-launch and cursor sparkles. |
+| `js/config.js` | **Your names, year, album photos and optional wording — edit this one.** |
+| `js/main.js` | Applies the config, glowing letter-by-letter title, shooting stars and golden motes, pointer parallax, reveal animations, chapter navigation, volleys and reading progress. |
+| `js/album.js` | Builds the photo album from `config.js` and handles page turns (buttons, taps, swipes, keyboard), counter/status text and layout changes. |
+| `js/fireworks.js` | Canvas fireworks: peonies, chrysanthemums, willows, rings, hearts, kamuro, palms, crossettes, pinwheels, strobes and double rings, plus rising shell volleys, tap-to-launch, page-turn blooms and cursor sparkles. |
 | `js/music.js` | A soft music-box waltz generated live with the Web Audio API — no audio files. |
-| `assets/us.jpg` | The couple photo (currently a stylized placeholder illustration). **Replace with your own.** |
-| `assets/us-placeholder.svg` | Illustrated fallback shown if the photo is missing. |
+| `assets/album/01.jpg`–`10.jpg` | The ten album photos (currently stylized placeholder illustrations). **Replace with your own.** |
+| `assets/us-placeholder.svg` | Illustrated fallback shown if an album photo is missing. |
+| `assets/us.jpg` | Zero-photo fallback used only if `album.photos` is left completely empty. |
 | `assets/fonts/` | The original WOFF2 files for Cormorant Garamond, Great Vibes and Montserrat (already embedded in `css/fonts.css`; kept here for reference). |
 | `.nojekyll` | Tells GitHub Pages to serve the files as-is. |
 
 ### Little details worth knowing
 
 - **Music:** the page never autoplays sound. The music-box melody is armed by default and begins on the first tap, click or keypress (the **Music** button in the header shows its state). Tap that button any time to mute or unmute; the choice is remembered on the next visit. If the browser blocks audio, the site works perfectly without it.
-- **Fireworks:** the sky bursts on its own, and you can click or tap any empty patch of sky to set one off yourself. On desktop, moving the pointer leaves a faint trail of gold dust. In the letter chapter the show quiets down so the letter stays easy to read.
-- **Reduced motion:** if your device asks for reduced motion, the fireworks are painted as a single still scene and all animation, smooth scrolling and reveals are switched off.
-- **Accessibility:** proper headings, a skip link, visible focus rings, real buttons and links, and enough color contrast for the body text.
+- **Fireworks:** the sky bursts on its own — solo shells, quick volleys, and special shapes (hearts, kamuro, palms, crossettes, pinwheels, strobes, double rings) — and you can click or tap any empty patch of sky to set one off yourself. Turning an album page adds a small bloom, the “Turn the page” and “Read it again” buttons send up a little volley, and arriving at the letter gets a quiet send-off. On desktop, moving the pointer leaves a faint trail of gold dust. In the letter chapter the show quiets down so the letter stays easy to read.
+- **Animations everywhere:** the *Happy* letters rise in one by one while *New Year* shimmers; shooting stars, rising golden motes and drifting bokeh fill the sky; the gold frame corners twinkle and the brand mark glows; buttons have a slow shine sweep; sections reveal with their own fade/slide/zoom/blur flavours and growing eyebrow lines; the album glows, photos lift on hover, wax seals pulse and hearts beat; the header progress bar ends in a little spark. All of it is CSS/Canvas — no libraries.
+- **Reduced motion:** if your device asks for reduced motion, the fireworks are painted as a single still scene and all animation, smooth scrolling, parallax and reveals are switched off; the album still works and turns instantly.
+- **Accessibility:** proper headings, a skip link, visible focus rings, real buttons and links, a focusable album with arrow-key controls, a live status line for page turns, meaningful `alt` text on photos, and enough color contrast for the body text.
 - **Fonts:** Cormorant Garamond, Great Vibes and Montserrat are open-source fonts from Google Fonts, used under the SIL Open Font License; they are embedded in `css/fonts.css`, so the site never calls out to a CDN.
 
 ### A quick note on privacy
 
-Anything in a public GitHub Pages site is visible to anyone who has the link (and can be indexed by search engines). Keep the letter sweet rather than sensitive, and don't put an address, phone number or anything private in the photo. If you want it truly private, share the link only with your person — or use unlisted hosting instead.
+Anything in a public GitHub Pages site is visible to anyone who has the link (and can be indexed by search engines). Keep the letter sweet rather than sensitive, and don't put an address, phone number or anything private in the photos. If you want it truly private, share the link only with your person — or use unlisted hosting instead.
 
 ---
 

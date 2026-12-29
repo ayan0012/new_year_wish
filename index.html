@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Happy New Year, My Love ✦ A Little Love Note</title>
-  <meta name="description" content="A little New Year wish, our favourite frame, and a letter from my heart to yours.">
+  <meta name="description" content="A little New Year wish, a turnable album of our favourite photos, and a letter from my heart to yours.">
   <meta name="theme-color" content="#0a0718">
   <meta name="color-scheme" content="dark">
   <meta property="og:title" content="Happy New Year, My Love ✦">
@@ -50,6 +50,8 @@
     <div class="sky__aurora sky__aurora--two"></div>
     <div class="sky__aurora sky__aurora--three"></div>
     <div class="stars" id="stars"></div>
+    <div class="shooting-stars" id="shootingStars"></div>
+    <div class="motes" id="motes"></div>
     <div class="bokeh">
       <span style="--x: 8%;  --y: 74%; --s: 150px; --o: .16; --d: 0s;"></span>
       <span style="--x: 88%; --y: 64%; --s: 210px; --o: .12; --d: -4s;"></span>
@@ -92,7 +94,7 @@
         <span class="nav__num">01</span><span class="nav__label">The Wish</span>
       </a>
       <a class="nav__link" href="#moment" data-nav="moment">
-        <span class="nav__num">02</span><span class="nav__label">Our Moment</span>
+        <span class="nav__num">02</span><span class="nav__label">Our Album</span>
       </a>
       <a class="nav__link" href="#letter" data-nav="letter">
         <span class="nav__num">03</span><span class="nav__label">My Letter</span>
@@ -131,8 +133,8 @@
         </p>
 
         <h1 class="hero__title" id="wishTitle">
-          <span class="hero__happy reveal" style="--delay: .14s;">Happy</span>
-          <span class="hero__newyear reveal" style="--delay: .24s;">New Year</span>
+          <span class="hero__happy">Happy</span>
+          <span class="hero__newyear reveal reveal--script" style="--delay: .3s;">New Year</span>
         </h1>
 
         <div class="hero__year reveal" style="--delay: .4s;">
@@ -164,48 +166,52 @@
     </section>
 
     <!-- ============================================================
-         CHAPTER 02 — OUR MOMENT
+         CHAPTER 02 — OUR ALBUM
+         A turnable photo album, built by js/album.js from the photos
+         listed in js/config.js (up to 10). Two-page spread on wide
+         screens, one page at a time on phones.
          ============================================================ -->
     <section class="chapter chapter--moment" id="moment" data-chapter="moment" aria-labelledby="momentTitle">
       <div class="moment">
         <header class="moment__head">
           <p class="eyebrow reveal">
             <span class="eyebrow__line" aria-hidden="true"></span>
-            <span>Chapter Two · Our Moment</span>
+            <span>Chapter Two · Our Album</span>
             <span class="eyebrow__line" aria-hidden="true"></span>
           </p>
-          <h2 class="chapter__title reveal" id="momentTitle" style="--delay: .08s;">
-            Us, in <em>one little frame.</em>
+          <h2 class="chapter__title reveal reveal--zoom" id="momentTitle" style="--delay: .08s;">
+            Us, in <em>little squares.</em>
           </h2>
         </header>
 
-        <div class="moment__photo reveal" style="--delay: .16s;">
-          <figure class="polaroid">
-            <span class="polaroid__tape polaroid__tape--left" aria-hidden="true"></span>
-            <span class="polaroid__tape polaroid__tape--right" aria-hidden="true"></span>
+        <div class="album reveal reveal--zoom" id="album" style="--delay: .16s;" tabindex="0" role="group" aria-roledescription="photo album" aria-label="Our photo album — use the left and right arrow keys to turn the pages">
+          <div class="album__stage" id="albumStage">
+            <span class="album__glow" aria-hidden="true"></span>
+            <div class="album__book" id="albumBook"></div>
+          </div>
 
-            <div class="polaroid__photo">
-              <img id="couplePhoto" src="assets/us.jpg" alt="A favourite photograph of us" width="1200" height="900" decoding="async">
-              <span class="polaroid__sheen" aria-hidden="true"></span>
-              <span class="polaroid__grain" aria-hidden="true"></span>
-            </div>
+          <div class="album__controls">
+            <button class="album__arrow" type="button" data-album-prev aria-label="Previous page" disabled>
+              <svg aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </button>
+            <p class="album__counter" data-album-counter>Our album</p>
+            <button class="album__arrow" type="button" data-album-next aria-label="Open our album">
+              <svg aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </button>
+          </div>
 
-            <figcaption class="polaroid__caption">
-              <span data-bind="photoCaption">us, and my favourite kind of forever.</span>
-              <svg class="polaroid__heart" aria-hidden="true"><use href="#icon-heart"></use></svg>
-            </figcaption>
-
-            <span class="polaroid__sticker" aria-hidden="true">
-              <svg><use href="#icon-heart"></use></svg>
-            </span>
-          </figure>
+          <p class="album__hint" aria-hidden="true">
+            <span class="album__hint--pointer">Click a page, drag, or press ← →</span>
+            <span class="album__hint--touch">Swipe or tap a page to turn it</span>
+          </p>
+          <p class="visually-hidden" data-album-status role="status" aria-live="polite"></p>
         </div>
 
-        <div class="moment__note reveal" style="--delay: .28s;">
+        <div class="moment__note reveal reveal--blur" style="--delay: .28s;">
           <span class="moment__note-mark" aria-hidden="true"><i></i><svg><use href="#icon-sparkle"></use></svg><i></i></span>
           <p data-bind="photoNote">
-            Of all the moments I’m thankful for, every single one has you in it.
-            Here’s to more laughter, more adventures, and a whole new year of us.
+            Ten little squares, a thousand favourite days. Every frame with you is my favourite one —
+            here’s to filling the next album too.
           </p>
         </div>
 
@@ -224,18 +230,18 @@
     <section class="chapter chapter--letter" id="letter" data-chapter="letter" aria-labelledby="letterTitle">
       <div class="letter-wrap">
         <div class="letter-intro">
-          <p class="eyebrow reveal">
+          <p class="eyebrow reveal reveal--left">
             <span class="eyebrow__line" aria-hidden="true"></span>
             <span>Chapter Three · My Letter</span>
           </p>
-          <h2 class="chapter__title chapter__title--left reveal" id="letterTitle" style="--delay: .08s;">
+          <h2 class="chapter__title chapter__title--left reveal reveal--left" id="letterTitle" style="--delay: .08s;">
             Some things are better <em>written down.</em>
           </h2>
-          <p class="letter-intro__text reveal" style="--delay: .16s;">
+          <p class="letter-intro__text reveal reveal--left" style="--delay: .16s;">
             Words I mean with my whole heart — for you to keep, today and every day after.
           </p>
 
-          <div class="letter-intro__ps reveal" style="--delay: .26s;">
+          <div class="letter-intro__ps reveal reveal--left" style="--delay: .26s;">
             <div class="wax-seal" aria-hidden="true">
               <svg><use href="#icon-heart"></use></svg>
             </div>
@@ -243,7 +249,7 @@
           </div>
         </div>
 
-        <article class="letter reveal" style="--delay: .18s;" aria-label="A love letter to you">
+        <article class="letter reveal reveal--right" style="--delay: .18s;" aria-label="A love letter to you">
           <div class="letter__top">
             <span class="letter__date" data-bind="letterDate">January 1, 2027</span>
             <svg class="letter__mark" aria-hidden="true"><use href="#icon-sparkle"></use></svg>
@@ -318,6 +324,7 @@
   <script src="js/config.js"></script>
   <script src="js/fireworks.js" defer></script>
   <script src="js/music.js" defer></script>
+  <script src="js/album.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
