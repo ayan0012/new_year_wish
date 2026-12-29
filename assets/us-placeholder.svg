@@ -1,0 +1,444 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="An illustration of a couple sitting on a hill, watching fireworks together on New Year's Eve">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#08061f"/>
+      <stop offset=".28" stop-color="#170d36"/>
+      <stop offset=".5" stop-color="#37164f"/>
+      <stop offset=".68" stop-color="#752b5c"/>
+      <stop offset=".8" stop-color="#bf566b"/>
+      <stop offset=".89" stop-color="#e58b78"/>
+    </linearGradient>
+    <radialGradient id="horizonGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffc58f" stop-opacity=".55"/>
+      <stop offset=".45" stop-color="#f58a7e" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#f58a7e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGold" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd58a" stop-opacity=".34"/>
+      <stop offset=".45" stop-color="#ffb36b" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#ffb36b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRose" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffa9c4" stop-opacity=".34"/>
+      <stop offset=".45" stop-color="#c9a0ff" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#c9a0ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowBlue" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#c6e6ff" stop-opacity=".3"/>
+      <stop offset=".5" stop-color="#a9bfff" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#a9bfff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lanternGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffdd9a" stop-opacity=".85"/>
+      <stop offset=".35" stop-color="#ffb765" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#ffb765" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#742c5c"/>
+      <stop offset=".45" stop-color="#3d1a4d"/>
+      <stop offset="1" stop-color="#1a0b2d"/>
+    </linearGradient>
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a184c"/>
+      <stop offset="1" stop-color="#170a29"/>
+    </linearGradient>
+    <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#200e35"/>
+      <stop offset=".55" stop-color="#110722"/>
+      <stop offset="1" stop-color="#080411"/>
+    </linearGradient>
+    <linearGradient id="shootingStar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff4dc" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff4dc" stop-opacity=".95"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx=".5" cy=".47" r=".72">
+      <stop offset=".55" stop-color="#04030c" stop-opacity="0"/>
+      <stop offset="1" stop-color="#04030c" stop-opacity=".62"/>
+    </radialGradient>
+
+    <!-- Reusable firework rays (all start from 0,0 and point up) -->
+    <g id="rayGoldLong" fill="none" stroke-linecap="round">
+      <line x1="0" y1="-34" x2="0" y2="-188" stroke="#ffd58a" stroke-width="3"/>
+      <line x1="0" y1="-188" x2="0" y2="-204" stroke="#ffe9bf" stroke-width="1.4" opacity=".7"/>
+      <circle cx="0" cy="-198" r="4.2" fill="#fff5dd"/>
+    </g>
+    <g id="rayGoldMid" fill="none" stroke-linecap="round">
+      <line x1="0" y1="-34" x2="0" y2="-154" stroke="#ffca7f" stroke-width="2.7"/>
+      <circle cx="0" cy="-164" r="3.8" fill="#ffedc9"/>
+    </g>
+    <g id="rayGoldShort" fill="none" stroke-linecap="round">
+      <line x1="0" y1="-32" x2="0" y2="-108" stroke="#ffb56f" stroke-width="2.3"/>
+      <circle cx="0" cy="-116" r="3.2" fill="#ffe4b8"/>
+    </g>
+    <g id="rayRoseLong" fill="none" stroke-linecap="round">
+      <line x1="0" y1="-32" x2="0" y2="-172" stroke="#ffa9c4" stroke-width="2.9"/>
+      <line x1="0" y1="-172" x2="0" y2="-190" stroke="#ffd8e3" stroke-width="1.4" opacity=".75"/>
+      <circle cx="0" cy="-184" r="4" fill="#fff0f4"/>
+    </g>
+    <g id="rayRoseMid" fill="none" stroke-linecap="round">
+      <line x1="0" y1="-32" x2="0" y2="-140" stroke="#ff8fb4" stroke-width="2.6"/>
+      <circle cx="0" cy="-149" r="3.6" fill="#ffdbe6"/>
+    </g>
+    <g id="rayRoseShort" fill="none" stroke-linecap="round">
+      <line x1="0" y1="-30" x2="0" y2="-98" stroke="#d2b2ff" stroke-width="2.2"/>
+      <circle cx="0" cy="-106" r="3" fill="#efe4ff"/>
+    </g>
+    <g id="rayBlueLong" fill="none" stroke-linecap="round">
+      <line x1="0" y1="-24" x2="0" y2="-104" stroke="#c6e6ff" stroke-width="2.3"/>
+      <circle cx="0" cy="-111" r="3.2" fill="#f2fbff"/>
+    </g>
+    <g id="rayBlueShort" fill="none" stroke-linecap="round">
+      <line x1="0" y1="-24" x2="0" y2="-74" stroke="#a9c8ff" stroke-width="2"/>
+      <circle cx="0" cy="-80" r="2.6" fill="#e8f4ff"/>
+    </g>
+    <g id="raySmall" fill="none" stroke-linecap="round">
+      <line x1="0" y1="-18" x2="0" y2="-66" stroke="#ffd794" stroke-width="2.2"/>
+      <circle cx="0" cy="-72" r="3" fill="#fff0cf"/>
+    </g>
+  </defs>
+
+  <!-- ===== Sky ===== -->
+  <rect width="1200" height="900" fill="url(#sky)"/>
+  <ellipse cx="600" cy="612" rx="660" ry="210" fill="url(#horizonGlow)"/>
+
+  <!-- Stars -->
+  <g fill="#fff">
+    <circle cx="68" cy="92" r="1.6" opacity=".8"/>
+    <circle cx="128" cy="182" r="1.1" opacity=".65"/>
+    <circle cx="186" cy="58" r="2" opacity=".85"/>
+    <circle cx="238" cy="142" r="1.2" opacity=".55"/>
+    <circle cx="294" cy="42" r="1.4" opacity=".75"/>
+    <circle cx="470" cy="78" r="1.8" opacity=".8"/>
+    <circle cx="520" cy="182" r="1.1" opacity=".6"/>
+    <circle cx="742" cy="60" r="1.6" opacity=".8"/>
+    <circle cx="806" cy="128" r="1.2" opacity=".6"/>
+    <circle cx="962" cy="58" r="2" opacity=".82"/>
+    <circle cx="1048" cy="246" r="1.3" opacity=".65"/>
+    <circle cx="1118" cy="152" r="1.8" opacity=".8"/>
+    <circle cx="1152" cy="300" r="1.2" opacity=".55"/>
+    <circle cx="46" cy="320" r="1.5" opacity=".65"/>
+    <circle cx="146" cy="420" r="1.3" opacity=".55"/>
+    <circle cx="252" cy="498" r="1.7" opacity=".65"/>
+    <circle cx="432" cy="468" r="1.2" opacity=".55"/>
+    <circle cx="672" cy="520" r="1.4" opacity=".5"/>
+    <circle cx="1130" cy="488" r="1.6" opacity=".6"/>
+    <circle cx="978" cy="540" r="1.2" opacity=".5"/>
+    <circle cx="548" cy="255" r="1.3" opacity=".6"/>
+    <circle cx="722" cy="316" r="1.5" opacity=".6"/>
+  </g>
+  <g fill="#ffd9a8">
+    <circle cx="402" cy="566" r="2.2" opacity=".85"/>
+    <circle cx="770" cy="470" r="1.8" opacity=".7"/>
+    <circle cx="888" cy="566" r="1.5" opacity=".55"/>
+    <circle cx="66" cy="508" r="1.9" opacity=".7"/>
+    <circle cx="1080" cy="110" r="1.7" opacity=".8"/>
+  </g>
+  <!-- Twinkling star crosses -->
+  <g stroke="#fff4dc" stroke-width="1.3" stroke-linecap="round" opacity=".85">
+    <path d="M188 56v-8M188 56v8M180 56h8M196 56h-8" transform="translate(0,320)"/>
+    <path d="M100 10v-9M100 10v9M91 10h9M109 10h-9" transform="translate(878,38)"/>
+    <path d="M100 10v-7M100 10v7M93 10h7M107 10h-7" transform="translate(10,330)"/>
+    <path d="M100 10v-7M100 10v7M93 10h7M107 10h-7" transform="translate(580,470)"/>
+  </g>
+  <!-- Shooting star -->
+  <line x1="932" y1="64" x2="1052" y2="126" stroke="url(#shootingStar)" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="1054" cy="127" r="3" fill="#fff6e3"/>
+
+  <!-- ===== Fireworks ===== -->
+  <!-- Burst A: champagne peony, left -->
+  <circle cx="340" cy="250" r="280" fill="url(#glowGold)"/>
+  <g transform="translate(340 250)">
+    <g fill="none" stroke-linecap="round" opacity=".78">
+      <circle r="58" stroke="#ffcf88" stroke-width="1.2" stroke-dasharray="2 12"/>
+      <circle r="104" stroke="#ffb878" stroke-width="1.3" stroke-dasharray="2 17"/>
+      <circle r="152" stroke="#ffd99d" stroke-width="1.2" stroke-dasharray="2 22"/>
+    </g>
+    <use href="#rayGoldLong" transform="rotate(0)"/>
+    <use href="#rayGoldMid" transform="rotate(12.86)"/>
+    <use href="#rayGoldShort" transform="rotate(25.71)"/>
+    <use href="#rayGoldLong" transform="rotate(38.57)"/>
+    <use href="#rayGoldMid" transform="rotate(51.43)"/>
+    <use href="#rayGoldLong" transform="rotate(64.29)"/>
+    <use href="#rayGoldShort" transform="rotate(77.14)"/>
+    <use href="#rayGoldMid" transform="rotate(90)"/>
+    <use href="#rayGoldLong" transform="rotate(102.86)"/>
+    <use href="#rayGoldShort" transform="rotate(115.71)"/>
+    <use href="#rayGoldLong" transform="rotate(128.57)"/>
+    <use href="#rayGoldMid" transform="rotate(141.43)"/>
+    <use href="#rayGoldShort" transform="rotate(154.29)"/>
+    <use href="#rayGoldLong" transform="rotate(167.14)"/>
+    <use href="#rayGoldMid" transform="rotate(180)"/>
+    <use href="#rayGoldLong" transform="rotate(192.86)"/>
+    <use href="#rayGoldShort" transform="rotate(205.71)"/>
+    <use href="#rayGoldMid" transform="rotate(218.57)"/>
+    <use href="#rayGoldLong" transform="rotate(231.43)"/>
+    <use href="#rayGoldShort" transform="rotate(244.29)"/>
+    <use href="#rayGoldLong" transform="rotate(257.14)"/>
+    <use href="#rayGoldMid" transform="rotate(270)"/>
+    <use href="#rayGoldShort" transform="rotate(282.86)"/>
+    <use href="#rayGoldLong" transform="rotate(295.71)"/>
+    <use href="#rayGoldMid" transform="rotate(308.57)"/>
+    <use href="#rayGoldShort" transform="rotate(321.43)"/>
+    <use href="#rayGoldLong" transform="rotate(334.29)"/>
+    <use href="#rayGoldMid" transform="rotate(347.14)"/>
+    <!-- inner rose-pink ring -->
+    <g stroke="#ffb0c3" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".9">
+      <line x1="0" y1="-26" x2="0" y2="-86" transform="rotate(6.4)"/>
+      <line x1="0" y1="-26" x2="0" y2="-74" transform="rotate(45)"/>
+      <line x1="0" y1="-26" x2="0" y2="-86" transform="rotate(83.6)"/>
+      <line x1="0" y1="-26" x2="0" y2="-74" transform="rotate(122.1)"/>
+      <line x1="0" y1="-26" x2="0" y2="-86" transform="rotate(160.7)"/>
+      <line x1="0" y1="-26" x2="0" y2="-74" transform="rotate(199.3)"/>
+      <line x1="0" y1="-26" x2="0" y2="-86" transform="rotate(237.9)"/>
+      <line x1="0" y1="-26" x2="0" y2="-74" transform="rotate(276.4)"/>
+      <line x1="0" y1="-26" x2="0" y2="-86" transform="rotate(315)"/>
+      <line x1="0" y1="-26" x2="0" y2="-74" transform="rotate(353.6)"/>
+    </g>
+    <circle r="15" fill="#fff4dc" opacity=".85"/>
+  </g>
+
+  <!-- Burst B: rose & lavender heart-ish ring, right -->
+  <circle cx="880" cy="208" r="250" fill="url(#glowRose)"/>
+  <g transform="translate(880 208)">
+    <g fill="none" stroke-linecap="round" opacity=".72">
+      <circle r="50" stroke="#ffc2d6" stroke-width="1.2" stroke-dasharray="2 12"/>
+      <circle r="96" stroke="#d8bcff" stroke-width="1.2" stroke-dasharray="2 16"/>
+      <circle r="142" stroke="#ffb1c8" stroke-width="1.1" stroke-dasharray="2 21"/>
+    </g>
+    <use href="#rayRoseLong" transform="rotate(0)"/>
+    <use href="#rayRoseMid" transform="rotate(15)"/>
+    <use href="#rayRoseShort" transform="rotate(30)"/>
+    <use href="#rayRoseLong" transform="rotate(45)"/>
+    <use href="#rayRoseMid" transform="rotate(60)"/>
+    <use href="#rayRoseLong" transform="rotate(75)"/>
+    <use href="#rayRoseShort" transform="rotate(90)"/>
+    <use href="#rayRoseMid" transform="rotate(105)"/>
+    <use href="#rayRoseLong" transform="rotate(120)"/>
+    <use href="#rayRoseShort" transform="rotate(135)"/>
+    <use href="#rayRoseLong" transform="rotate(150)"/>
+    <use href="#rayRoseMid" transform="rotate(165)"/>
+    <use href="#rayRoseShort" transform="rotate(180)"/>
+    <use href="#rayRoseLong" transform="rotate(195)"/>
+    <use href="#rayRoseMid" transform="rotate(210)"/>
+    <use href="#rayRoseLong" transform="rotate(225)"/>
+    <use href="#rayRoseShort" transform="rotate(240)"/>
+    <use href="#rayRoseMid" transform="rotate(255)"/>
+    <use href="#rayRoseLong" transform="rotate(270)"/>
+    <use href="#rayRoseShort" transform="rotate(285)"/>
+    <use href="#rayRoseLong" transform="rotate(300)"/>
+    <use href="#rayRoseMid" transform="rotate(315)"/>
+    <use href="#rayRoseShort" transform="rotate(330)"/>
+    <use href="#rayRoseLong" transform="rotate(345)"/>
+    <g fill="#fff0f4">
+      <circle cx="0" cy="-60" r="4" transform="rotate(22.5)"/>
+      <circle cx="0" cy="-58" r="4" transform="rotate(67.5)"/>
+      <circle cx="0" cy="-62" r="4" transform="rotate(112.5)"/>
+      <circle cx="0" cy="-58" r="4" transform="rotate(157.5)"/>
+      <circle cx="0" cy="-62" r="4" transform="rotate(202.5)"/>
+      <circle cx="0" cy="-58" r="4" transform="rotate(247.5)"/>
+      <circle cx="0" cy="-62" r="4" transform="rotate(292.5)"/>
+      <circle cx="0" cy="-58" r="4" transform="rotate(337.5)"/>
+    </g>
+    <circle r="14" fill="#fff0f5" opacity=".85"/>
+  </g>
+
+  <!-- Burst C: icy blue little burst, top centre -->
+  <circle cx="628" cy="114" r="150" fill="url(#glowBlue)"/>
+  <g transform="translate(628 114)">
+    <use href="#rayBlueLong" transform="rotate(0)"/>
+    <use href="#rayBlueShort" transform="rotate(22.5)"/>
+    <use href="#rayBlueLong" transform="rotate(45)"/>
+    <use href="#rayBlueShort" transform="rotate(67.5)"/>
+    <use href="#rayBlueLong" transform="rotate(90)"/>
+    <use href="#rayBlueShort" transform="rotate(112.5)"/>
+    <use href="#rayBlueLong" transform="rotate(135)"/>
+    <use href="#rayBlueShort" transform="rotate(157.5)"/>
+    <use href="#rayBlueLong" transform="rotate(180)"/>
+    <use href="#rayBlueShort" transform="rotate(202.5)"/>
+    <use href="#rayBlueLong" transform="rotate(225)"/>
+    <use href="#rayBlueShort" transform="rotate(247.5)"/>
+    <use href="#rayBlueLong" transform="rotate(270)"/>
+    <use href="#rayBlueShort" transform="rotate(292.5)"/>
+    <use href="#rayBlueLong" transform="rotate(315)"/>
+    <use href="#rayBlueShort" transform="rotate(337.5)"/>
+    <circle r="9" fill="#eef8ff" opacity=".8"/>
+  </g>
+
+  <!-- Burst D: small gold burst, far right -->
+  <circle cx="1062" cy="392" r="130" fill="url(#glowGold)"/>
+  <g transform="translate(1062 392)">
+    <use href="#raySmall" transform="rotate(0)"/>
+    <use href="#raySmall" transform="rotate(25.71)"/>
+    <use href="#raySmall" transform="rotate(51.43)"/>
+    <use href="#raySmall" transform="rotate(77.14)"/>
+    <use href="#raySmall" transform="rotate(102.86)"/>
+    <use href="#raySmall" transform="rotate(128.57)"/>
+    <use href="#raySmall" transform="rotate(154.29)"/>
+    <use href="#raySmall" transform="rotate(180)"/>
+    <use href="#raySmall" transform="rotate(205.71)"/>
+    <use href="#raySmall" transform="rotate(231.43)"/>
+    <use href="#raySmall" transform="rotate(257.14)"/>
+    <use href="#raySmall" transform="rotate(282.86)"/>
+    <use href="#raySmall" transform="rotate(308.57)"/>
+    <use href="#raySmall" transform="rotate(334.29)"/>
+    <circle r="7" fill="#fff2d4" opacity=".8"/>
+  </g>
+
+  <!-- Falling glitter & smoke trails -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M258 418 C262 452 252 486 242 512" stroke="#ffd38c" stroke-width="2" opacity=".55"/>
+    <path d="M318 446 C322 478 326 502 322 528" stroke="#ffc479" stroke-width="1.8" opacity=".45"/>
+    <path d="M402 420 C408 450 416 472 424 492" stroke="#ffdc9e" stroke-width="1.8" opacity=".45"/>
+    <path d="M796 362 C792 392 798 418 806 444" stroke="#ffb4cb" stroke-width="2" opacity=".5"/>
+    <path d="M868 372 C870 398 876 420 882 440" stroke="#e0c4ff" stroke-width="1.8" opacity=".42"/>
+    <path d="M946 358 C952 384 958 404 968 422" stroke="#ffc2d4" stroke-width="1.8" opacity=".45"/>
+  </g>
+  <g fill="#ffe4b0">
+    <circle cx="242" cy="524" r="3" opacity=".75"/>
+    <circle cx="268" cy="490" r="2.2" opacity=".65"/>
+    <circle cx="223" cy="468" r="2" opacity=".55"/>
+    <circle cx="372" cy="468" r="2.6" opacity=".6"/>
+    <circle cx="428" cy="500" r="2.2" opacity=".55"/>
+    <circle cx="408" cy="544" r="1.8" opacity=".45"/>
+    <circle cx="312" cy="552" r="2" opacity=".45"/>
+  </g>
+  <g fill="#ffb7ca">
+    <circle cx="808" cy="452" r="2.8" opacity=".7"/>
+    <circle cx="884" cy="448" r="2.2" opacity=".6"/>
+    <circle cx="972" cy="430" r="2.4" opacity=".6"/>
+    <circle cx="840" cy="490" r="1.8" opacity=".45"/>
+    <circle cx="924" cy="486" r="2" opacity=".45"/>
+  </g>
+  <g fill="#cfe8ff">
+    <circle cx="574" cy="196" r="2" opacity=".55"/>
+    <circle cx="692" cy="186" r="2.2" opacity=".55"/>
+    <circle cx="638" cy="232" r="1.7" opacity=".45"/>
+    <circle cx="590" cy="246" r="1.6" opacity=".4"/>
+  </g>
+
+  <!-- ===== Distant water + hills ===== -->
+  <rect x="0" y="596" width="1200" height="80" fill="url(#water)"/>
+  <g fill="none" stroke-linecap="round" opacity=".55">
+    <path d="M420 612 H520" stroke="#ffc79c" stroke-width="2.2"/>
+    <path d="M560 622 H660" stroke="#ffae9f" stroke-width="1.6"/>
+    <path d="M380 630 H470" stroke="#f8a2a0" stroke-width="1.5"/>
+    <path d="M640 638 H720" stroke="#d394c2" stroke-width="1.4"/>
+    <path d="M470 644 H560" stroke="#f7a6a6" stroke-width="1.2"/>
+    <path d="M760 618 H838" stroke="#ffb7a6" stroke-width="1.4"/>
+  </g>
+  <path d="M0 602 C120 578 240 590 356 596 C478 570 600 580 720 598 C850 578 1000 568 1200 590 L1200 640 L0 640 Z" fill="url(#hillFar)" opacity=".92"/>
+  <path d="M0 612 C160 600 300 608 450 612 C620 602 800 608 960 614 C1060 606 1140 604 1200 608 L1200 660 L0 660 Z" fill="#1b0b30" opacity=".86"/>
+
+  <!-- Soft mist -->
+  <ellipse cx="520" cy="612" rx="520" ry="28" fill="#ffbf9d" opacity=".14"/>
+
+  <!-- ===== Foreground hill ===== -->
+  <path d="M0 900 L0 754 C170 706 350 664 556 660 C748 656 930 712 1200 690 L1200 900 Z" fill="url(#hillNear)"/>
+  <path d="M0 754 C170 706 350 664 556 660 C748 656 930 712 1200 690" fill="none" stroke="#ffb086" stroke-width="2" opacity=".22"/>
+
+  <!-- Grass wisps on the ridge -->
+  <g fill="none" stroke="#2c1646" stroke-width="3" stroke-linecap="round">
+    <path d="M96 742 q4 -18 12 -26 M108 740 q2 -14 10 -20 M128 734 q3 -15 10 -22 M190 722 q3 -16 11 -23 M206 718 q4 -12 10 -18"/>
+    <path d="M300 696 q4 -16 11 -24 M316 692 q2 -12 9 -18 M388 680 q4 -14 12 -21 M414 677 q2 -12 8 -18"/>
+    <path d="M466 668 q4 -14 10 -20 M486 666 q2 -11 8 -16 M790 672 q4 -14 11 -20 M812 675 q2 -11 8 -17"/>
+    <path d="M902 690 q4 -15 11 -23 M928 694 q3 -13 10 -19 M1010 702 q4 -14 11 -21 M1082 700 q3 -13 9 -19 M1138 694 q4 -14 10 -20"/>
+  </g>
+
+  <!-- ===== Our little picnic on the hill ===== -->
+  <!-- Blanket -->
+  <path d="M498 674 C548 656 712 650 782 666 C800 674 790 686 752 691 C690 698 578 698 520 690 C496 686 488 679 498 674 Z" fill="#6f2443"/>
+  <path d="M512 675 C570 660 712 656 770 668" fill="none" stroke="#f1a2a8" stroke-width="2.5" opacity=".4"/>
+  <path d="M524 683 C590 672 712 670 774 678" fill="none" stroke="#f6c08f" stroke-width="2" opacity=".32" stroke-dasharray="10 9"/>
+  <path d="M538 690 C600 684 694 684 742 688" fill="none" stroke="#3e132a" stroke-width="2.5" opacity=".5"/>
+  <g fill="none" stroke="#c27b86" stroke-width="2" stroke-linecap="round" opacity=".65">
+    <path d="M502 682 l-10 4 M512 690 l-11 4 M778 680 l9 4 M768 690 l9 4"/>
+  </g>
+
+  <!-- Lantern glow + lantern -->
+  <circle cx="548" cy="642" r="86" fill="url(#lanternGlow)"/>
+  <g>
+    <path d="M540 632 q8 -17 16 0" fill="none" stroke="#f3c383" stroke-width="2.4" stroke-linecap="round"/>
+    <rect x="533" y="632" width="30" height="7" rx="2.2" fill="#3b1c2e"/>
+    <rect x="536" y="638" width="24" height="30" rx="5" fill="#ffd68c"/>
+    <rect x="536" y="638" width="24" height="30" rx="5" fill="none" stroke="#3b1c2e" stroke-width="2.4"/>
+    <path d="M548 642 C543 651 543 659 548 664 C553 659 553 651 548 642 Z" fill="#fff8dd"/>
+    <rect x="531" y="666" width="34" height="7" rx="2.4" fill="#3b1c2e"/>
+    <line x1="543" y1="640" x2="543" y2="666" stroke="#5b2a3a" stroke-width="1.6" opacity=".55"/>
+    <line x1="553" y1="640" x2="553" y2="666" stroke="#5b2a3a" stroke-width="1.6" opacity=".55"/>
+  </g>
+
+  <!-- Couple, seen from behind, watching the sky -->
+  <g>
+    <!-- soft reflected rim light on the blanket -->
+    <ellipse cx="626" cy="681" rx="96" ry="12" fill="#07030f" opacity=".5"/>
+
+    <!-- Person A's sparkler arm (left) -->
+    <path d="M578 624 C560 622 544 610 535 594" fill="none" stroke="#170b25" stroke-width="12" stroke-linecap="round"/>
+    <line x1="535" y1="592" x2="523" y2="564" stroke="#e8c28c" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Sparkler glow & sparks -->
+    <circle cx="519" cy="558" r="48" fill="url(#lanternGlow)" opacity=".85"/>
+    <g fill="none" stroke-linecap="round">
+      <line x1="519" y1="558" x2="519" y2="534" stroke="#fff1c4" stroke-width="2.2"/>
+      <line x1="519" y1="558" x2="504" y2="542" stroke="#ffd489" stroke-width="2"/>
+      <line x1="519" y1="558" x2="535" y2="540" stroke="#ffd489" stroke-width="2"/>
+      <line x1="519" y1="558" x2="496" y2="554" stroke="#ffe7b5" stroke-width="1.8"/>
+      <line x1="519" y1="558" x2="542" y2="554" stroke="#ffe7b5" stroke-width="1.8"/>
+      <line x1="519" y1="558" x2="508" y2="576" stroke="#ffd489" stroke-width="1.6"/>
+      <line x1="519" y1="558" x2="532" y2="574" stroke="#ffd489" stroke-width="1.6"/>
+      <line x1="519" y1="558" x2="500" y2="528" stroke="#ffe7b5" stroke-width="1.3"/>
+      <line x1="519" y1="558" x2="538" y2="528" stroke="#ffe7b5" stroke-width="1.3"/>
+    </g>
+    <g fill="#fff6dd">
+      <circle cx="494" cy="544" r="2.2"/>
+      <circle cx="546" cy="546" r="2"/>
+      <circle cx="506" cy="520" r="1.8"/>
+      <circle cx="546" cy="578" r="1.8"/>
+      <circle cx="488" cy="562" r="1.6"/>
+      <circle cx="519" cy="514" r="2.2"/>
+      <circle cx="532" cy="594" r="1.8"/>
+    </g>
+
+    <!-- Person A (left, hair in a bun) -->
+    <path d="M586 608 C574 612 566 628 564 648 C562 660 566 668 578 672 L626 672 C638 668 638 650 632 632 C627 616 618 608 608 606 Z" fill="#170b25"/>
+    <!-- long hair down her back -->
+    <path d="M584 604 C578 620 578 638 586 654 C596 648 608 640 616 626 C618 614 612 604 604 600 Z" fill="#170b25"/>
+    <circle cx="603" cy="590" r="20.5" fill="#170b25"/>
+    <circle cx="584" cy="580" r="9.5" fill="#170b25"/>
+    <!-- Person B (right, a little taller) -->
+    <path d="M622 592 C612 598 606 618 606 644 C606 660 612 670 626 673 L680 673 C692 668 694 648 688 626 C682 604 670 594 660 590 Z" fill="#170b25"/>
+    <circle cx="650" cy="570" r="22" fill="#170b25"/>
+    <path d="M632 560 C638 546 660 542 670 558 C674 564 672 570 668 572 C660 562 646 560 636 566 Z" fill="#170b25"/>
+    <!-- B's arm around A -->
+    <path d="M630 600 C610 602 588 612 570 632 C564 639 570 648 580 642 C598 628 614 619 634 615 Z" fill="#170b25"/>
+    <!-- A's hand resting on B's back -->
+    <path d="M629 640 C638 638 647 642 650 649 C643 654 633 653 628 649 Z" fill="#170b25"/>
+    <!-- Warm rim light from the fireworks -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M609 575 A21 21 0 0 1 650 552" stroke="#ffb58c" stroke-width="2" opacity=".62"/>
+      <path d="M652 549 A22 22 0 0 1 667 579" stroke="#ffb58c" stroke-width="2" opacity=".55"/>
+      <path d="M627 592 C645 586 666 589 681 604" stroke="#ffc39a" stroke-width="2" opacity=".5"/>
+      <path d="M628 602 C608 604 588 614 572 631" stroke="#ffc39a" stroke-width="1.8" opacity=".45"/>
+      <path d="M585 574 C580 580 579 587 580 593" stroke="#ffc39a" stroke-width="1.8" opacity=".45"/>
+      <path d="M566 628 C566 642 572 658 582 667" stroke="#e9a2a4" stroke-width="1.6" opacity=".32"/>
+    </g>
+  </g>
+
+  <!-- Foreground bokeh -->
+  <g fill="#ffd08f">
+    <circle cx="104" cy="820" r="26" opacity=".16"/>
+    <circle cx="160" cy="850" r="10" opacity=".2"/>
+    <circle cx="1092" cy="802" r="30" opacity=".13"/>
+    <circle cx="1020" cy="846" r="12" opacity=".2"/>
+    <circle cx="880" cy="862" r="8" opacity=".14"/>
+    <circle cx="302" cy="856" r="14" opacity=".14"/>
+    <circle cx="73" cy="716" r="7" opacity=".22"/>
+    <circle cx="1132" cy="744" r="8" opacity=".2"/>
+  </g>
+  <g fill="#ffb3c4">
+    <circle cx="978" cy="800" r="16" opacity=".14"/>
+    <circle cx="236" cy="808" r="9" opacity=".16"/>
+  </g>
+
+  <!-- Cinematic vignette -->
+  <rect width="1200" height="900" fill="url(#vignette)"/>
+</svg>

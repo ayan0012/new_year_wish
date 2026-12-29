@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy New Year, My Love ✦ A Little Love Note</title>
+  <meta name="description" content="A little New Year wish, our favourite frame, and a letter from my heart to yours.">
+  <meta name="theme-color" content="#0a0718">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="Happy New Year, My Love ✦">
+  <meta property="og:description" content="A little wish, our favourite frame, and a letter from my heart to yours.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <!-- Reusable little icons -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="icon-sparkle" viewBox="0 0 24 24">
+        <path d="M12 0c.9 7.2 4.8 11.1 12 12-7.2.9-11.1 4.8-12 12-.9-7.2-4.8-11.1-12-12C7.2 11.1 11.1 7.2 12 0Z"/>
+      </symbol>
+      <symbol id="icon-heart" viewBox="0 0 24 24">
+        <path d="M12 21.2 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.5 4.4 3.1 7.4 3.1c1.7 0 3.4.8 4.6 2.2 1.2-1.4 2.9-2.2 4.6-2.2 3 0 5.4 2.4 5.4 5.4 0 3.8-3.4 6.9-8.6 11.5L12 21.2Z"/>
+      </symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-mark" viewBox="0 0 40 40">
+        <circle cx="15.5" cy="20" r="9.2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+        <circle cx="24.5" cy="20" r="9.2" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".65"/>
+        <path d="M20 4.2c.55 4.5 3 6.95 7.5 7.5-4.5.55-6.95 3-7.5 7.5-.55-4.5-3-6.95-7.5-7.5 4.5-.55 6.95-3 7.5-7.5Z" fill="currentColor" opacity=".9"/>
+      </symbol>
+      <symbol id="icon-sprig" viewBox="0 0 64 96">
+        <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 92C31 66 32 38 38 8"/>
+          <path d="M32 74c-9-1-15-6-18-14 9 0 15 4 18 14ZM32 62c9-1 16-5 21-13-9-1-16 3-21 13ZM33 48c-8-2-13-7-15-15 8 1 13 5 15 15ZM34 36c8 0 14-4 18-11-8-1-14 3-18 11ZM35 24c-6-2-10-6-11-13 6 1 10 5 11 13ZM37 15c5-1 9-4 11-9-5 0-9 3-11 9Z"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#wish">Skip to the wish</a>
+
+  <!-- ===== Dreamy night sky + fireworks (fixed behind everything) ===== -->
+  <div class="sky" aria-hidden="true">
+    <div class="sky__aurora sky__aurora--one"></div>
+    <div class="sky__aurora sky__aurora--two"></div>
+    <div class="sky__aurora sky__aurora--three"></div>
+    <div class="stars" id="stars"></div>
+    <div class="bokeh">
+      <span style="--x: 8%;  --y: 74%; --s: 150px; --o: .16; --d: 0s;"></span>
+      <span style="--x: 88%; --y: 64%; --s: 210px; --o: .12; --d: -4s;"></span>
+      <span style="--x: 16%; --y: 38%; --s: 90px;  --o: .10; --d: -8s;"></span>
+      <span style="--x: 78%; --y: 26%; --s: 110px; --o: .10; --d: -2s;"></span>
+      <span style="--x: 52%; --y: 88%; --s: 260px; --o: .09; --d: -6s;"></span>
+    </div>
+    <canvas id="fireworks"></canvas>
+    <div class="sky__horizon"></div>
+    <svg class="skyline" viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <path d="M0 162 C110 132 190 146 300 158 C390 120 470 130 560 154 C650 122 740 116 840 148 C960 118 1090 128 1200 152 C1290 132 1370 136 1440 148 L1440 220 L0 220 Z" fill="#0a0618" opacity=".55"/>
+      <path d="M0 190 C160 166 280 176 430 186 C580 164 720 170 880 184 C1030 162 1190 168 1440 182 L1440 220 L0 220 Z" fill="#060411" opacity=".85"/>
+    </svg>
+    <div class="sky__vignette"></div>
+    <div class="sky__grain"></div>
+  </div>
+
+  <!-- Delicate gold frame around the viewport -->
+  <div class="frame" aria-hidden="true">
+    <i class="frame__corner frame__corner--tl"></i>
+    <i class="frame__corner frame__corner--tr"></i>
+    <i class="frame__corner frame__corner--bl"></i>
+    <i class="frame__corner frame__corner--br"></i>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#wish" aria-label="Back to the beginning">
+      <svg class="brand__mark" aria-hidden="true"><use href="#icon-mark"></use></svg>
+      <span class="brand__text">
+        <span class="brand__for">For</span>
+        <span class="brand__name" data-bind="to">My Love</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Chapters">
+      <a class="nav__link is-active" href="#wish" data-nav="wish">
+        <span class="nav__num">01</span><span class="nav__label">The Wish</span>
+      </a>
+      <a class="nav__link" href="#moment" data-nav="moment">
+        <span class="nav__num">02</span><span class="nav__label">Our Moment</span>
+      </a>
+      <a class="nav__link" href="#letter" data-nav="letter">
+        <span class="nav__num">03</span><span class="nav__label">My Letter</span>
+      </a>
+    </nav>
+
+    <button class="sound" id="soundToggle" type="button" aria-pressed="false" aria-label="Play background music">
+      <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="sound__label">Music</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- ============================================================
+         CHAPTER 01 — THE WISH
+         ============================================================ -->
+    <section class="chapter chapter--wish" id="wish" data-chapter="wish" aria-labelledby="wishTitle">
+      <div class="hero">
+        <div class="hero__halo" aria-hidden="true"></div>
+
+        <span class="sparkle sparkle--1" aria-hidden="true" style="--x: 7%;  --y: 16%; --s: 26px; --d: -1.2s;"><svg><use href="#icon-sparkle"></use></svg></span>
+        <span class="sparkle sparkle--2" aria-hidden="true" style="--x: 90%; --y: 12%; --s: 18px; --d: -3.4s;"><svg><use href="#icon-sparkle"></use></svg></span>
+        <span class="sparkle sparkle--3" aria-hidden="true" style="--x: 14%; --y: 66%; --s: 14px; --d: -2.1s;"><svg><use href="#icon-sparkle"></use></svg></span>
+        <span class="sparkle sparkle--4" aria-hidden="true" style="--x: 86%; --y: 70%; --s: 22px; --d: -.6s;"><svg><use href="#icon-sparkle"></use></svg></span>
+        <span class="sparkle sparkle--5" aria-hidden="true" style="--x: 95%; --y: 44%; --s: 11px; --d: -4.2s;"><svg><use href="#icon-sparkle"></use></svg></span>
+        <span class="sparkle sparkle--6" aria-hidden="true" style="--x: 4%;  --y: 46%; --s: 12px; --d: -2.8s;"><svg><use href="#icon-sparkle"></use></svg></span>
+        <span class="hero__dot hero__dot--1" aria-hidden="true"></span>
+        <span class="hero__dot hero__dot--2" aria-hidden="true"></span>
+        <span class="hero__dot hero__dot--3" aria-hidden="true"></span>
+        <span class="hero__dot hero__dot--4" aria-hidden="true"></span>
+
+        <p class="eyebrow reveal" style="--delay: .05s;">
+          <span class="eyebrow__line" aria-hidden="true"></span>
+          <span data-bind="eyebrow">For My Love · A New Year Wish</span>
+          <span class="eyebrow__line" aria-hidden="true"></span>
+        </p>
+
+        <h1 class="hero__title" id="wishTitle">
+          <span class="hero__happy reveal" style="--delay: .14s;">Happy</span>
+          <span class="hero__newyear reveal" style="--delay: .24s;">New Year</span>
+        </h1>
+
+        <div class="hero__year reveal" style="--delay: .4s;">
+          <span class="ornament-line ornament-line--left" aria-hidden="true"></span>
+          <svg class="hero__year-star" aria-hidden="true"><use href="#icon-sparkle"></use></svg>
+          <span class="hero__year-num" data-bind="year">2027</span>
+          <svg class="hero__year-star" aria-hidden="true"><use href="#icon-sparkle"></use></svg>
+          <span class="ornament-line ornament-line--right" aria-hidden="true"></span>
+        </div>
+
+        <p class="hero__message reveal" style="--delay: .5s;" data-bind="heroMessage">
+          May the year ahead be as gentle, bright, and beautiful as you are to me.
+          Here’s to us — to every little adventure, and to a thousand more sunsets together.
+        </p>
+
+        <div class="hero__actions reveal" style="--delay: .62s;">
+          <a class="btn btn--gold" href="#moment" data-scroll>
+            <span>Turn the page</span>
+            <svg class="btn__icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+          </a>
+        </div>
+
+        <p class="hero__hint reveal" style="--delay: .74s;">
+          <span>Three little chapters</span>
+          <i aria-hidden="true"></i>
+          <span>written just for you</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER 02 — OUR MOMENT
+         ============================================================ -->
+    <section class="chapter chapter--moment" id="moment" data-chapter="moment" aria-labelledby="momentTitle">
+      <div class="moment">
+        <header class="moment__head">
+          <p class="eyebrow reveal">
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            <span>Chapter Two · Our Moment</span>
+            <span class="eyebrow__line" aria-hidden="true"></span>
+          </p>
+          <h2 class="chapter__title reveal" id="momentTitle" style="--delay: .08s;">
+            Us, in <em>one little frame.</em>
+          </h2>
+        </header>
+
+        <div class="moment__photo reveal" style="--delay: .16s;">
+          <figure class="polaroid">
+            <span class="polaroid__tape polaroid__tape--left" aria-hidden="true"></span>
+            <span class="polaroid__tape polaroid__tape--right" aria-hidden="true"></span>
+
+            <div class="polaroid__photo">
+              <img id="couplePhoto" src="assets/us.jpg" alt="A favourite photograph of us" width="1200" height="900" decoding="async">
+              <span class="polaroid__sheen" aria-hidden="true"></span>
+              <span class="polaroid__grain" aria-hidden="true"></span>
+            </div>
+
+            <figcaption class="polaroid__caption">
+              <span data-bind="photoCaption">us, and my favourite kind of forever.</span>
+              <svg class="polaroid__heart" aria-hidden="true"><use href="#icon-heart"></use></svg>
+            </figcaption>
+
+            <span class="polaroid__sticker" aria-hidden="true">
+              <svg><use href="#icon-heart"></use></svg>
+            </span>
+          </figure>
+        </div>
+
+        <div class="moment__note reveal" style="--delay: .28s;">
+          <span class="moment__note-mark" aria-hidden="true"><i></i><svg><use href="#icon-sparkle"></use></svg><i></i></span>
+          <p data-bind="photoNote">
+            Of all the moments I’m thankful for, every single one has you in it.
+            Here’s to more laughter, more adventures, and a whole new year of us.
+          </p>
+        </div>
+
+        <div class="moment__actions reveal" style="--delay: .38s;">
+          <a class="btn btn--ghost" href="#letter" data-scroll>
+            <span>One more thing — read my letter</span>
+            <svg class="btn__icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER 03 — MY LETTER
+         ============================================================ -->
+    <section class="chapter chapter--letter" id="letter" data-chapter="letter" aria-labelledby="letterTitle">
+      <div class="letter-wrap">
+        <div class="letter-intro">
+          <p class="eyebrow reveal">
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            <span>Chapter Three · My Letter</span>
+          </p>
+          <h2 class="chapter__title chapter__title--left reveal" id="letterTitle" style="--delay: .08s;">
+            Some things are better <em>written down.</em>
+          </h2>
+          <p class="letter-intro__text reveal" style="--delay: .16s;">
+            Words I mean with my whole heart — for you to keep, today and every day after.
+          </p>
+
+          <div class="letter-intro__ps reveal" style="--delay: .26s;">
+            <div class="wax-seal" aria-hidden="true">
+              <svg><use href="#icon-heart"></use></svg>
+            </div>
+            <p>P.S. I’d choose you in every lifetime.</p>
+          </div>
+        </div>
+
+        <article class="letter reveal" style="--delay: .18s;" aria-label="A love letter to you">
+          <div class="letter__top">
+            <span class="letter__date" data-bind="letterDate">January 1, 2027</span>
+            <svg class="letter__mark" aria-hidden="true"><use href="#icon-sparkle"></use></svg>
+            <span class="letter__place">with all my love</span>
+          </div>
+
+          <p class="letter__salutation" data-bind="salutation">My dearest love,</p>
+
+          <p class="letter__para letter__para--first">
+            <span class="dropcap">B</span>efore this new year begins, I wanted you
+            to have something you could come back to whenever you need a reminder of how deeply
+            you are loved.
+          </p>
+
+          <p class="letter__para">
+            Thank you for every ordinary day you’ve made extraordinary — for your laugh that feels
+            like home, your patience on my hardest days, and the way you make everything feel a
+            little lighter just by being there.
+          </p>
+
+          <p class="letter__para">
+            This year, I wish you every dream your heart has quietly been holding. I wish you peace,
+            courage, and moments that make you smile so wide your cheeks ache. And whatever the year
+            brings, I promise to be beside you — to celebrate the highs, hold you through the lows,
+            and love you a little better with every sunrise.
+          </p>
+
+          <p class="letter__para">
+            You are my favourite hello, my safest place, and my sweetest someday. Here’s to us, and
+            to a year that finally gets to see what we become.
+          </p>
+
+          <p class="letter__closing">Happy New Year, my love.</p>
+
+          <div class="letter__sign">
+            <div class="letter__sign-text">
+              <span class="letter__signoff">Forever yours,</span>
+              <span class="letter__name" data-bind="fromName">with all my heart</span>
+            </div>
+            <svg class="letter__sprig" aria-hidden="true"><use href="#icon-sprig"></use></svg>
+          </div>
+        </article>
+      </div>
+
+      <footer class="site-footer">
+        <a class="btn btn--ghost btn--small" href="#wish" data-scroll>
+          <svg class="btn__icon btn__icon--up" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+          <span>Read it again</span>
+        </a>
+        <p class="site-footer__line">
+          Made with all my love <svg aria-hidden="true"><use href="#icon-heart"></use></svg>
+          <span data-bind="footer">Happy New Year 2027</span>
+        </p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Compact chapter switcher for phones -->
+  <nav class="mobile-nav" aria-label="Chapters">
+    <a class="mobile-nav__link is-active" href="#wish" data-nav="wish"><span>01</span>Wish</a>
+    <a class="mobile-nav__link" href="#moment" data-nav="moment"><span>02</span>Us</a>
+    <a class="mobile-nav__link" href="#letter" data-nav="letter"><span>03</span>Letter</a>
+  </nav>
+
+  <noscript>
+    <div class="noscript-note">
+      This little love note uses JavaScript for its fireworks and music.
+      Please enable JavaScript, then refresh the page. ♥
+    </div>
+  </noscript>
+
+  <script src="js/config.js"></script>
+  <script src="js/fireworks.js" defer></script>
+  <script src="js/music.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
