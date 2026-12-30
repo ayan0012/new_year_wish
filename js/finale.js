@@ -2,8 +2,7 @@
 (() => {
   'use strict';
   const CONFIG = {
-    // targetDate: '2026-12-30T20:48:00',         // null = next 1 January, local time. Test: '2026-12-30T23:59:00'
-    targetDate: null,
+    targetDate: '2026-12-30T20:48:00',         // null = next 1 January, local time. Test: '2026-12-30T23:59:00'
     greetingSize:1.35,
     previewFrom: 10,
     maxLanterns: 24, 
@@ -94,63 +93,6 @@
     return s;
   }
 
-  /* ---------- Lantern sky: fixed pool, one depth per lane ---------- */
-  const W = 56, H = 70;
-  const DEPTH = [{ k: 0.45, a: 0.45, v: 16 }, { k: 0.7, a: 0.7, v: 24 }, { k: 1, a: 0.9, v: 34 }];
-  const makeSprite = (blur) => {
-    const el = document.createElement('canvas');
-    el.width = 200; el.height = 240;
-    const c = el.getContext('2d'), g = c.createRadialGradient(100, 180, 10, 100, 130, 100);
-    g.addColorStop(0, '#fff1c4'); g.addColorStop(0.5, '#ffb56e'); g.addColorStop(1, '#d9646c');
-    c.shadowColor = '#ffa660'; c.shadowBlur = blur; c.fillStyle = g;  // drawn once only
-    c.beginPath(); c.moveTo(50, 200); c.bezierCurveTo(10, 20, 190, 20, 150, 200); c.fill();
-    return el;
-  };
-  const sprites = [makeSprite(45), makeSprite(30), makeSprite(20)];
-  const pool = Array.from({ length: CONFIG.maxLanterns }, () => ({ on: false, lane: 0, y: 0, phase: 0, text: null, age: 0, x0: 0, k0: 1, font: '' }));
-  let clock = 0, wait = 0, turn = 0;
-  const laneCount = (w) => Math.max(3, Math.min(8, Math.floor(w / 130)));
-  function spawn(s) {
-    const n = laneCount(s.w), lane = (turn += 2) % (n % 2 ? n : n + 1), y = s.h + H;
-    if (lane >= n) return;
-    const gap = H * DEPTH[lane % 3].k * CONFIG.minGap;
-    let free = null;
-    for (const l of pool) {
-      if (!l.on) free = free || l;
-      else if (l.lane === lane && l.y > y - gap) return;
-    }
-    if (free) { free.on = true; free.lane = lane; free.y = y; free.text = null; free.phase = Math.random() * 6; }
-  }
-  const sky = stage($('#lantern'), $('#skCanvas'), (c, dt, s) => {
-    clock += dt; wait -= dt;
-    const n = laneCount(s.w), scale = phone() ? 0.8 : 1;
-    if (wait <= 0) { spawn(s); wait = CONFIG.spawnEvery * (fps < 40 ? 2 : 1); }
-    for (let depth = 0; depth < 3; depth++) for (let i = 0; i < pool.length; i++) {
-      const l = pool[i];
-      if (!l.on || l.lane % 3 !== depth) continue;
-      const d = DEPTH[depth];
-      l.y -= d.v * dt * (still.matches ? 0.3 : 1);
-      let x = (l.lane % n + 0.5) * s.w / n + Math.sin(clock * 0.6 + l.phase) * 7;
-      let k = d.k * scale, alpha = d.a;
-      if (l.text) {
-        l.age += dt;
-        const p = Math.min(l.age / 6, 1), q = p * p * (3 - 2 * p);
-        x = l.x0 + (x - l.x0) * q; k = l.k0 + (k - l.k0) * q; alpha = 1 + (alpha - 1) * q;
-        l.y -= 40 * (1 - q) * dt;
-        if (l.y < -H * 2) l.y = s.h + H;
-      } else if (l.y < -H * 2) { l.on = false; continue; }
-      c.globalAlpha = alpha;
-      c.drawImage(sprites[depth], x - W * k, l.y - H * k, W * 2 * k, H * 2 * k);
-      if (l.text) {
-        c.fillStyle = '#4a1426'; c.textAlign = 'center'; c.font = l.font;
-        c.save(); c.translate(x, l.y); c.scale(k, k);
-        for (let j = 0; j < l.text.length; j++) c.fillText(l.text[j], 0, (j - (l.text.length - 1) / 2) * 17, W);
-        c.restore();
-      }
-    }
-    c.globalAlpha = 1;
-  });
-
   /* ---------- Hold to light ---------- */
   const input = $('#skInput'), btn = $('#skHold'), hero = $('#skLantern'), label = $('#skText');
   const message = () => input.value.trim().split(/\s+/).slice(0, CONFIG.maxWords).join(' ').slice(0, CONFIG.maxChars) || CONFIG.defaultMessage;
@@ -178,14 +120,42 @@
     btn.classList.toggle('is-held', on);
     if (on && !ticking) { ticking = true; prev = performance.now(); requestAnimationFrame(tick); }
   }
+  /* Her lantern joins the ones already flying: same shape, same sky, same float. */
+  const mine = [];
+  function release(text) {
+    const air = $('.sky');
+    if (!air) return;
+    const el = document.createElement('div'), body = document.createElement('span');
+    el.className = 'lantern';
+    body.className = 'lantern__body lantern__body--mine';
+    body.textContent = text.split(' ').join('\n');
+    el.appendChild(body);
+    air.appendChild(el);
+    mine.push(el);
+    if (mine.length > 8) mine.shift().remove();
+
+    // start exactly where the big lantern is
+    const from = hero.getBoundingClientRect(), vh = air.clientHeight, vw = air.clientWidth;
+    const w = body.offsetWidth, h = body.offsetHeight, time = 32;
+    const cy = from.top + from.height / 2;
+    const done = Math.max(0, Math.min(0.9, (vh + 130 - h / 2 - cy) / (vh + 260)));
+    el.style.left = `${from.left + from.width / 2 - w / 2}px`;
+    el.style.setProperty('--time', `${time}s`);
+    el.style.setProperty('--wait', `${-done * time}s`);
+    el.style.setProperty('--scale', '1');
+    el.style.setProperty('--rest', `${Math.max(0, vh - cy - h / 2)}px`);
+    if (still.matches) return;
+    // shrink to the others' size and drift aside among them
+    body.animate([{ transform: `scale(${from.width / w})` }, { transform: 'scale(1)' }], { duration: 4000, easing: 'ease-out' });
+    const side = 0.1 + Math.random() * 0.18;
+    el.getBoundingClientRect();
+    el.style.transition = 'left 9s ease-in-out';
+    el.style.left = `${(Math.random() < 0.5 ? side : 1 - side) * vw - w / 2}px`;
+  }
   function launch() {
     holding = false; charge = 0; buzz(60);
     hero.parentElement.style.setProperty('--p', 0);
-    const a = hero.getBoundingClientRect(), b = $('#skCanvas').getBoundingClientRect(), n = laneCount(sky.w);
-    const x = a.left - b.left + a.width / 2;
-    const lane = Math.max(0, Math.min(n - 1, x < sky.w / 2 ? 1 : n - 2));
-    const mine = pool.find((l) => l.text) || pool.find((l) => !l.on) || pool[0];
-    Object.assign(mine, { on: true, lane, y: a.top - b.top + a.height / 2, x0: x, k0: a.width / W / 1.4, age: 0, phase: 0, text: message().split(' '), font: "17px 'Great Vibes', cursive" });
+    release(message());
     hero.classList.add('is-gone');
     btn.textContent = 'Your wish is flying ✨';
     setTimeout(() => {
