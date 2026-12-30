@@ -19,7 +19,7 @@ window.LOVE_CONFIG = {
 
   /* Your name. It appears under "Forever yours," in the letter.
      Leave it empty ("") and it will read "with all my heart" instead. */
-  from: "",
+  from: "Dhruva",
 
   /* The year on the page. "auto" picks the upcoming New Year
      (December 2026 → 2027, January 2027 → 2027). */
@@ -46,21 +46,21 @@ window.LOVE_CONFIG = {
      ------------------------------------------------------------ */
   album: {
     coverKicker: "Our Album",
-    coverTitle: "Us",
+    coverTitle: "Niruuu",
     coverSubtitle: "a little book of favourite days",
     closingTitle: "…and the best is yet to come.",
     closingText: "Every picture with you is my favourite one.",
     photos: [
-      { src: "assets/album/01.jpg", caption: "where it all began", date: "The first hello" },
-      { src: "assets/album/02.jpg", caption: "my favourite kind of evening", date: "Just us" },
-      { src: "assets/album/03.jpg", caption: "you, making everything brighter", date: "A good day" },
-      { src: "assets/album/04.jpg", caption: "a thousand little sunsets", date: "Summer" },
-      { src: "assets/album/05.jpg", caption: "laughing until it hurt", date: "A night to remember" },
-      { src: "assets/album/06.jpg", caption: "home is wherever you are", date: "Rainy Tuesday" },
-      { src: "assets/album/07.jpg", caption: "one more adventure", date: "Somewhere new" },
-      { src: "assets/album/08.jpg", caption: "quiet magic", date: "Ordinary Sunday" },
-      { src: "assets/album/09.jpg", caption: "my luckiest day", date: "Us, lately" },
-      { src: "assets/album/10.jpg", caption: "and a thousand more to come", date: "Always" },
+      { src: "assets/album/1.jpeg", caption: "where it all began", date: "Nov 17, The Luckiest day" },
+      { src: "assets/album/2.jpeg", caption: "my favourite is your cheeks", date: "I'll Strech them more" },
+      { src: "assets/album/3.jpeg", caption: "you, making everything brighter", date: "Admiring you while you alot!" },
+      { src: "assets/album/4.jpeg", caption: "Look we are so cute together", date: "Love, Life, Memories" },
+      { src: "assets/album/5.jpeg", caption: "OMG! You are so beautiful", date: "It was Cristmas & Golden Jubilee" },
+      { src: "assets/album/6.jpeg", caption: "OMG! She's glowing...I'm in lov...", date: "Another day to remember" },
+      { src: "assets/album/7.jpeg", caption: "She looks good in glasses", date: "It's cold so you got a shawl for me" },
+      { src: "assets/album/8.jpeg", caption: "Home is whereever you are", date: "Golden Jubilee" },
+      { src: "assets/album/9.jpeg", caption: "Me in your shawl...But I am Jobra-chor", date: "Us, lately" },
+      { src: "assets/album/10.jpeg", caption: "and a thousand more to come", date: "Ektu dhong korle shundor!" },
     ],
   },
 

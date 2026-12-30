@@ -1528,7 +1528,7 @@ body[data-chapter="letter"] #fireworks {
   margin: calc(var(--book-h) * 0.004 - 0.12em) 0 -0.3em;
   padding: 0.28em 0.18em 0.35em;
   font-family: var(--font-script);
-  font-size: clamp(3.8rem, calc(var(--book-h) * 0.38), 7.2rem);
+  font-size: clamp(2.8rem, calc(var(--book-h) * 0.28), 5.4rem);
   font-weight: 400;
   line-height: 0.86;
   background: linear-gradient(160deg, #fff2d8 0%, #f5d096 30%, #dca560 56%, #ffe4b8 80%, #e8b673 100%);
