@@ -3851,8 +3851,18 @@ body[data-chapter="letter"] #fireworks {
   from { translate: -9px 0; rotate: -4deg; }
   to   { translate: 9px 0; rotate: 4deg; }
 }
+.lantern--wish {
+  bottom: auto;
+  translate: -50% -50%;
+  animation: lanternRiseFrom var(--time, 20s) linear forwards;
+}
+@keyframes lanternRiseFrom {
+  from { transform: translateY(0) scale(var(--scale, 1)); }
+  to   { transform: translateY(calc(-1 * var(--rise, 100vh))) scale(var(--scale, 1)); }
+}
 @media (max-width: 759px) {
   .lantern { opacity: 0.7; }
+  .lantern--wish { opacity: 0.95; }
   .lantern__body { width: 58px; height: 72px; font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
