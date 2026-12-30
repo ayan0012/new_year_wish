@@ -73,7 +73,7 @@
     ctx = new AudioCtor();
 
     master = ctx.createGain();
-    master.gain.value = 0.9;
+    master.gain.value = 0.9 * (window.MUSIC_LEVEL ?? 1);
 
     const softener = ctx.createDynamicsCompressor();
     softener.threshold.value = -18;

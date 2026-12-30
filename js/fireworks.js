@@ -76,12 +76,12 @@
     W = Math.max(1, window.innerWidth);
     H = Math.max(1, window.innerHeight);
     const mobile = W < 700;
-    DPR = Math.min(window.devicePixelRatio || 1, mobile ? 2 : 1.5);
+    DPR = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
     canvas.width = Math.round(W * DPR);
     canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     quality = W < 640 ? 0.62 : W < 1024 ? 0.8 : 1;
-    maxParticles = mobile ? 950 : 2100;
+    maxParticles = mobile ? 1700 : 3800;
   }
 
   /* ---------- Particle helpers ---------- */
@@ -136,7 +136,7 @@
   function buildBurst(list, x, y, kind, palette, countScale) {
     const unit = Math.min(W, H);
     const mobile = W < 700;
-    const scale = quality * (countScale === undefined ? 1 : countScale);
+    const scale = 1.7 * quality * (countScale === undefined ? 1 : countScale);
     const base = unit * (mobile ? 0.44 : 0.42) * (countScale === undefined ? 1 : Math.min(1.18, countScale)) + Math.random() * unit * 0.06;
     const colors = palette.colors;
     const main = colors[0];
@@ -441,6 +441,7 @@
       maxLife: 0.45,
     });
     buildBurst(particles, x, y, rocket.kind, rocket.palette, scale);
+    if (window.SFX) window.SFX.boom(Math.min(1, 0.05 * scale));
   }
 
   /* ---------- Launching ---------- */
@@ -466,6 +467,7 @@
 
   function launchOne(kind, palette, target, duration, scale) {
     rockets.push(makeRocket(target.x, target.y, duration, kind, palette || pickPalette(kind), scale));
+    if (window.SFX) window.SFX.launch(0.5);
   }
 
   function autoTarget() {
@@ -727,7 +729,7 @@
       slowTime = 0;
       if (frameAvg > 0.03 && quality > 0.5) {
         quality = Math.max(0.5, quality * 0.84);
-        maxParticles = Math.max(500, Math.round(maxParticles * 0.82));
+        maxParticles = Math.max(900, Math.round(maxParticles * 0.82));
         if (particles.length > maxParticles) particles.splice(0, particles.length - maxParticles);
       }
     }

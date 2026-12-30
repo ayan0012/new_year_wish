@@ -1,0 +1,21 @@
+.letter-slot { width: 100%; min-width: 0; scroll-margin-top: 90px; }
+.env-wrap, .letter-close { display: none; }
+.js .env-wrap { display: flex; flex-direction: column; align-items: center; gap: 28px; padding-top: 110px; }
+.env { position: relative; width: min(420px, 100%); aspect-ratio: 8 / 5; perspective: 1000px; filter: drop-shadow(0 18px 30px #0009); }
+.env > span { position: absolute; display: block; }
+.env__back { inset: 0; background: #7d2b45; border-radius: 8px; z-index: 1; }
+.env__paper { left: 6%; right: 6%; top: 8%; height: 84%; z-index: 2; padding: 9% 8%; border-radius: 4px; background: #fbf1df; color: #5a2135; font: 1.6rem var(--font-script); text-align: center; transition: transform .9s cubic-bezier(.3,.7,.2,1) .8s; }
+.env__front { inset: 0; z-index: 3; border-radius: 0 0 8px 8px; background: linear-gradient(#b8486a, #99365a); clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%); }
+.env__flap { left: 0; right: 0; top: 0; height: 60%; z-index: 4; transform-origin: top; background: linear-gradient(#c9587a, #a63e62); clip-path: polygon(0 0, 100% 0, 50% 100%); transition: transform .7s ease-in-out .15s, z-index 0s .5s; }
+.env__seal { left: calc(50% - 27px); top: calc(60% - 34px); width: 54px; height: 54px; z-index: 5; display: grid !important; place-items: center; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe2ac, #c9893f); color: #6d1f38; transition: opacity .25s, transform .25s; }
+.env__seal svg { width: 24px; height: 24px; fill: currentColor; }
+.is-opening .env__flap { transform: rotateX(180deg); z-index: 1; }
+.is-opening .env__seal { opacity: 0; transform: scale(1.5); }
+.is-opening .env__paper { transform: translateY(-62%); }
+.js .letter-slot > .letter { display: none; }
+.js .letter-slot.is-open > .letter { display: block; animation: unfold .9s cubic-bezier(.2,.7,.2,1) both; }
+.js .letter-slot.is-open > .env-wrap { display: none; }
+.js .letter-slot.is-open > .letter-close { display: block; margin: 18px auto 0; }
+@keyframes unfold { from { opacity: 0; transform: translateY(60px) scaleY(.35); } }
+.gate { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 24px; background: #0a0718e0; }
+@media (prefers-reduced-motion: reduce) { .env > span { transition: none !important; } .js .letter-slot.is-open > .letter { animation: none; } }

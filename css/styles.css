@@ -1005,8 +1005,10 @@ body[data-chapter="letter"] #fireworks {
   filter: blur(0);
 }
 .hero__newyear {
-  margin-top: 0.03em;
-  padding: 0 0.09em 0.13em;
+  /* The gradient only paints inside this box, so the padding must cover
+     Great Vibes' tall swashes and tails. Negative margins keep the layout. */
+  margin: -0.14em -0.11em -0.29em;
+  padding: 0.3em 0.2em 0.42em;
   color: var(--gold-bright);
   font-family: var(--font-script);
   font-size: clamp(5.7rem, 15.5vw, 12.8rem);
@@ -1522,8 +1524,9 @@ body[data-chapter="letter"] #fireworks {
   fill: currentColor;
 }
 .album-cover__title {
-  margin-top: calc(var(--book-h) * 0.004);
-  padding: 0 0.08em 0.1em;
+  /* extra padding so the script swash is not cut; margins cancel it out */
+  margin: calc(var(--book-h) * 0.004 - 0.12em) 0 -0.3em;
+  padding: 0.28em 0.18em 0.35em;
   font-family: var(--font-script);
   font-size: clamp(3.8rem, calc(var(--book-h) * 0.38), 7.2rem);
   font-weight: 400;
@@ -3805,4 +3808,54 @@ body[data-chapter="letter"] #fireworks {
   .album__leaf {
     transition: none !important;
   }
+}
+
+/* ===== Flying lanterns ===== */
+.lantern {
+  position: absolute;
+  bottom: -130px;
+  opacity: 0.92;
+  animation: lanternRise var(--time) linear var(--wait) infinite;
+}
+.lantern__body {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 94px;
+  padding: 0 8px;
+  border-radius: 46% 46% 24% 24% / 38% 38% 14% 14%;
+  background: radial-gradient(ellipse at 50% 88%, #fff1c4 0%, #ffbd73 40%, #e9786f 100%);
+  box-shadow: 0 0 28px 6px rgba(255, 166, 96, 0.34);
+  color: #4a1426;
+  font: 400 1.25rem/1.05 var(--font-script);
+  text-align: center;
+  animation: lanternSway 4.5s ease-in-out var(--wait) infinite alternate;
+}
+.lantern__body::after {   /* the little rim and flame */
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 28%;
+  width: 44%;
+  height: 5px;
+  border-radius: 0 0 6px 6px;
+  background: #9c4a3c;
+  box-shadow: 0 5px 10px 2px rgba(255, 205, 120, 0.7);
+}
+@keyframes lanternRise {
+  from { transform: translateY(0) scale(var(--scale)); }
+  to   { transform: translateY(calc(-100vh - 260px)) scale(var(--scale)); }
+}
+@keyframes lanternSway {
+  from { translate: -9px 0; rotate: -4deg; }
+  to   { translate: 9px 0; rotate: 4deg; }
+}
+@media (max-width: 759px) {
+  .lantern { opacity: 0.7; }
+  .lantern__body { width: 58px; height: 72px; font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lantern { bottom: var(--rest); animation: none; transform: scale(var(--scale)); }
+  .lantern__body { animation: none; }
 }

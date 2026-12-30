@@ -1,0 +1,3 @@
+Put your sound files here:
+  boom.mp3   - played at every firework burst
+  launch.mp3 - played as a rocket goes up (optional)

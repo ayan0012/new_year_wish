@@ -306,7 +306,9 @@
     const doc = document.documentElement;
     const max = doc.scrollHeight - window.innerHeight;
     const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    progressBar.style.width = `${(ratio * 100).toFixed(2)}%`;
+    progressBar.style.width = '100%';
+    progressBar.style.transformOrigin = 'left';
+    progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
   }
 
   window.addEventListener(

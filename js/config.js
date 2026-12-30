@@ -4,6 +4,15 @@
    ============================================================ */
 
 window.LOVE_CONFIG = {
+  /* YOUR FIREWORK SOUNDS. Put your files in assets/sounds/ with these names.
+     boom = played at every burst. launch = played as a rocket goes up (optional;
+     use [] for none). List several files to have them picked at random. */
+  sounds: {
+    boom: ["assets/sounds/boom.mp3"],
+    launch: ["assets/sounds/launch.mp3"],
+    volume: 0.8,
+  },
+
   /* Who this little website is for. Appears in the header, tab title,
      and the letter's greeting ("My dearest love,"). */
   to: "My Love",

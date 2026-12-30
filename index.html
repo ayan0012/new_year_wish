@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <title>Happy New Year, My Love ✦ A Little Love Note</title>
   <meta name="description" content="A little New Year wish, a turnable album of our favourite photos, and a letter from my heart to yours.">
   <meta name="theme-color" content="#0a0718">
@@ -13,6 +13,8 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/finale.css">
+  <link rel="stylesheet" href="css/letter.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -99,6 +101,8 @@
       <a class="nav__link" href="#letter" data-nav="letter">
         <span class="nav__num">03</span><span class="nav__label">My Letter</span>
       </a>
+      <a class="nav__link" href="#lantern" data-nav="lantern"><span class="nav__num">04</span><span class="nav__label">Lantern</span></a>
+      <a class="nav__link" href="#finale" data-nav="finale"><span class="nav__num">05</span><span class="nav__label">Finale</span></a>
     </nav>
 
     <button class="sound" id="soundToggle" type="button" aria-pressed="false" aria-label="Play background music">
@@ -158,7 +162,7 @@
         </div>
 
         <p class="hero__hint reveal" style="--delay: .74s;">
-          <span>Three little chapters</span>
+          <span>Six little chapters</span>
           <i aria-hidden="true"></i>
           <span>written just for you</span>
         </p>
@@ -249,7 +253,19 @@
           </div>
         </div>
 
-        <article class="letter reveal reveal--right" style="--delay: .18s;" aria-label="A love letter to you">
+        <div class="letter-slot reveal reveal--right" id="letterSlot" style="--delay: .18s;">
+        <div class="env-wrap">
+          <div class="env" aria-hidden="true">
+            <span class="env__back"></span>
+            <span class="env__paper">For you</span>
+            <span class="env__front"></span>
+            <span class="env__flap"></span>
+            <span class="env__seal"><svg><use href="#icon-heart"></use></svg></span>
+          </div>
+          <button class="btn btn--gold" id="letterOpen" type="button">Open my letter</button>
+        </div>
+
+        <article class="letter" aria-label="A love letter to you">
           <div class="letter__top">
             <span class="letter__date" data-bind="letterDate">January 1, 2027</span>
             <svg class="letter__mark" aria-hidden="true"><use href="#icon-sparkle"></use></svg>
@@ -292,6 +308,9 @@
             <svg class="letter__sprig" aria-hidden="true"><use href="#icon-sprig"></use></svg>
           </div>
         </article>
+
+        <button class="btn btn--ghost btn--small letter-close" id="letterClose" type="button">Put it back in the envelope</button>
+        </div>
       </div>
 
       <footer class="site-footer">
@@ -299,19 +318,40 @@
           <svg class="btn__icon btn__icon--up" aria-hidden="true"><use href="#icon-arrow"></use></svg>
           <span>Read it again</span>
         </a>
+        <a class="btn btn--gold btn--small" href="#lantern"><span>Light a lantern</span></a>
         <p class="site-footer__line">
           Made with all my love <svg aria-hidden="true"><use href="#icon-heart"></use></svg>
           <span data-bind="footer">Happy New Year 2027</span>
         </p>
       </footer>
     </section>
+    <section class="chapter chapter--sky" id="lantern" data-chapter="lantern" aria-label="Sky lantern">
+      <canvas id="skCanvas" aria-hidden="true"></canvas>
+      <h2 class="chapter__title">Send a <em>little wish.</em></h2>
+      <input class="sk-input" id="skInput" aria-label="Your lantern message, up to three words" autocomplete="off" enterkeyhint="done">
+      <div class="sk-wrap"><div class="sk-hero" id="skLantern"><span id="skText"></span></div></div>
+      <button class="sk-hold" id="skHold" type="button">Hold to light</button>
+      <a class="btn btn--ghost btn--small" href="#finale">The countdown</a>
+    </section>
+    <section class="chapter chapter--finale" id="finale" data-chapter="finale" aria-label="Countdown finale">
+      <canvas id="fnCanvas" aria-hidden="true"></canvas>
+      <h2 class="chapter__title">One last <em>surprise.</em></h2>
+      <p class="sk-clock" id="fnClock"></p>
+      <p class="fn-count" id="fnCount" aria-live="assertive"></p>
+      <button class="sk-hold" id="fnStart" type="button">Preview finale</button>
+      <button class="fn-hue" id="fnHue" type="button"></button>
+    </section>
   </main>
+  <div class="veil" id="veil" aria-hidden="true"></div>
+  <button class="sfx" id="sfxToggle" type="button" aria-label="Mute sound effects" aria-pressed="false">🔊</button>
 
   <!-- Compact chapter switcher for phones -->
   <nav class="mobile-nav" aria-label="Chapters">
     <a class="mobile-nav__link is-active" href="#wish" data-nav="wish"><span>01</span>Wish</a>
     <a class="mobile-nav__link" href="#moment" data-nav="moment"><span>02</span>Us</a>
     <a class="mobile-nav__link" href="#letter" data-nav="letter"><span>03</span>Letter</a>
+    <a class="mobile-nav__link" href="#lantern" data-nav="lantern"><span>04</span>Sky</a>
+    <a class="mobile-nav__link" href="#finale" data-nav="finale"><span>05</span>End</a>
   </nav>
 
   <noscript>
@@ -322,9 +362,13 @@
   </noscript>
 
   <script src="js/config.js"></script>
+  <script src="js/sfx.js" defer></script>
   <script src="js/fireworks.js" defer></script>
   <script src="js/music.js" defer></script>
   <script src="js/album.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/lanterns.js" defer></script>
+  <script src="js/finale.js" defer></script>
+  <script src="js/letter.js" defer></script>
 </body>
 </html>
