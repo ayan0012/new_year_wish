@@ -57,10 +57,10 @@ window.LOVE_CONFIG = {
       { src: "assets/album/4.jpeg", caption: "Look we are so cute together", date: "Love, Life, Memories" },
       { src: "assets/album/5.jpeg", caption: "One of the best days", date: "It was Christmas & Golden Jubilee" },
       { src: "assets/album/6.jpeg", caption: "Look how we are smiling!", date: "Another day of Golden Jubilee" },
-      { src: "assets/album/7.jpeg", caption: "BTW we are looking good here", date: "It was cold so you got a shawl for me" },
+      { src: "assets/album/7.jpeg", caption: "btw we are looking good here", date: "It was cold so you got a shawl for me" },
       { src: "assets/album/8.jpeg", caption: "I am actually taller than you", date: "Mirror Selfie...OPPS" },
-      { src: "assets/album/9.jpeg", caption: "Me in your shawl..But Jobra-chor", date: "Us, lately" },
-      { src: "assets/album/10.jpeg", caption: "We have click more pictures", date: "Ektu dhong korle shundore lage!" },
+      { src: "assets/album/9.jpeg", caption: "Me in your shawl...", date: "Us, lately" },
+      { src: "assets/album/10.jpeg", caption: "We have to click more pictures", date: "Ektu dhong korle shundor e lage!" },
     ],
   },
 
