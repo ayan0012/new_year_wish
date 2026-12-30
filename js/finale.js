@@ -2,8 +2,7 @@
 (() => {
   'use strict';
   const CONFIG = {
-    // targetDate: '2026-12-30T20:48:00',         // null = next 1 January, local time. Test: '2026-12-30T23:59:00'
-    targetDate: null,
+    targetDate: '2026-12-30T20:48:00',         // null = next 1 January, local time. Test: '2026-12-30T23:59:00'
     greetingSize:1.35,
     previewFrom: 10,
     maxLanterns: 24, 
@@ -94,8 +93,6 @@
     return s;
   }
 
-  /* ---------- Sky lantern: the wish joins the lanterns already flying in .sky ---------- */
-
   /* ---------- Hold to light ---------- */
   const input = $('#skInput'), btn = $('#skHold'), hero = $('#skLantern'), label = $('#skText');
   const message = () => input.value.trim().split(/\s+/).slice(0, CONFIG.maxWords).join(' ').slice(0, CONFIG.maxChars) || CONFIG.defaultMessage;
@@ -123,13 +120,42 @@
     btn.classList.toggle('is-held', on);
     if (on && !ticking) { ticking = true; prev = performance.now(); requestAnimationFrame(tick); }
   }
+  /* Her lantern joins the ones already flying: same shape, same sky, same float. */
+  const mine = [];
+  function release(text) {
+    const air = $('.sky');
+    if (!air) return;
+    const el = document.createElement('div'), body = document.createElement('span');
+    el.className = 'lantern';
+    body.className = 'lantern__body lantern__body--mine';
+    body.textContent = text.split(' ').join('\n');
+    el.appendChild(body);
+    air.appendChild(el);
+    mine.push(el);
+    if (mine.length > 8) mine.shift().remove();
+
+    // start exactly where the big lantern is
+    const from = hero.getBoundingClientRect(), vh = air.clientHeight, vw = air.clientWidth;
+    const w = body.offsetWidth, h = body.offsetHeight, time = 32;
+    const cy = from.top + from.height / 2;
+    const done = Math.max(0, Math.min(0.9, (vh + 130 - h / 2 - cy) / (vh + 260)));
+    el.style.left = `${from.left + from.width / 2 - w / 2}px`;
+    el.style.setProperty('--time', `${time}s`);
+    el.style.setProperty('--wait', `${-done * time}s`);
+    el.style.setProperty('--scale', '1');
+    el.style.setProperty('--rest', `${Math.max(0, vh - cy - h / 2)}px`);
+    if (still.matches) return;
+    // shrink to the others' size and drift aside among them
+    body.animate([{ transform: `scale(${from.width / w})` }, { transform: 'scale(1)' }], { duration: 4000, easing: 'ease-out' });
+    const side = 0.1 + Math.random() * 0.18;
+    el.getBoundingClientRect();
+    el.style.transition = 'left 9s ease-in-out';
+    el.style.left = `${(Math.random() < 0.5 ? side : 1 - side) * vw - w / 2}px`;
+  }
   function launch() {
     holding = false; charge = 0; buzz(60);
     hero.parentElement.style.setProperty('--p', 0);
-    const a = hero.getBoundingClientRect();
-    if (window.Lanterns && typeof window.Lanterns.launch === 'function') {
-      window.Lanterns.launch(message(), a.left + a.width / 2, a.top + a.height / 2);
-    }
+    release(message());
     hero.classList.add('is-gone');
     btn.textContent = 'Your wish is flying ✨';
     setTimeout(() => {
