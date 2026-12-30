@@ -1526,7 +1526,7 @@ body[data-chapter="letter"] #fireworks {
 .album-cover__title {
   /* extra padding so the script swash is not cut; margins cancel it out */
   margin: calc(var(--book-h) * 0.004 - 0.12em) 0 -0.3em;
-  padding: 0.28em 0.5em 0.18em 0.35em;
+  padding: 0.28em 0.7em 0.35em 0.55em;
   font-family: var(--font-script);
   font-size: clamp(2.6rem, calc(var(--book-h) * 0.24), 5.2rem);
   font-weight: 400;
