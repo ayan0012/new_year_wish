@@ -867,7 +867,7 @@
 
   /* ---------- Start / stop ---------- */
   function startLoop() {
-    if (running || reduced) return;
+    if (running || reduced || document.documentElement.classList.contains('is-gated')) return;
     running = true;
     lastTs = 0;
     frameAvg = 1 / 60;
@@ -913,7 +913,7 @@
   }
 
   window.addEventListener('click', (event) => {
-    if (event.button !== 0) return;
+    if (event.button !== 0 || document.documentElement.classList.contains('is-gated')) return;
     if (isInteractive(event.target)) return;
     launchAt(event.clientX, event.clientY);
   });
@@ -921,6 +921,7 @@
   window.addEventListener(
     'pointermove',
     (event) => {
+      if (document.documentElement.classList.contains('is-gated')) return;
       if (event.pointerType === 'touch' || reduced || coarseQuery.matches) return;
       const now = performance.now();
       if (now - lastDustAt < 55) return;
@@ -958,6 +959,8 @@
       startLoop();
     }
   });
+
+  window.addEventListener('gate:open', startLoop);
 
   /* ---------- Go! ---------- */
   resize();

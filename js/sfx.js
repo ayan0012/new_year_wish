@@ -103,18 +103,29 @@
   }
 
   // Browsers block sound until the first tap, so the page opens with one.
-  const gate = document.createElement('div');
-  gate.className = 'gate';
-  gate.setAttribute('role', 'dialog');
-  gate.setAttribute('aria-modal', 'true');
-  gate.setAttribute('aria-label', 'Open your New Year wish');
-  gate.innerHTML = '<button type="button" class="btn btn--gold">Open your New Year wish</button>';
-  document.body.appendChild(gate);
-  const enter = gate.firstChild;
+  // The gate lives in index.html so it is on screen from the very first paint;
+  // html.is-gated (set inline in <head>) keeps everything behind it frozen.
+  let gate = document.getElementById('gate');
+  if (!gate) {
+    gate = document.createElement('div');
+    gate.className = 'gate';
+    gate.id = 'gate';
+    gate.setAttribute('role', 'dialog');
+    gate.setAttribute('aria-modal', 'true');
+    gate.setAttribute('aria-label', 'Open your New Year wish');
+    gate.innerHTML = '<button type="button" class="btn btn--gold">Open your New Year wish</button>';
+    document.body.appendChild(gate);
+  }
+  document.documentElement.classList.add('is-gated'); // nothing behind runs until she taps
+  const enter = gate.querySelector('button') || gate.firstChild;
   enter.focus({ preventScroll: true });
   enter.addEventListener('click', () => {
+    if (enter.disabled) return;
+    enter.disabled = true;
     unlock();
     gate.remove();
+    document.documentElement.classList.remove('is-gated');
+    window.dispatchEvent(new Event('gate:open'));
     if (window.Fireworks) window.Fireworks.volley(3);
   });
 

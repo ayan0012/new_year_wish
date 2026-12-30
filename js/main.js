@@ -193,8 +193,15 @@
     }
   }
 
-  if ('IntersectionObserver' in window) {
-    // Reveal each chapter's little pieces the first time they enter the stage.
+  const isGated = () => document.documentElement.classList.contains('is-gated');
+
+  // Reveal each chapter's little pieces the first time they enter the stage.
+  // Wait for the entry gate so nothing animates behind "Open your New Year wish".
+  function startReveals() {
+    if (!('IntersectionObserver' in window)) {
+      sections.forEach((section) => section.classList.add('is-visible'));
+      return;
+    }
     const revealObserver = new IntersectionObserver(
       (entries, observer) => {
         entries.forEach((entry) => {
@@ -207,7 +214,12 @@
       { threshold: 0.12, rootMargin: '0px 0px -5% 0px' }
     );
     sections.forEach((section) => revealObserver.observe(section));
+  }
 
+  if (isGated()) window.addEventListener('gate:open', startReveals, { once: true });
+  else startReveals();
+
+  if ('IntersectionObserver' in window) {
     // Whichever chapter is crossing the middle of the screen is the "current" one.
     const activeObserver = new IntersectionObserver(
       (entries) => {
@@ -218,8 +230,6 @@
       { rootMargin: '-42% 0px -52% 0px', threshold: 0 }
     );
     sections.forEach((section) => activeObserver.observe(section));
-  } else {
-    sections.forEach((section) => section.classList.add('is-visible'));
   }
 
   /* ---------- Smooth, accessible chapter jumps ---------- */
@@ -283,7 +293,7 @@
         root.style.scrollBehavior = 'auto';
         window.scrollTo(0, Math.max(0, Math.round(initialTarget.getBoundingClientRect().top + window.scrollY)));
         root.style.scrollBehavior = previousBehavior;
-        initialTarget.classList.add('is-visible');
+        if (!isGated()) initialTarget.classList.add('is-visible');
         setActive(initialHash);
       };
 

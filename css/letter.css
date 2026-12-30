@@ -17,5 +17,11 @@
 .js .letter-slot.is-open > .env-wrap { display: none; }
 .js .letter-slot.is-open > .letter-close { display: block; margin: 18px auto 0; }
 @keyframes unfold { from { opacity: 0; transform: translateY(60px) scaleY(.35); } }
-.gate { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 24px; background: #0a0718e0; }
+.gate { position: fixed; inset: 0; z-index: 80; display: none; place-items: center; padding: 24px; background: #0a0718e0; }
+.js .gate { display: grid; }
+/* While the entry gate is up, freeze every animation and lock the page scroll */
+html.is-gated, html.is-gated body { overflow: hidden; overscroll-behavior: none; }
+html.is-gated *,
+html.is-gated *::before,
+html.is-gated *::after { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) { .env > span { transition: none !important; } .js .letter-slot.is-open > .letter { animation: none; } }

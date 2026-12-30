@@ -2,8 +2,8 @@
 (() => {
   'use strict';
   const CONFIG = {
-    targetDate: '2026-12-30T20:29:00',         // null = next 1 January, local time. Test: '2026-12-30T23:59:00'
-    font: 'pacifico',
+    // targetDate: '2026-12-30T20:48:00',         // null = next 1 January, local time. Test: '2026-12-30T23:59:00'
+    targetDate: null,
     greetingSize:1.35,
     previewFrom: 10,
     maxLanterns: 24, 
@@ -383,6 +383,7 @@
     : new Date(new Date().getFullYear() + 1, 0, 1).getTime();
   let shown = -1;
   const timer = setInterval(async () => {
+    if (document.documentElement.classList.contains('is-gated')) return;
     const left = Math.max(0, Math.ceil((target - Date.now()) / 1000));
     if (left === shown) return;
     shown = left;

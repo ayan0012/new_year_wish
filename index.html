@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/finale.css">
   <link rel="stylesheet" href="css/letter.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js', 'is-gated');</script>
 </head>
 <body>
   <!-- Reusable little icons -->
@@ -343,6 +343,10 @@
     </section>
   </main>
   <div class="veil" id="veil" aria-hidden="true"></div>
+  <!-- Entry gate: the page stays still until she opens her wish -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Open your New Year wish">
+    <button type="button" class="btn btn--gold">Open your New Year wish</button>
+  </div>
   <button class="sfx" id="sfxToggle" type="button" aria-label="Mute sound effects" aria-pressed="false">🔊</button>
 
   <!-- Compact chapter switcher for phones -->
