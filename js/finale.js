@@ -2,7 +2,9 @@
 (() => {
   'use strict';
   const CONFIG = {
-    targetDate: null,         // null = next 1 January, local time. Test: '2026-12-30T23:59:00'
+    targetDate: '2026-12-30T20:29:00',         // null = next 1 January, local time. Test: '2026-12-30T23:59:00'
+    font: 'pacifico',
+    greetingSize:1.35,
     previewFrom: 10,
     maxLanterns: 24, 
     spawnEvery: 1.6,          // seconds between background lanterns
@@ -10,7 +12,7 @@
     holdSeconds: 1.8,
     maxChars: 26, maxWords: 3,
     defaultMessage: 'love always',
-    names: ['Dhruva & Taraaa', 'Rupaaa & Neel', 'Niruuu', 'Ananya & Ayan'],
+    names: ['Happy New Year\n2027', 'Dhruva\n  &\n  Taraaa', 'Rupaaa\n  &\n  Neel', 'Niruuu✨', 'Ananya\n  &\n  Ayan'],
     audio: { master: 0.8, music: 1 },
     palettes: { gold: [42, 30, 52], cyan: [188, 200, 170], crimson: [350, 8, 335], multi: [45, 190, 340] },
     palette: 'multi',
