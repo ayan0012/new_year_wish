@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const CONFIG = {
-    targetDate: null,             // null = next 1 January, local time.                         Test: '2026-12-30T23:59:00'
+    targetDate: null,         // null = next 1 January, local time. Test: '2026-12-30T23:59:00'
     greetingSize:1.35,
     previewFrom: 10,
     maxLanterns: 24, 
@@ -11,7 +11,7 @@
     holdSeconds: 1.8,
     maxChars: 26, maxWords: 3,
     defaultMessage: 'love always',
-    names: ['Happy New Year\n2027', 'Dhruva\n  &\n  Taraaa', 'Rupaaa\n  &\n  Neel', 'Niruuu✨', 'Ananya\n  &\n  Ayan'],
+    names: ['Happy\nNew Year\n2027', 'Niruuu✨', 'Dhruva\n  &\n  Taraaa', 'Neel\n  &\n  Rupaaa', 'Ananya\n  &\n  Ayan'],
     audio: { master: 0.8, music: 1 },
     palettes: { gold: [42, 30, 52], cyan: [188, 200, 170], crimson: [350, 8, 335], multi: [45, 190, 340] },
     palette: 'multi',
@@ -172,7 +172,7 @@
   /* ---------- Live countdown and particle-text fireworks ---------- */
   const count = $('#fnCount'), clockEl = $('#fnClock'), start = $('#fnStart');
   const MAX = phone() ? 320 : 640;   // sparks in the main burst
-  const MT = phone() ? 900 : 1900;   // sparks that write the name
+  const MT = phone() ? 2200 : 3600;   // sparks that write the name
   const TX = new Float32Array(MT), TY = new Float32Array(MT), TD = new Float32Array(MT);
   const X = new Float32Array(MAX), Y = new Float32Array(MAX), VX = new Float32Array(MAX), VY = new Float32Array(MAX);
   const glow = (hue, light) => {
@@ -250,17 +250,22 @@
   let counting = false, age = 0, N = 0, index = -1, cx = 0, cy = 0, run = 0;
   function prepare(s) {
     const isLogo = logo && index === 0, name = isLogo ? '' : CONFIG.names[index - (logo ? 1 : 0)];
-    off.width = Math.ceil(s.w); off.height = 220;
+    // '\n' starts a new line
+    const lines = name.split('\n').map((l) => l.trim()); // trimmed so every line is centred
     o.font = "100px 'Great Vibes', cursive";
-    const size = Math.min(130, s.w * 0.22, 100 * s.w * 0.84 / (o.measureText(name).width || 1));
+    const widest = Math.max(...lines.map((l) => o.measureText(l).width)) || 1;
+    const size = 0.8 * Math.min(190, s.w * 0.34, 100 * s.w * 0.9 / widest, s.h * 0.55 / (lines.length * 1.25));
+    const gap = size * 1.25;
+    off.width = Math.ceil(s.w); off.height = isLogo ? 220 : Math.ceil(gap * lines.length + size * 0.6);
+    const mid = off.height / 2;
     o.font = `${size}px 'Great Vibes', cursive`;
     o.textAlign = 'center'; o.textBaseline = 'middle';
     o.fillStyle = '#fff';
     if (isLogo) {
       const k = Math.min(s.w * 0.6 / (logo.width || 200), 180 / (logo.height || 200));
       const w = (logo.width || 200) * k, h = (logo.height || 200) * k;
-      o.drawImage(logo, (off.width - w) / 2, 110 - h / 2, w, h);
-    } else o.fillText(name, off.width / 2, 110);
+      o.drawImage(logo, (off.width - w) / 2, mid - h / 2, w, h);
+    } else lines.forEach((l, i) => o.fillText(l, off.width / 2, mid + (i - (lines.length - 1) / 2) * gap));
     const data = o.getImageData(0, 0, off.width, off.height).data;
     const solid = (x, y) => data[(y * off.width + x) * 4 + 3] > 100;
     let step = 2, total;
@@ -271,9 +276,9 @@
     N = 0;
     for (let y = 0; y < off.height; y += step) for (let x = 0; x < off.width; x += step) {
       if (!solid(x, y)) continue;
-      TX[N] = x - off.width / 2; TY[N] = y - 110; TD[N] = Math.random() * 0.5; N++;
+      TX[N] = x - off.width / 2; TY[N] = y - mid; TD[N] = Math.random() * 0.5; N++;
     }
-    cx = s.w / 2; cy = s.h * 0.34;
+    cx = s.w / 2; cy = s.h * 0.42;
     for (let i = 0; i < MAX; i++) {
       const a = Math.random() * 6.283, v = 50 + Math.random() * Math.min(300, s.w * 0.6);
       X[i] = cx; Y[i] = cy; VX[i] = Math.cos(a) * v; VY[i] = Math.sin(a) * v;
@@ -321,8 +326,7 @@
         c.drawImage(dots[i % 7 ? 0 : 2], cx + TX[i] * k - dot / 2, cy + TY[i] * k + fall * fall * (20 + TD[i] * 80) - dot / 2, dot, dot);
       }
       if (t > 4.4) {
-        if (++index < items()) prepare(s);
-        else { stopShow(); start.textContent = 'Play it again'; }
+        index = (index + 1) % items(); prepare(s); // start again after the last one
       }
     }
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
