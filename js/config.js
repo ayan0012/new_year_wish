@@ -46,7 +46,7 @@ window.LOVE_CONFIG = {
      ------------------------------------------------------------ */
   album: {
     coverKicker: "Our Album",
-    coverTitle: "Niruuu",
+    coverTitle: "Niruuu✨",
     coverSubtitle: "a little book of favourite days",
     closingTitle: "…and the best is yet to come.",
     closingText: "Every picture with you is my favourite one.",
