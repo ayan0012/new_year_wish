@@ -13,30 +13,43 @@ No frameworks, no build step, no accounts, no external requests at runtime. Ever
 
 ---
 
-## Changes in this version
+## Current version at a glance
 
-- **New chapter — Flowers:** a hand-tied bouquet between the letter and the lanterns, with pink roses, blue flowers, white daisies, yellow daisies and leaves. The flowers bloom as the chapter arrives, and clicking/tapping the bouquet (or pressing Enter/Space on it) shakes it and lets loose a shower of petals.
-- **Six chapters everywhere:** the top navigation and bottom switcher now hold six chapters (Wish, Album, Letter, Bouquet, Lantern, Finale), and the letter's button leads to the bouquet.
-- **Opening button:** the page waits for *Open your New Year wish*; nothing runs behind it, and the tap allows sound.
-- **Firework sounds:** your files in `assets/sounds/` (`boom.mp3` for each burst, `launch.mp3` for rockets) replace the generated effects. File names and overall `volume` are under `sounds` in `js/config.js`.
-- **More sparks:** fireworks use more particles.
+- **Six chapters everywhere:** top navigation and the phone switcher hold Wish, Album, Letter, Bouquet, Lantern and Finale; the letter's button leads to the bouquet.
+- **Opening button:** the page waits behind *Open your New Year wish*; nothing runs behind it, and the first tap unlocks sound. If an old entry overlay ever gets stuck, it is removed cleanly on tap.
+- **Sounds you control:**
+  - `assets/sounds/boom.mp3` for bursts and `assets/sounds/launch.mp3` for rockets — file names and overall effect `volume` live under `sounds` in `js/config.js`.
+  - The countdown launch sound is boosted separately (`whoosh(1.5)` in `js/finale.js`) so the climb stays heard over the music.
+  - Background song from `assets/sounds/song.mp3` (see `js/music.js`), slightly lowered to `VOLUME = 0.75` so fireworks stay clear.
+- **User-defined countdown launch:** how long the finale firework takes to climb before exploding is set by `riseSeconds` in `js/finale.js` (now `1.4` seconds; bigger = slower launch). Rocket spacing and drop are tunable there too.
+- **Faster, smoother on phones:**
+  - Album photos are resized to a phone/desktop-friendly 1280 px max side and re-encoded (~2.8 MB for all ten, down from ~17 MB); the originals remain in git history.
+  - Photos load lazily only after the entry gate and once the album is near the screen, with a couple of pages pre-decoded ahead so page turns stay smooth.
+  - The song no longer blocks first paint (`preload="none"`), then warms up shortly after load so the first tap starts music quickly.
+  - Off-screen chapters pause their decorative CSS animations; live backdrop blurs and heavy filters are dropped on mobile; the button shine animates with `translateX` instead of layout-affecting `left`.
+  - Fireworks skip drawing off-screen sparks, use a low-latency canvas context, and lighten particle density faster if frames start running slow.
 - **Envelope:** *Open my letter* opens it with an animation; the letter can be put back.
-- **Album:** the round heart sits in the upper right corner of each photo.
-- **Lanterns:** chapter 4 keeps the same background lanterns, and a newly lit one floats with them.
-- **Firework text:** `\n` starts a new line, the greeting is on three lines, and the list loops.
-- **Refresh:** the page starts again from the first chapter.
+- **Album:** photos are cropped neatly into each print frame, with a round heart in the upper right corner of every photo.
+- **Lanterns:** chapter 5 keeps the same background lanterns, and a newly lit one floats with them.
+- **Firework text:** `\n` starts a new line, the greeting uses three lines, and the list loops.
+- **Refresh:** the page always starts again from the first chapter.
 
 ### Handy settings
 
 | To change | Where |
 | --- | --- |
 | Firework messages | `names` near the top of `js/finale.js`, e.g. `'Happy\nNew Year\n2027'` |
+| Countdown launch time (climb before burst) | `riseSeconds` in `js/finale.js` — currently `1.4`; bigger = slower launch |
+| Rocket spacing / side-rocket drop | `rocketSpacing` and `rocketDrop` in `js/finale.js` |
 | Firework text size | the `const size =` line in `js/finale.js` |
 | Countdown date | `targetDate` in `js/finale.js` (`null` = next 1 January, midnight) |
 | Start-button countdown length | `previewFrom` in `js/finale.js`, in seconds |
 | Colour of the finale | `palette` in `js/finale.js`: `multi`, `gold`, `cyan`, `crimson` |
+| Launch sound loudness in the finale | the `whoosh(1.5)` call in `js/finale.js` (`prepare`) |
+| Boom / launch sound volume overall | `sounds.volume` in `js/config.js` |
+| Background music volume | `VOLUME` in `js/music.js` (`0.75`; `0`–`1`) |
+| Background song file | `SONG` in `js/music.js` (`assets/sounds/song.mp3`) |
 | Album cover title size | add `.album .album-cover__title { font-size: 3rem !important; }` at the bottom of `css/styles.css` |
-| Hide the colour button | add `.fn-hue { display: none !important; }` to `css/finale.css` |
 | Hide *Read it again* | add `.site-footer a[href="#wish"] { display: none !important; }` to `css/styles.css` |
 | Space above the envelope | add `.js .env-wrap { padding-top: 30px; }` to `css/letter.css` |
 | Bouquet size | `--bouquet-h` inside `.bouquet` in `css/bouquet.css` |
@@ -52,9 +65,14 @@ Everything you need to personalize lives in **`js/config.js`**. Open it in any t
 
 ```js
 window.LOVE_CONFIG = {
+  sounds: {
+    boom: ["assets/sounds/boom.mp3"],
+    launch: ["assets/sounds/launch.mp3"],
+    volume: 0.8,
+  },
   to: "My Love",          // their name → header, tab title, "For …" line, "My dearest …,"
   from: "",               // your name → signature. Leave "" for "with all my heart"
-  year: "auto",           // "auto" = upcoming New Year (Dec 2026 → 2027)
+  year: "auto",           // "auto" = upcoming New Year (Dec 2026 → 2027, Jan 2027 → 2027)
   album: {
     coverKicker: "Our Album",
     coverTitle: "Us",
@@ -62,7 +80,7 @@ window.LOVE_CONFIG = {
     closingTitle: "…and the best is yet to come.",
     closingText: "Every picture with you is my favourite one.",
     photos: [
-      { src: "assets/album/01.jpg", caption: "where it all began", date: "The first hello" },
+      { src: "assets/album/1.jpeg", caption: "where it all began", date: "The first hello" },
       // … up to 10 photos
     ],
   },
@@ -73,22 +91,22 @@ window.LOVE_CONFIG = {
 
 The book is built from `album.photos` in `js/config.js`. There are two easy ways to fill it:
 
-1. **Replace the files** in `assets/album/` named `01.jpg` … `10.jpg`, keeping the same names. Nothing else needs to change. (A landscape **4:3** photo looks best, about **1200×900 px** and under ~500 KB each so the page stays quick.)
+1. **Replace the files** in `assets/album/` named `1.jpeg` … `10.jpeg`, keeping the same names. Nothing else needs to change. A photo around **1280 px on its longest side** (the originals are already resized to this) and under ~400 KB each keeps the site quick on phones.
 2. **Or add your own list** — drop your photos anywhere in `assets/` and edit `album.photos`. Add a line to add a photo, delete a line to remove one (the album shows 1–10). Each photo can be an object:
 
    ```js
    { src: "assets/our-trip.jpg", caption: "one more adventure", date: "Somewhere new", alt: "Us on the beach at sunset" }
    ```
 
-   `caption` is the handwritten line under the photo, `date` is the tiny label above it, and `alt` describes the picture for screen readers. All three are optional, and a photo can also be just its path: `"assets/album/09.jpg"`. If `alt` is left out, the caption is used; otherwise a sensible default is generated.
+   `caption` is the handwritten line under the photo, `date` is the tiny label above it, and `alt` describes the picture for screen readers. All three are optional, and a photo can also be just its path: `"assets/album/9.jpeg"`. If `alt` is left out, the caption is used; otherwise a sensible default is generated.
 
 The **cover wording** (`coverKicker`, `coverTitle`, `coverSubtitle`) and the **closing page** (`closingTitle`, `closingText`) are the other fields in `album` — rename them to anything you like.
 
 **How the pages work.** The book opens on its cover, then shows photo 1 and onward, and ends on the closing page. On tablets and desktops (viewports at least 760 × 520 px) you see a two-page spread; on phones — portrait or landscape — it becomes a single page at a time. When the number of photos is odd, a little *“to be continued…”* page is slipped in automatically so the closing page always lands on the back of the last leaf. If a photo ever fails to load, it becomes the illustrated placeholder (`assets/us-placeholder.svg`) instead of a broken image.
 
-**Turning pages:** use the round arrow buttons, click/tap the left or right half of the book, drag/swipe sideways, or focus the album and press **← / →** (plus **Home** / **End** to jump to the cover or the closing page). Every turn sets off a little firework in the sky. The counter and a screen-reader status line keep track of where you are.
+Photos start as a blank pixel and are only fetched and decoded once the entry gate has opened and the album is within one screen of view — always keeping the visible pages and a few pages ahead ready. The photos in `assets/album/` are already resized to 1280 px and compressed for fast loading.
 
-> The ten files currently in `assets/album/` are stylized placeholder illustrations (colour variations of the site's artwork). They are only there so the album looks complete out of the box — swap in your own photos.
+**Turning pages:** use the round arrow buttons, click/tap the left or right half of the book, drag/swipe sideways, or focus the album and press **← / →** (plus **Home** / **End** to jump to the cover or the closing page). Every turn sets off a little firework in the sky. The counter and a screen-reader status line keep track of where you are.
 
 ### Words (optional)
 
@@ -177,22 +195,26 @@ Send the link on New Year's Eve and add a little message of your own. On phones 
 | --- | --- |
 | `index.html` | All the page structure and the letter's text. |
 | `css/styles.css` | The whole look: night sky, gold frame, the turnable album, paper letter, animations, responsive and reduced-motion styles. |
-| `css/fonts.css` | The three typefaces, embedded in the stylesheet so they load everywhere (including double-clicked files). |
-| `js/config.js` | **Your names, year, album photos and optional wording — edit this one.** |
-| `js/main.js` | Applies the config, glowing letter-by-letter title, shooting stars and golden motes, pointer parallax, reveal animations, chapter navigation, volleys, reading progress and the frosted header that fades in once you scroll. |
-| `js/album.js` | Builds the photo album from `config.js` and handles page turns (buttons, taps, swipes, keyboard), counter/status text and layout changes. |
-| `js/fireworks.js` | Canvas fireworks: peonies, chrysanthemums, willows, rings, hearts, kamuro, palms, crossettes, pinwheels, strobes and double rings, plus rising shell volleys, tap-to-launch, page-turn blooms and cursor sparkles. |
-| `js/sfx.js` | Opening button, your firework sounds, and starting from the top on refresh. |
-| `js/letter.js`, `css/letter.css` | The envelope and its animation. |
-| `js/bouquet.js`, `css/bouquet.css` | Chapter Four: the bouquet illustration styles, the bloom animation and the petal shower when you tap the bouquet. |
+| `css/fonts.css` | Cormorant Garamond (regular + italic), Great Vibes and Montserrat, embedded in the stylesheet so they load everywhere (including double-clicked files). |
+| `css/finale.css` | Chapter transitions, veil, lantern chapter, countdown finale, and the anti-lag overrides for mobile. |
+| `css/letter.css` | Envelope, letter reveal and the entry gate styles. |
+| `css/bouquet.css` | Bouquet illustration styles, bloom animation and petal shower. |
+| `js/config.js` | **Your names, year, album photos, sounds and optional wording — edit this one.** |
+| `js/main.js` | Applies the config, glowing letter-by-letter title, shooting stars and golden motes, pointer parallax, reveal animations, chapter navigation, volleys, reading progress, the frosted header, and pausing off-screen chapter animations. |
+| `js/album.js` | Builds the photo album from `config.js`, lazily loads and pre-decodes photos, and handles page turns (buttons, taps, swipes, keyboard), counter/status text and layout changes. |
+| `js/fireworks.js` | Canvas fireworks: peonies, chrysanthemums, willows, rings, hearts, kamuro, palms, crossettes, pinwheels, strobes and double rings, plus rising shell volleys, tap-to-launch, page-turn blooms and cursor sparkles. Adapts particle load if frames slow down. |
+| `js/sfx.js` | Opening gate, your firework sounds (with boom spacing and a limiter), and starting from the top on refresh. |
+| `js/music.js` | Background song (`assets/sounds/song.mp3`): starts on the first tap, loops, pauses when the tab is hidden, and has a mute toggle. Preload is delayed until after page load. |
+| `js/letter.js` | Opening and closing the envelope/letter. |
+| `js/bouquet.js` | The petal shower and bouquet shake when tapped. |
 | `js/lanterns.js` | The background lanterns. |
-| `js/finale.js`, `css/finale.css` | Chapter transitions, wish lantern, countdown and firework text. |
-| `assets/sounds/` | Your `boom.mp3` and `launch.mp3`. |
-| `js/music.js` | A soft music-box waltz generated live with the Web Audio API — no audio files. |
-| `assets/album/01.jpg`–`10.jpg` | The ten album photos (currently stylized placeholder illustrations). **Replace with your own.** |
+| `js/finale.js` | Chapter transitions, wish lantern, countdown, rocket launch timing (`riseSeconds`), and firework text. |
+| `assets/album/1.jpeg`–`10.jpeg` | The ten resized album photos. **Replace with your own if you like.** |
+| `assets/sounds/boom.mp3`, `launch.mp3` | Firework burst and rocket launch effects. |
+| `assets/sounds/song.mp3` | Looping background song. |
 | `assets/us-placeholder.svg` | Illustrated fallback shown if an album photo is missing. |
 | `assets/us.jpg` | Zero-photo fallback used only if `album.photos` is left completely empty. |
-| `assets/fonts/` | The original WOFF2 files for Cormorant Garamond, Great Vibes and Montserrat (already embedded in `css/fonts.css`; kept here for reference). |
+| `assets/fonts/` | The original WOFF2 files for Cormorant Garamond (regular + italic), Great Vibes and Montserrat (already embedded in `css/fonts.css`; kept here for reference). |
 | `.nojekyll` | Tells GitHub Pages to serve the files as-is. |
 
 ### Mobile & desktop
@@ -201,16 +223,17 @@ The site is one responsive page — there is nothing to rebuild or maintain twic
 
 - **Desktop & laptop (e.g. 1280×720, 1440×900, 1920×1080):** chapters laid out for one screen, navigation in the top header, the album as a two-page spread, and the letter beside its introduction. When the page scrolls, a frosted bar fades in behind the header so passing text stays readable. Shorter windows (e.g. 1024×600 or 1366×640) automatically tighten the header, hero and album so the chapters still fit.
 - **Tablet (e.g. 768×1024, 820×1180, 1024×768):** the same spread album and a single-column, centred letter; the chapter switcher floats at the bottom on tablets up to 860 px wide, while wider tablets keep the top navigation. Smaller or squarer windows in that range (e.g. 600×800, 768×700, 800×600) shrink the hero and the book just enough that every button stays clear of the floating switcher.
-- **Phone, held upright (e.g. 430×932 down to 320×568):** the album turns one page at a time and the chapters sit in a frosted pill bar at the bottom. The bouquet chapter stacks its title, bouquet, note and button in one centred column and tightens on shorter screens so everything stays above the switcher, and every button, link and switcher tab has a comfortable touch target (44 px on the switcher and header controls).
+- **Phone, held upright (e.g. 430×932 down to 320×568):** the album turns one page at a time and the chapters sit in a pill bar at the bottom. The bouquet chapter stacks its title, bouquet, note and button in one centred column and tightens on shorter screens so everything stays above the switcher, and every button, link and switcher tab has a comfortable touch target (44 px on the switcher and header controls). Photos load lazily, off-screen animations pause, and the heavy blurs/filters are skipped so scrolling and page turns stay smooth.
 - **Phone, held sideways (e.g. 932×430, 844×390, 667×375, 568×320):** the floating switcher is replaced by a slim top navigation, the wish is compact enough to fit one screen, and the album chapter becomes a two-column layout — the book on the left, the title, note and button on the right — so it fits without scrolling. The letter simply scrolls.
 - The album switches between spread and single-page mode whenever the viewport crosses 760 px wide **and** 520 px tall (for example, rotating a phone or resizing a desktop window), and it keeps your place on the same photo.
 
 ### Little details worth knowing
 
-- **Music:** nothing plays until the opening button is tapped. The music-box melody is armed by default and begins on the first tap, click or keypress (the **Music** button in the header shows its state). Tap that button any time to mute or unmute; the choice is remembered on the next visit. If the browser blocks audio, the site works perfectly without it.
+- **Music:** nothing plays until the opening button is tapped. The song (`assets/sounds/song.mp3`) is armed by default and begins on the first tap, click or keypress (the **Music** button in the header shows its state). Tap that button any time to mute or unmute; reloading the page starts with music armed again. The song starts preloading shortly after the page finishes loading, so the first tap starts it quickly without slowing the first paint. If the browser blocks audio, the site works perfectly without it.
 - **Fireworks:** the sky bursts on its own — solo shells, quick volleys, and special shapes (hearts, kamuro, palms, crossettes, pinwheels, strobes, double rings) — and you can click or tap any empty patch of sky to set one off yourself. Turning an album page adds a small bloom, the “Turn the page” and “Read it again” buttons send up a little volley, and arriving at the letter gets a quiet send-off. On desktop, moving the pointer leaves a faint trail of gold dust. In the letter chapter the show quiets down so the letter stays easy to read.
+- **Countdown finale:** the finale's rocket launch time is user-defined via `riseSeconds` in `js/finale.js` (currently 1.4 s from ground to sky before the burst). The launch sound is played at full effect volume (`whoosh(1.5)`), while the background song sits at `VOLUME = 0.75` so the two stay balanced. Each cycle loops through the firework messages in `names`.
 - **Bouquet:** the flowers open one by one as the chapter appears (roses, blue blossoms, daisies, then the little filler flowers). Tap or click the bouquet — or focus it and press Enter/Space — to shake it and set a handful of petals drifting down. Reduced-motion devices show the finished bouquet with no floating or shaking.
-- **Animations everywhere:** the *Happy* letters rise in one by one while *New Year* shimmers; shooting stars, rising golden motes and drifting bokeh fill the sky; the gold frame corners twinkle and the brand mark glows; buttons have a slow shine sweep; sections reveal with their own fade/slide/zoom/blur flavours and growing eyebrow lines; the album glows, photos lift on hover, wax seals pulse and hearts beat; the header progress bar ends in a little spark. All of it is CSS/Canvas — no libraries.
+- **Animations everywhere:** the *Happy* letters rise in one by one while *New Year* shimmers; shooting stars, rising golden motes and drifting bokeh fill the sky; the gold frame corners twinkle and the brand mark glows; buttons have a slow shine sweep; sections reveal with their own fade/slide/zoom/blur flavours and growing eyebrow lines; the album glows, photos lift on hover, wax seals pulse and hearts beat; the header progress bar ends in a little spark. All of it is CSS/Canvas — no libraries. Chapters that are off screen pause their decorative animations until they come back into view.
 - **Reduced motion:** if your device asks for reduced motion, the fireworks are painted as a single still scene and all animation, smooth scrolling, parallax and reveals are switched off; the album still works and turns instantly.
 - **Accessibility:** proper headings, a skip link, visible focus rings, real buttons and links, a focusable album with arrow-key controls, a live status line for page turns, meaningful `alt` text on photos, and enough color contrast for the body text.
 - **Fonts:** Cormorant Garamond, Great Vibes and Montserrat are open-source fonts from Google Fonts, used under the SIL Open Font License; they are embedded in `css/fonts.css`, so the site never calls out to a CDN.
