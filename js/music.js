@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const SONG = 'assets/sounds/song.mp3';
-  const VOLUME = 0.8; // 0 to 1, kept low so the fireworks stay clear
+  const VOLUME = 1; // 0 to 1, kept low so the fireworks stay clear
 
   const toggle = document.getElementById('soundToggle');
   if (!toggle) return;
