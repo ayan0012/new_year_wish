@@ -193,7 +193,7 @@
         <div class="album__base-half album__base-half--right">
           <div class="album-inner album-inner--back">
             <span class="album-inner__mark"><svg><use href="#icon-mark"></use></svg></span>
-            <span class="album-inner__fin">fin</span>
+            <span class="album-inner__fin">dhruva</span>
             <span class="album-inner__small">made with love</span>
           </div>
         </div>
