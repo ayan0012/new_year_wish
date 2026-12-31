@@ -1,9 +1,9 @@
-/* Your own firework sounds. Put the files in assets/sounds/ (names are set in config.js). */
-
+/* A refresh always starts from the first page. */
 history.scrollRestoration = 'manual';
 if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 window.scrollTo(0, 0);
 
+/* Your own firework sounds. Put the files in assets/sounds/ (names are set in config.js). */
 (() => {
   'use strict';
   const cfg = Object.assign(
@@ -15,6 +15,9 @@ window.scrollTo(0, 0);
   const bank = { boom: [], launch: [] };
   const live = [];
   let muted = false;
+  const BOOM_GAP = 900;     // milliseconds of quiet space between booms: bigger = fewer
+  const BOOM_SECONDS = 1.4; // how long each boom rings
+  let lastBoom = -Infinity;
   let bus = null;
 
   if (ac) {
@@ -56,6 +59,11 @@ window.scrollTo(0, 0);
   function play(type, size) {
     const list = bank[type];
     if (muted || document.hidden || !list.length) return;
+    if (type === 'boom') { // bursts that come too close together share one boom
+      if (performance.now() - lastBoom < BOOM_GAP) return;
+      lastBoom = performance.now();
+    }
+    const length = type === 'boom' ? BOOM_SECONDS : 4.5;
     const clip = list[(Math.random() * list.length) | 0];
     const volume = Math.min(1, cfg.volume * (size || 1));
     // Every firework gets its sound: when too many are ringing, the oldest one gives way.
@@ -70,8 +78,8 @@ window.scrollTo(0, 0);
       src.buffer = clip.buffer;
       src.playbackRate.value = 0.95 + Math.random() * 0.1;
       gain.gain.setValueAtTime(volume, t);
-      gain.gain.setValueAtTime(volume, t + 3.5);
-      gain.gain.linearRampToValueAtTime(0, t + 4.5);
+      gain.gain.setValueAtTime(volume, t + length * 0.6);
+      gain.gain.linearRampToValueAtTime(0, t + length);
       src.connect(gain).connect(bus);
       stop = () => {
         gain.gain.cancelScheduledValues(ac.currentTime);
@@ -80,7 +88,7 @@ window.scrollTo(0, 0);
       };
       src.onended = done;
       src.start(t, clip.start);
-      src.stop(t + 4.5);
+      src.stop(t + length);
     } else {
       const audio = clip.tag.cloneNode();
       audio.volume = volume;
@@ -108,8 +116,6 @@ window.scrollTo(0, 0);
   }
 
   // Browsers block sound until the first tap, so the page opens with one.
-  // The gate lives in index.html so it is on screen from the very first paint;
-  // html.is-gated (set inline in <head>) keeps everything behind it frozen.
   let gate = document.getElementById('gate');
   if (!gate) {
     gate = document.createElement('div');
@@ -122,17 +128,14 @@ window.scrollTo(0, 0);
     document.body.appendChild(gate);
   }
   document.documentElement.classList.add('is-gated'); // nothing behind runs until she taps
-  const enter = gate.querySelector('button') || gate.firstChild;
+  const enter = gate.querySelector('button');
   enter.focus({ preventScroll: true });
   enter.addEventListener('click', () => {
-    if (enter.disabled) return;
-    enter.disabled = true;
     unlock();
     gate.remove();
     document.documentElement.classList.remove('is-gated');
     window.dispatchEvent(new Event('gate:open'));
     if (window.Fireworks) window.Fireworks.volley(3);
   });
-
   window.SFX = { boom: (size) => play('boom', size), launch: (size) => play('launch', size) };
 })();

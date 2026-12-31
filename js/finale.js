@@ -10,7 +10,7 @@
     minGap: 2.2,              // gap in a lane, in lantern heights
     holdSeconds: 1.8,
     maxChars: 26, maxWords: 3,
-    riseSeconds: 1.6,         // time the finale rocket takes from ground to sky
+    riseSeconds: 0.4,         // time the finale rocket takes from ground to sky
     defaultMessage: 'love always',
     names: ['Happy\nNew Year\n2027', 'Niruuu✨', 'Dhruva\n  &\n  Taraaa', 'Rupaaa\n  &\n  Neel', 'Ananya\n  &\n  Ayan'],
     audio: { master: 0.8, music: 1 },
@@ -305,10 +305,16 @@
       for (let i = 0; i < 8; i++) {
         c.globalAlpha = 1 - i / 8;
         c.drawImage(dots[0], cx - 7, s.h - (s.h - cy) * q + i * 9 - 7, 14, 14);
+        // two more rockets, left and right, launched together with the middle one
+        for (const side of [0.2, 0.8]) c.drawImage(dots[0], s.w * side - 7, s.h - (s.h - s.h * 0.74) * q + i * 9 - 7, 14, 14);
       }
     } else {
       c.globalCompositeOperation = 'lighter';
-      if (age - dt < CONFIG.riseSeconds) boom(1);
+      if (age - dt < CONFIG.riseSeconds) {
+        boom(1);
+        // the side rockets burst below the text, so it stays readable
+        [0.2, 0.8].forEach((side, k) => queue.push({ wait: 0, x: s.w * side, y: s.h * 0.74, n: phone() ? 80 : 160, colour: k + 1, size: 0.6 }));
+      }
       const t = age - CONFIG.riseSeconds, stride = fps < 30 ? 3 : fps < 45 ? 2 : 1;
       const drag = Math.pow(0.96, dt * 60), sparks = Math.max(0, 1 - t / 2.4);
       for (let i = 0; i < MAX && sparks > 0; i += stride) {

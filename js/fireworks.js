@@ -445,7 +445,7 @@
     // boom.mp3 for the background fireworks. 0.6 is the loudness (0 to 1). The finale has its own sounds.
     if (window.SFX && document.body.dataset.chapter !== 'finale' && performance.now() - lastBoom > 400) {
       lastBoom = performance.now();
-      window.SFX.boom(0.6);
+      window.SFX.boom(0.2);
     }
   }
 
