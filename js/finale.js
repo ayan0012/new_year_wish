@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const CONFIG = {
-    targetDate: null,         // null = next 1 January, local time. Test: '2026-12-30T23:59:00'
+    targetDate: '2026',         // null = next 1 January, local time. Test: '2026-12-30T23:59:00'
     greetingSize:1.35,
     previewFrom: 10,
     maxLanterns: 24, 
