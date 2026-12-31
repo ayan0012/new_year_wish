@@ -1,12 +1,13 @@
 # ✦ A Little Love Note — New Year 2027
 
-A small, decorative New Year website you can send to the one you love: fireworks drifting over a midnight-plum sky, a heartfelt wish, a turnable photo album of the two of you, and a hand-written letter — revealed as a gentle story that ends with sky lanterns and a firework countdown.
+A small, decorative New Year website you can send to the one you love: fireworks drifting over a midnight-plum sky, a heartfelt wish, a turnable photo album of the two of you, a hand-written letter, a bouquet of flowers picked just for her — revealed as a gentle story that ends with sky lanterns and a firework countdown.
 
 - **Chapter One — The Wish:** a big calligraphic *Happy New Year*, the upcoming year, and your message.
 - **Chapter Two — Our Album:** a velvet-bound book you can actually turn — page by page, with 3D flips, up to 10 photos, a cover and a closing page — with a note underneath.
 - **Chapter Three — My Letter:** a sealed envelope that opens to the cream-paper letter.
-- **Chapter Four — Sky:** hold the button to light a wish lantern that joins the others in the sky.
-- **Chapter Five — Finale:** a countdown, then your messages written in fireworks.
+- **Chapter Four — Flowers:** a hand-tied bouquet of pink roses, blue blossoms, white and yellow daisies, and fresh greenery, wrapped in blush paper with a satin bow — tap it for a little petal shower.
+- **Chapter Five — Sky:** hold the button to light a wish lantern that joins the others in the sky.
+- **Chapter Six — Finale:** a countdown, then your messages written in fireworks.
 
 No frameworks, no build step, no accounts, no external requests at runtime. Everything is plain HTML, CSS and JavaScript, and the fonts are bundled locally so it loads fast and works offline.
 
@@ -14,6 +15,8 @@ No frameworks, no build step, no accounts, no external requests at runtime. Ever
 
 ## Changes in this version
 
+- **New chapter — Flowers:** a hand-tied bouquet between the letter and the lanterns, with pink roses, blue flowers, white daisies, yellow daisies and leaves. The flowers bloom as the chapter arrives, and clicking/tapping the bouquet (or pressing Enter/Space on it) shakes it and lets loose a shower of petals.
+- **Six chapters everywhere:** the top navigation and bottom switcher now hold six chapters (Wish, Album, Letter, Bouquet, Lantern, Finale), and the letter's button leads to the bouquet.
 - **Opening button:** the page waits for *Open your New Year wish*; nothing runs behind it, and the tap allows sound.
 - **Firework sounds:** your files in `assets/sounds/` (`boom.mp3` for each burst, `launch.mp3` for rockets) replace the generated effects. File names and overall `volume` are under `sounds` in `js/config.js`.
 - **More sparks:** fireworks use more particles.
@@ -36,6 +39,8 @@ No frameworks, no build step, no accounts, no external requests at runtime. Ever
 | Hide the colour button | add `.fn-hue { display: none !important; }` to `css/finale.css` |
 | Hide *Read it again* | add `.site-footer a[href="#wish"] { display: none !important; }` to `css/styles.css` |
 | Space above the envelope | add `.js .env-wrap { padding-top: 30px; }` to `css/letter.css` |
+| Bouquet size | `--bouquet-h` inside `.bouquet` in `css/bouquet.css` |
+| Bouquet note wording | the `<p>` inside `.flowers__note` in `index.html` |
 
 A `targetDate` that has already passed starts the finale as soon as the page is opened.
 
@@ -179,6 +184,7 @@ Send the link on New Year's Eve and add a little message of your own. On phones 
 | `js/fireworks.js` | Canvas fireworks: peonies, chrysanthemums, willows, rings, hearts, kamuro, palms, crossettes, pinwheels, strobes and double rings, plus rising shell volleys, tap-to-launch, page-turn blooms and cursor sparkles. |
 | `js/sfx.js` | Opening button, your firework sounds, and starting from the top on refresh. |
 | `js/letter.js`, `css/letter.css` | The envelope and its animation. |
+| `js/bouquet.js`, `css/bouquet.css` | Chapter Four: the bouquet illustration styles, the bloom animation and the petal shower when you tap the bouquet. |
 | `js/lanterns.js` | The background lanterns. |
 | `js/finale.js`, `css/finale.css` | Chapter transitions, wish lantern, countdown and firework text. |
 | `assets/sounds/` | Your `boom.mp3` and `launch.mp3`. |
@@ -195,7 +201,7 @@ The site is one responsive page — there is nothing to rebuild or maintain twic
 
 - **Desktop & laptop (e.g. 1280×720, 1440×900, 1920×1080):** chapters laid out for one screen, navigation in the top header, the album as a two-page spread, and the letter beside its introduction. When the page scrolls, a frosted bar fades in behind the header so passing text stays readable. Shorter windows (e.g. 1024×600 or 1366×640) automatically tighten the header, hero and album so the chapters still fit.
 - **Tablet (e.g. 768×1024, 820×1180, 1024×768):** the same spread album and a single-column, centred letter; the chapter switcher floats at the bottom on tablets up to 860 px wide, while wider tablets keep the top navigation. Smaller or squarer windows in that range (e.g. 600×800, 768×700, 800×600) shrink the hero and the book just enough that every button stays clear of the floating switcher.
-- **Phone, held upright (e.g. 430×932 down to 320×568):** the album turns one page at a time and the chapters sit in a frosted pill bar at the bottom. The hero and album tighten automatically on shorter screens so the buttons always stay above the switcher, and every button, link and switcher tab has a comfortable touch target (44 px on the switcher and header controls).
+- **Phone, held upright (e.g. 430×932 down to 320×568):** the album turns one page at a time and the chapters sit in a frosted pill bar at the bottom. The bouquet chapter stacks its title, bouquet, note and button in one centred column and tightens on shorter screens so everything stays above the switcher, and every button, link and switcher tab has a comfortable touch target (44 px on the switcher and header controls).
 - **Phone, held sideways (e.g. 932×430, 844×390, 667×375, 568×320):** the floating switcher is replaced by a slim top navigation, the wish is compact enough to fit one screen, and the album chapter becomes a two-column layout — the book on the left, the title, note and button on the right — so it fits without scrolling. The letter simply scrolls.
 - The album switches between spread and single-page mode whenever the viewport crosses 760 px wide **and** 520 px tall (for example, rotating a phone or resizing a desktop window), and it keeps your place on the same photo.
 
@@ -203,6 +209,7 @@ The site is one responsive page — there is nothing to rebuild or maintain twic
 
 - **Music:** nothing plays until the opening button is tapped. The music-box melody is armed by default and begins on the first tap, click or keypress (the **Music** button in the header shows its state). Tap that button any time to mute or unmute; the choice is remembered on the next visit. If the browser blocks audio, the site works perfectly without it.
 - **Fireworks:** the sky bursts on its own — solo shells, quick volleys, and special shapes (hearts, kamuro, palms, crossettes, pinwheels, strobes, double rings) — and you can click or tap any empty patch of sky to set one off yourself. Turning an album page adds a small bloom, the “Turn the page” and “Read it again” buttons send up a little volley, and arriving at the letter gets a quiet send-off. On desktop, moving the pointer leaves a faint trail of gold dust. In the letter chapter the show quiets down so the letter stays easy to read.
+- **Bouquet:** the flowers open one by one as the chapter appears (roses, blue blossoms, daisies, then the little filler flowers). Tap or click the bouquet — or focus it and press Enter/Space — to shake it and set a handful of petals drifting down. Reduced-motion devices show the finished bouquet with no floating or shaking.
 - **Animations everywhere:** the *Happy* letters rise in one by one while *New Year* shimmers; shooting stars, rising golden motes and drifting bokeh fill the sky; the gold frame corners twinkle and the brand mark glows; buttons have a slow shine sweep; sections reveal with their own fade/slide/zoom/blur flavours and growing eyebrow lines; the album glows, photos lift on hover, wax seals pulse and hearts beat; the header progress bar ends in a little spark. All of it is CSS/Canvas — no libraries.
 - **Reduced motion:** if your device asks for reduced motion, the fireworks are painted as a single still scene and all animation, smooth scrolling, parallax and reveals are switched off; the album still works and turns instantly.
 - **Accessibility:** proper headings, a skip link, visible focus rings, real buttons and links, a focusable album with arrow-key controls, a live status line for page turns, meaningful `alt` text on photos, and enough color contrast for the body text.

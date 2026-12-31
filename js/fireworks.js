@@ -477,7 +477,7 @@
   function autoTarget() {
     const compact = W < 700;
     const medium = W >= 700 && W < 1150;
-    const sideBias = mode === 'letter' ? 0.9 : mode === 'moment' ? 0.82 : 0.55;
+    const sideBias = mode === 'letter' ? 0.9 : mode === 'moment' ? 0.82 : mode === 'flowers' ? 0.86 : 0.55;
     const useSide = Math.random() < sideBias;
     const left = Math.random() < 0.5;
     let x;
@@ -498,6 +498,10 @@
       y = rand(0.05, 0.15) * H;
     } else if (mode === 'letter') {
       y = useSide ? rand(0.18, 0.36) * H : rand(0.14, 0.26) * H;
+    } else if (mode === 'flowers') {
+      // Keep the bouquet the star: blooms drift to the sides or above it.
+      if (compact) y = rand(0.05, 0.16) * H;
+      else y = useSide ? rand(0.16, 0.38) * H : rand(0.1, 0.22) * H;
     } else if (mode === 'moment') {
       if (compact) y = rand(0.06, 0.2) * H; // above the album on phones
       else if (!useSide) y = rand(0.12, 0.25) * H;
@@ -513,6 +517,7 @@
   function autoInterval() {
     const compact = W < 700;
     if (mode === 'letter') return compact ? rand(1.7, 2.8) : rand(1.25, 2.15);
+    if (mode === 'flowers') return compact ? rand(1.5, 2.4) : rand(1.1, 1.9);
     if (mode === 'moment') return compact ? rand(0.85, 1.5) : rand(0.65, 1.25);
     return compact ? rand(0.7, 1.3) : rand(0.5, 1.05);
   }
@@ -560,7 +565,7 @@
     nextLaunchAt = clock + autoInterval();
 
     // Every few seconds a little volley answers the solo shells.
-    if (mode !== 'letter' && clock >= nextVolleyAt) {
+    if (mode !== 'letter' && mode !== 'flowers' && clock >= nextVolleyAt) {
       nextVolleyAt = clock + rand(6.5, 10.5);
       const extras = ['heart', 'palm', 'crossette', 'doubleRing', 'kamuro', 'pinwheel', 'strobe'];
       const count = mode === 'wish' ? (Math.random() < 0.55 ? 3 : 2) : Math.random() < 0.35 ? 2 : 1;
@@ -740,7 +745,7 @@
 
     /* Auto-launch a new firework every little while */
     if (clock >= nextLaunchAt) {
-      const limit = mode === 'letter' ? (W < 700 ? 1 : 2) : W < 700 ? 3 : 6;
+      const limit = mode === 'letter' || mode === 'flowers' ? (W < 700 ? 1 : 2) : W < 700 ? 3 : 6;
       if (rockets.length < limit) launchAuto();
       else nextLaunchAt = clock + rand(0.3, 0.6);
     }

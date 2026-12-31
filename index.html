@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <title>Happy New Year, My Love ✦ A Little Love Note</title>
-  <meta name="description" content="A little New Year wish, a turnable album of our favourite photos, and a letter from my heart to yours.">
+  <meta name="description" content="A little New Year wish, a turnable album of our favourite photos, a letter from my heart to yours, and a bouquet of flowers.">
   <meta name="theme-color" content="#0a0718">
   <meta name="color-scheme" content="dark">
   <meta property="og:title" content="Happy New Year, My Love ✦">
@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/finale.css">
   <link rel="stylesheet" href="css/letter.css">
+  <link rel="stylesheet" href="css/bouquet.css">
   <script>document.documentElement.classList.add('js', 'is-gated');</script>
 </head>
 <body>
@@ -93,16 +94,17 @@
 
     <nav class="nav" aria-label="Chapters">
       <a class="nav__link is-active" href="#wish" data-nav="wish">
-        <span class="nav__num">01</span><span class="nav__label">The Wish</span>
+        <span class="nav__num">01</span><span class="nav__label">Wish</span>
       </a>
       <a class="nav__link" href="#moment" data-nav="moment">
-        <span class="nav__num">02</span><span class="nav__label">Our Album</span>
+        <span class="nav__num">02</span><span class="nav__label">Album</span>
       </a>
       <a class="nav__link" href="#letter" data-nav="letter">
-        <span class="nav__num">03</span><span class="nav__label">My Letter</span>
+        <span class="nav__num">03</span><span class="nav__label">Letter</span>
       </a>
-      <a class="nav__link" href="#lantern" data-nav="lantern"><span class="nav__num">04</span><span class="nav__label">Lantern</span></a>
-      <a class="nav__link" href="#finale" data-nav="finale"><span class="nav__num">05</span><span class="nav__label">Finale</span></a>
+      <a class="nav__link" href="#flowers" data-nav="flowers"><span class="nav__num">04</span><span class="nav__label">Bouquet</span></a>
+      <a class="nav__link" href="#lantern" data-nav="lantern"><span class="nav__num">05</span><span class="nav__label">Lantern</span></a>
+      <a class="nav__link" href="#finale" data-nav="finale"><span class="nav__num">06</span><span class="nav__label">Finale</span></a>
     </nav>
 
     <button class="sound" id="soundToggle" type="button" aria-pressed="false" aria-label="Play background music">
@@ -162,7 +164,7 @@
         </div>
 
         <p class="hero__hint reveal" style="--delay: .74s;">
-          <span>Five little chapters</span>
+          <span>Six little chapters</span>
           <i aria-hidden="true"></i>
           <span>written just for you</span>
         </p>
@@ -318,12 +320,504 @@
           <svg class="btn__icon btn__icon--up" aria-hidden="true"><use href="#icon-arrow"></use></svg>
           <span>Read it again</span>
         </a>
-        <a class="btn btn--gold btn--small" href="#lantern"><span>Light a lantern</span></a>
+        <a class="btn btn--gold btn--small" href="#flowers"><span>A bouquet for you</span></a>
         <p class="site-footer__line">
           Made with all my love <svg aria-hidden="true"><use href="#icon-heart"></use></svg>
           <span data-bind="footer">Happy New Year 2027</span>
         </p>
       </footer>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER 04 — FLOWERS
+         A hand-tied bouquet of pink roses, blue blossoms, white and
+         yellow daisies and fresh greenery. Tap it for a petal shower.
+         ============================================================ -->
+    <section class="chapter chapter--flowers" id="flowers" data-chapter="flowers" aria-labelledby="flowersTitle">
+      <div class="flowers">
+        <header class="flowers__head">
+          <p class="eyebrow reveal">
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            <span>Chapter Four · Just for you</span>
+            <span class="eyebrow__line" aria-hidden="true"></span>
+          </p>
+          <h2 class="chapter__title reveal reveal--zoom" id="flowersTitle" style="--delay: .08s;">
+            A bouquet, <em>just for you.</em>
+          </h2>
+        </header>
+
+        <div class="bouquet-stage reveal reveal--zoom" style="--delay: .16s;">
+          <span class="bouquet-glow" aria-hidden="true"></span>
+          <button class="bouquet" id="bouquetArt" type="button" aria-label="Shake the bouquet of pink roses, blue flowers, white and yellow daisies, and greenery for a little petal shower">
+            <svg class="bouquet__art" viewBox="0 0 560 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bouquetArtTitle bouquetArtDesc">
+                          <title id="bouquetArtTitle">A hand-tied bouquet of pink roses, blue flowers, white and yellow daisies, and fresh green leaves</title>
+                          <desc id="bouquetArtDesc">Three soft pink roses nestled among three blue blossoms, two white daisies and two golden yellow daisies, framed with eucalyptus and green leaves, wrapped in blush paper and tied with a pink satin bow and a little tag that reads “for you”.</desc>
+              <defs>
+                <!-- ===== Foliage ===== -->
+                <linearGradient id="gLeaf" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#a9dba4"/>
+                  <stop offset=".48" stop-color="#5aa77b"/>
+                  <stop offset="1" stop-color="#27634c"/>
+                </linearGradient>
+                <linearGradient id="gLeafDark" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#7bc79c"/>
+                  <stop offset=".5" stop-color="#398262"/>
+                  <stop offset="1" stop-color="#184536"/>
+                </linearGradient>
+                <linearGradient id="gEuc" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#c9e8c0"/>
+                  <stop offset=".5" stop-color="#80c09c"/>
+                  <stop offset="1" stop-color="#3a8167"/>
+                </linearGradient>
+                <linearGradient id="gEucDark" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#9fd0b0"/>
+                  <stop offset=".55" stop-color="#4f9578"/>
+                  <stop offset="1" stop-color="#255848"/>
+                </linearGradient>
+
+                <path id="leafShape" d="M 0 0 C -20 -18 -24 -56 4 -98 C 26 -58 18 -18 0 0 Z"/>
+                <g id="leafVeins" fill="none" stroke="#e2f4dd" stroke-linecap="round">
+                  <path d="M 0 -6 C 0 -32 1 -62 3 -88" stroke-opacity=".45" stroke-width="1.7"/>
+                  <path d="M 0 -24 C -5 -32 -10 -40 -12 -49 M 0 -24 C 5 -32 10 -40 12 -49 M 1 -42 C -3 -49 -7 -55 -8 -61 M 1 -42 C 5 -49 9 -55 10 -61 M 1 -60 C -2 -65 -5 -70 -5 -75 M 1 -60 C 4 -65 7 -70 8 -75" stroke-opacity=".28" stroke-width="1.2"/>
+                </g>
+                <g id="leaf"><use href="#leafShape" fill="url(#gLeaf)"/><use href="#leafVeins"/></g>
+                <g id="leafDark"><use href="#leafShape" fill="url(#gLeafDark)"/><use href="#leafVeins"/></g>
+
+                <g id="euc">
+                  <path d="M 0 0 C -2 -40 -8 -78 -22 -118" fill="none" stroke="#5b9b7a" stroke-width="2.6" stroke-linecap="round"/>
+                  <g fill="url(#gEuc)">
+                    <ellipse cx="-14" cy="-30" rx="11" ry="17" transform="rotate(-38 -14 -30)"/>
+                    <ellipse cx="10" cy="-42" rx="11" ry="17" transform="rotate(34 10 -42)"/>
+                    <ellipse cx="-22" cy="-58" rx="11" ry="18" transform="rotate(-40 -22 -58)"/>
+                    <ellipse cx="0" cy="-70" rx="11" ry="18" transform="rotate(30 0 -70)"/>
+                    <ellipse cx="-34" cy="-86" rx="10" ry="17" transform="rotate(-42 -34 -86)"/>
+                    <ellipse cx="-12" cy="-100" rx="10" ry="17" transform="rotate(26 -12 -100)"/>
+                    <ellipse cx="-42" cy="-112" rx="9" ry="15" transform="rotate(-44 -42 -112)"/>
+                    <ellipse cx="-26" cy="-126" rx="8" ry="14" transform="rotate(24 -26 -126)"/>
+                  </g>
+                </g>
+                <g id="eucDark">
+                  <use href="#euc" style="filter:brightness(.82) saturate(.9)"/>
+                </g>
+
+                <!-- ===== Daisies ===== -->
+                <linearGradient id="gPetWhite" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffffff"/>
+                  <stop offset=".55" stop-color="#fff8ee"/>
+                  <stop offset="1" stop-color="#eccfc4"/>
+                </linearGradient>
+                <linearGradient id="gPetWhiteBack" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f8efe6"/>
+                  <stop offset=".6" stop-color="#f2dfd2"/>
+                  <stop offset="1" stop-color="#d6b2a6"/>
+                </linearGradient>
+                <linearGradient id="gPetYellow" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff6b8"/>
+                  <stop offset=".45" stop-color="#ffd94f"/>
+                  <stop offset="1" stop-color="#f0a11c"/>
+                </linearGradient>
+                <linearGradient id="gPetYellowBack" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffe98c"/>
+                  <stop offset=".55" stop-color="#ffc22e"/>
+                  <stop offset="1" stop-color="#d9860f"/>
+                </linearGradient>
+                <radialGradient id="gCenterGold" cx=".38" cy=".32" r=".75">
+                  <stop offset="0" stop-color="#fff3ad"/>
+                  <stop offset=".45" stop-color="#ffc94d"/>
+                  <stop offset="1" stop-color="#de8618"/>
+                </radialGradient>
+                <radialGradient id="gCenterBrown" cx=".38" cy=".32" r=".78">
+                  <stop offset="0" stop-color="#dd8d30"/>
+                  <stop offset=".55" stop-color="#8f4c12"/>
+                  <stop offset="1" stop-color="#552706"/>
+                </radialGradient>
+
+                <path id="daisyPetal" d="M 0 -9 C 10 -18 14 -40 9.5 -55 C 6.5 -66 -6.5 -66 -9.5 -55 C -14 -40 -10 -18 0 -9 Z"/>
+                <g id="daisyRing">
+                  <use href="#daisyPetal"/>
+                  <use href="#daisyPetal" transform="rotate(22.5)"/>
+                  <use href="#daisyPetal" transform="rotate(45)"/>
+                  <use href="#daisyPetal" transform="rotate(67.5)"/>
+                  <use href="#daisyPetal" transform="rotate(90)"/>
+                  <use href="#daisyPetal" transform="rotate(112.5)"/>
+                  <use href="#daisyPetal" transform="rotate(135)"/>
+                  <use href="#daisyPetal" transform="rotate(157.5)"/>
+                  <use href="#daisyPetal" transform="rotate(180)"/>
+                  <use href="#daisyPetal" transform="rotate(202.5)"/>
+                  <use href="#daisyPetal" transform="rotate(225)"/>
+                  <use href="#daisyPetal" transform="rotate(247.5)"/>
+                  <use href="#daisyPetal" transform="rotate(270)"/>
+                  <use href="#daisyPetal" transform="rotate(292.5)"/>
+                  <use href="#daisyPetal" transform="rotate(315)"/>
+                  <use href="#daisyPetal" transform="rotate(337.5)"/>
+                </g>
+                <path id="daisyVein" d="M 0 -16 C 1.5 -30 1 -44 0 -56" fill="none"/>
+                <g id="daisyVeinRing">
+                  <use href="#daisyVein"/>
+                  <use href="#daisyVein" transform="rotate(22.5)"/>
+                  <use href="#daisyVein" transform="rotate(45)"/>
+                  <use href="#daisyVein" transform="rotate(67.5)"/>
+                  <use href="#daisyVein" transform="rotate(90)"/>
+                  <use href="#daisyVein" transform="rotate(112.5)"/>
+                  <use href="#daisyVein" transform="rotate(135)"/>
+                  <use href="#daisyVein" transform="rotate(157.5)"/>
+                  <use href="#daisyVein" transform="rotate(180)"/>
+                  <use href="#daisyVein" transform="rotate(202.5)"/>
+                  <use href="#daisyVein" transform="rotate(225)"/>
+                  <use href="#daisyVein" transform="rotate(247.5)"/>
+                  <use href="#daisyVein" transform="rotate(270)"/>
+                  <use href="#daisyVein" transform="rotate(292.5)"/>
+                  <use href="#daisyVein" transform="rotate(315)"/>
+                  <use href="#daisyVein" transform="rotate(337.5)"/>
+                </g>
+                <g id="daisy-white">
+                  <g transform="rotate(11.25) scale(.97)">
+                    <g fill="url(#gPetWhiteBack)"><use href="#daisyRing"/></g>
+                  </g>
+                  <g fill="url(#gPetWhite)"><use href="#daisyRing"/></g>
+                  <g fill="none" stroke="#c9a698" stroke-opacity=".42" stroke-width="1.3" stroke-linecap="round"><use href="#daisyVeinRing"/></g>
+                  <circle r="15.5" fill="url(#gCenterGold)"/>
+                  <circle r="11.6" fill="none" stroke="#ad6314" stroke-width="2.6" stroke-dasharray="1.4 3.2" stroke-linecap="round" opacity=".85"/>
+                  <circle r="6.9" fill="none" stroke="#ad6314" stroke-width="2.4" stroke-dasharray="1.2 3" stroke-linecap="round" opacity=".8"/>
+                  <circle r="2.6" fill="#c47a1b"/>
+                </g>
+                <g id="daisy-yellow">
+                  <g transform="rotate(11.25) scale(.97)">
+                    <g fill="url(#gPetYellowBack)"><use href="#daisyRing"/></g>
+                  </g>
+                  <g fill="url(#gPetYellow)"><use href="#daisyRing"/></g>
+                  <g fill="none" stroke="#c9861a" stroke-opacity=".45" stroke-width="1.3" stroke-linecap="round"><use href="#daisyVeinRing"/></g>
+                  <circle r="15" fill="url(#gCenterBrown)"/>
+                  <circle r="11.2" fill="none" stroke="#f4b44e" stroke-width="2.4" stroke-dasharray="1.4 3.2" stroke-linecap="round" opacity=".9"/>
+                  <circle r="6.6" fill="none" stroke="#f4b44e" stroke-width="2.2" stroke-dasharray="1.2 3" stroke-linecap="round" opacity=".85"/>
+                  <circle r="2.4" fill="#ffd071"/>
+                </g>
+
+                <!-- ===== Blue blossoms ===== -->
+                <linearGradient id="gPetalBlue" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#a7cdff"/>
+                  <stop offset=".35" stop-color="#6f9df4"/>
+                  <stop offset=".75" stop-color="#416dd8"/>
+                  <stop offset="1" stop-color="#213e9c"/>
+                </linearGradient>
+                <linearGradient id="gPetalBlueBack" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#739ff2"/>
+                  <stop offset=".55" stop-color="#3f66cc"/>
+                  <stop offset="1" stop-color="#1b3180"/>
+                </linearGradient>
+                <radialGradient id="gBlueCenter" cx=".42" cy=".36" r=".75">
+                  <stop offset="0" stop-color="#4d64c9"/>
+                  <stop offset="1" stop-color="#172059"/>
+                </radialGradient>
+                <path id="bluePetal" d="M 0 -8 C -18 -16 -36 -34 -38 -52 C -40 -68 -24 -78 -10 -70 C -5 -67 -2 -63 0 -58 C 2 -63 5 -67 10 -70 C 24 -78 40 -68 38 -52 C 36 -34 18 -16 0 -8 Z"/>
+                <g id="bluePetalFull">
+                  <use href="#bluePetal"/>
+                  <path d="M 0 -14 C -2 -30 -1 -44 0 -56 M 0 -24 C -8 -33 -13 -42 -16 -52 M 0 -24 C 8 -33 13 -42 16 -52" fill="none" stroke="#d5e6ff" stroke-opacity=".34" stroke-width="1.5" stroke-linecap="round"/>
+                </g>
+                <g id="blueRing">
+                  <use href="#bluePetalFull"/>
+                  <use href="#bluePetalFull" transform="rotate(60)"/>
+                  <use href="#bluePetalFull" transform="rotate(120)"/>
+                  <use href="#bluePetalFull" transform="rotate(180)"/>
+                  <use href="#bluePetalFull" transform="rotate(240)"/>
+                  <use href="#bluePetalFull" transform="rotate(300)"/>
+                </g>
+                <g id="blue-flower">
+                  <g transform="rotate(30) scale(.94)" fill="url(#gPetalBlueBack)"><use href="#blueRing"/></g>
+                  <g fill="url(#gPetalBlue)"><use href="#blueRing"/></g>
+                  <circle r="16" fill="url(#gBlueCenter)"/>
+                  <circle r="15.5" fill="none" stroke="#8098f2" stroke-opacity=".45" stroke-width="1.6"/>
+                  <circle r="11" fill="none" stroke="#ffd87a" stroke-width="5" stroke-linecap="round" stroke-dasharray=".5 3.5" pathLength="40"/>
+                  <circle r="7.2" fill="none" stroke="#f3b54d" stroke-width="3.6" stroke-linecap="round" stroke-dasharray=".4 3.6" pathLength="25" transform="rotate(18)"/>
+                  <circle r="4.4" fill="#1c2766"/>
+                  <circle cx="-1.3" cy="-1.3" r="1.6" fill="#7d92ea"/>
+                </g>
+
+                <!-- small forget-me-not style florets -->
+                <linearGradient id="gPetalBlueLight" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#dfeaff"/>
+                  <stop offset=".5" stop-color="#8fb6ff"/>
+                  <stop offset="1" stop-color="#4a78e6"/>
+                </linearGradient>
+                <path id="smallPetal" d="M 0 -3 C 6 -7 9 -16 5 -22 C 2 -26 -2 -26 -5 -22 C -9 -16 -6 -7 0 -3 Z"/>
+                <g id="floret-blue">
+                  <g fill="url(#gPetalBlueLight)">
+                    <use href="#smallPetal"/>
+                    <use href="#smallPetal" transform="rotate(60)"/>
+                    <use href="#smallPetal" transform="rotate(120)"/>
+                    <use href="#smallPetal" transform="rotate(180)"/>
+                    <use href="#smallPetal" transform="rotate(240)"/>
+                    <use href="#smallPetal" transform="rotate(300)"/>
+                  </g>
+                  <circle r="4.6" fill="#ffd76b"/>
+                  <circle r="2.2" fill="#f0a02e"/>
+                </g>
+                <g id="floret-white">
+                  <g fill="url(#gPetWhite)">
+                    <use href="#smallPetal" transform="rotate(36)"/>
+                    <use href="#smallPetal" transform="rotate(108)"/>
+                    <use href="#smallPetal" transform="rotate(180)"/>
+                    <use href="#smallPetal" transform="rotate(252)"/>
+                    <use href="#smallPetal" transform="rotate(324)"/>
+                  </g>
+                  <circle r="3.4" fill="#ffe6a6"/>
+                  <circle r="1.7" fill="#e8b45a"/>
+                </g>
+
+                <!-- ===== Pink roses ===== -->
+                <linearGradient id="gRoseOuter" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffd6e1"/>
+                  <stop offset=".28" stop-color="#f9a9c2"/>
+                  <stop offset=".66" stop-color="#ea7499"/>
+                  <stop offset="1" stop-color="#c4436f"/>
+                </linearGradient>
+                <linearGradient id="gRoseOuter2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffe0e8"/>
+                  <stop offset=".32" stop-color="#fcb7ca"/>
+                  <stop offset=".7" stop-color="#f183a4"/>
+                  <stop offset="1" stop-color="#cf4f7a"/>
+                </linearGradient>
+                <linearGradient id="gRoseMid" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffe9ef"/>
+                  <stop offset=".38" stop-color="#ffb9cc"/>
+                  <stop offset=".8" stop-color="#ef87a8"/>
+                  <stop offset="1" stop-color="#ce5079"/>
+                </linearGradient>
+                <radialGradient id="gRoseCore" cx=".45" cy=".42" r=".65">
+                  <stop offset="0" stop-color="#b2355e"/>
+                  <stop offset=".55" stop-color="#e26f95"/>
+                  <stop offset="1" stop-color="#ffc4d3"/>
+                </radialGradient>
+
+                <path id="rosePetalOuter" d="M 0 6 C -26 2 -52 -18 -56 -44 C -59 -66 -40 -82 -20 -76 C -10 -73 -3 -66 0 -58 C 3 -66 10 -73 20 -76 C 40 -82 59 -66 56 -44 C 52 -18 26 2 0 6 Z"/>
+                <g id="roseRim">
+                  <path d="M -48 -52 C -40 -70 -22 -77 -8 -69 M 48 -52 C 40 -70 22 -77 8 -69" fill="none" stroke="#fff0f4" stroke-opacity=".62" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M 0 -56 C -2 -38 -1 -18 0 2" fill="none" stroke="#cf5179" stroke-opacity=".3" stroke-width="1.8" stroke-linecap="round"/>
+                </g>
+                <g id="roseRing">
+                  <use href="#rosePetalOuter"/>
+                  <use href="#rosePetalOuter" transform="rotate(72)"/>
+                  <use href="#rosePetalOuter" transform="rotate(144)"/>
+                  <use href="#rosePetalOuter" transform="rotate(216)"/>
+                  <use href="#rosePetalOuter" transform="rotate(288)"/>
+                </g>
+                <g id="roseRimRing">
+                  <use href="#roseRim"/>
+                  <use href="#roseRim" transform="rotate(72)"/>
+                  <use href="#roseRim" transform="rotate(144)"/>
+                  <use href="#roseRim" transform="rotate(216)"/>
+                  <use href="#roseRim" transform="rotate(288)"/>
+                </g>
+                <path id="rosePetalMid" d="M 0 4 C -20 0 -38 -14 -40 -34 C -42 -52 -28 -64 -14 -60 C -7 -58 -2 -52 0 -46 C 2 -52 7 -58 14 -60 C 28 -64 42 -52 40 -34 C 38 -14 20 0 0 4 Z"/>
+                <g id="roseMidRing">
+                  <use href="#rosePetalMid"/>
+                  <use href="#rosePetalMid" transform="rotate(72)"/>
+                  <use href="#rosePetalMid" transform="rotate(144)"/>
+                  <use href="#rosePetalMid" transform="rotate(216)"/>
+                  <use href="#rosePetalMid" transform="rotate(288)"/>
+                </g>
+                <g id="rose">
+                  <g fill="url(#gRoseOuter)"><use href="#roseRing"/></g>
+                  <g fill="none"><use href="#roseRimRing"/></g>
+                  <g transform="rotate(36) scale(.72)">
+                    <g fill="url(#gRoseOuter2)"><use href="#roseRing"/></g>
+                    <g fill="none"><use href="#roseRimRing"/></g>
+                  </g>
+                  <g transform="rotate(18) scale(.5)" fill="url(#gRoseMid)"><use href="#roseMidRing"/></g>
+                  <circle r="15" fill="url(#gRoseCore)"/>
+                  <path d="M -3 7 C -13 4 -19 -6 -14 -15 C -7 -25 9 -24 15 -12 C 21 2 8 15 -8 14 C -22 13 -29 -2 -24 -15" fill="none" stroke="#b23a61" stroke-width="5.5" stroke-linecap="round"/>
+                  <path d="M -5 3 C -12 0 -15 -8 -10 -14 C -4 -20 7 -18 11 -9" fill="none" stroke="#ffd0dc" stroke-opacity=".68" stroke-width="2" stroke-linecap="round"/>
+                </g>
+
+                <!-- ===== Wrapping paper, ribbon, tag ===== -->
+                <linearGradient id="gPaperBack" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#d78c9f"/>
+                  <stop offset="1" stop-color="#7e3f5c"/>
+                </linearGradient>
+                <linearGradient id="gPaperLeft" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fff4ea"/>
+                  <stop offset=".36" stop-color="#fbdad6"/>
+                  <stop offset=".72" stop-color="#efb6bd"/>
+                  <stop offset="1" stop-color="#d893a4"/>
+                </linearGradient>
+                <linearGradient id="gPaperRight" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff0e5"/>
+                  <stop offset=".34" stop-color="#f9d3d0"/>
+                  <stop offset=".7" stop-color="#e9aab5"/>
+                  <stop offset="1" stop-color="#c98297"/>
+                </linearGradient>
+                <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fbe7bd"/>
+                  <stop offset=".5" stop-color="#d3a05e"/>
+                  <stop offset="1" stop-color="#f5d9a3"/>
+                </linearGradient>
+                <linearGradient id="gRibbon" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#b1587a"/>
+                  <stop offset=".18" stop-color="#e79db2"/>
+                  <stop offset=".38" stop-color="#fcd4dc"/>
+                  <stop offset=".58" stop-color="#db86a0"/>
+                  <stop offset=".8" stop-color="#ad5577"/>
+                  <stop offset="1" stop-color="#e8a0b3"/>
+                </linearGradient>
+                <linearGradient id="gRibbonLoop" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ffe0e6"/>
+                  <stop offset=".35" stop-color="#f3a9bd"/>
+                  <stop offset=".7" stop-color="#d27492"/>
+                  <stop offset="1" stop-color="#a84f72"/>
+                </linearGradient>
+                <linearGradient id="gRibbonLoopR" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffe3e8"/>
+                  <stop offset=".35" stop-color="#f5b0c2"/>
+                  <stop offset=".7" stop-color="#d67c99"/>
+                  <stop offset="1" stop-color="#b2587a"/>
+                </linearGradient>
+                <linearGradient id="gRibbonInner" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#9c4568"/>
+                  <stop offset="1" stop-color="#cf7d99"/>
+                </linearGradient>
+                <linearGradient id="gTail" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f6b8c8"/>
+                  <stop offset=".5" stop-color="#dc85a0"/>
+                  <stop offset="1" stop-color="#a84f72"/>
+                </linearGradient>
+                <linearGradient id="gTail2" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f9c6d3"/>
+                  <stop offset=".5" stop-color="#e594ac"/>
+                  <stop offset="1" stop-color="#b45c7d"/>
+                </linearGradient>
+                <radialGradient id="gKnot" cx=".38" cy=".32" r=".8">
+                  <stop offset="0" stop-color="#ffe6eb"/>
+                  <stop offset=".5" stop-color="#e998b0"/>
+                  <stop offset="1" stop-color="#a94e72"/>
+                </radialGradient>
+                <linearGradient id="gTag" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fffaf0"/>
+                  <stop offset="1" stop-color="#f1dfc4"/>
+                </linearGradient>
+              </defs>
+
+              <!-- ground shadow -->
+              <ellipse class="bq-shadow" cx="280" cy="700" rx="150" ry="14" fill="#05030d" opacity=".45"/>
+
+              <!-- ============ 1. BACK FOLIAGE ============ -->
+              <g class="bq-foliage bq-foliage--back">
+                <use href="#euc" transform="translate(238 330) rotate(-24) scale(1.5)"/>
+                <use href="#euc" transform="translate(322 330) rotate(26) scale(1.45)"/>
+                <use href="#euc" transform="translate(216 336) rotate(-66) scale(1.5)"/>
+                <use href="#euc" transform="translate(348 338) rotate(70) scale(1.42)"/>
+                <use href="#leaf" transform="translate(250 182) rotate(-30) scale(1.25)"/>
+                <use href="#leaf" transform="translate(318 180) rotate(28) scale(1.2)"/>
+                <use href="#leafDark" transform="translate(204 228) rotate(-62) scale(1.2)"/>
+                <use href="#leafDark" transform="translate(364 232) rotate(60) scale(1.14)"/>
+                <use href="#leafDark" transform="translate(190 332) rotate(-104) scale(1.25)"/>
+                <use href="#leafDark" transform="translate(374 330) rotate(100) scale(1.2)"/>
+                <use href="#leaf" transform="translate(262 310) rotate(-16) scale(1.22)"/>
+                <use href="#leaf" transform="translate(312 308) rotate(18) scale(1.18)"/>
+              </g>
+
+              <!-- ============ 2. BACK / OUTER FLOWERS ============ -->
+              <g class="bq-flowers bq-flowers--back">
+                <g transform="translate(178 128) rotate(-8) scale(.62)"><g class="bq-flower" style="--d:.10s"><use href="#daisy-white"/></g></g>
+                <g transform="translate(292 112) rotate(14) scale(.60)"><g class="bq-flower" style="--d:.16s"><use href="#daisy-yellow"/></g></g>
+                <g transform="translate(398 138) rotate(-12) scale(.58)"><g class="bq-flower" style="--d:.22s"><use href="#blue-flower"/></g></g>
+                <g transform="translate(118 248) rotate(18) scale(.74)"><g class="bq-flower" style="--d:.26s"><use href="#blue-flower"/></g></g>
+                <g transform="translate(452 228) rotate(-16) scale(.62)"><g class="bq-flower" style="--d:.3s"><use href="#daisy-white"/></g></g>
+                <g transform="translate(448 306) rotate(24) scale(.64)"><g class="bq-flower" style="--d:.34s"><use href="#blue-flower"/></g></g>
+              </g>
+
+              <!-- ============ 3. MAIN ROSES ============ -->
+              <g class="bq-flowers bq-flowers--main">
+                <g transform="translate(245 250) rotate(-14) scale(1.04)"><g class="bq-flower bq-flower--rose" style="--d:.36s"><use href="#rose"/></g></g>
+                <g transform="translate(358 238) rotate(20) scale(.90)"><g class="bq-flower bq-flower--rose" style="--d:.42s"><use href="#rose"/></g></g>
+              </g>
+
+              <!-- ============ 4. WRAPPING PAPER ============ -->
+              <g class="bq-paper">
+                <path d="M 205 356 L 282 340 L 360 362 L 326 610 L 280 680 L 236 606 Z" fill="url(#gPaperBack)"/>
+                <path d="M 100 336 C 158 306 226 322 282 370 C 278 470 266 566 250 648 C 196 556 140 448 100 336 Z" fill="url(#gPaperLeft)"/>
+                <path d="M 460 336 C 402 306 334 322 280 370 C 282 470 294 566 310 648 C 364 556 420 448 460 336 Z" fill="url(#gPaperRight)"/>
+                <path d="M 110 344 C 148 452 198 556 246 634" fill="none" stroke="url(#gGold)" stroke-width="1.6" stroke-opacity=".75" stroke-linecap="round"/>
+                <path d="M 450 344 C 412 452 362 556 314 634" fill="none" stroke="url(#gGold)" stroke-width="1.6" stroke-opacity=".75" stroke-linecap="round"/>
+                <path d="M 270 382 C 268 470 262 560 252 640" fill="none" stroke="#ffffff" stroke-opacity=".32" stroke-width="2" stroke-linecap="round"/>
+                <path d="M 290 382 C 292 470 298 560 308 640" fill="none" stroke="#a75472" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>
+              </g>
+
+              <!-- ============ 5. FRONT FLOWERS & GREENERY ============ -->
+              <g class="bq-foliage bq-foliage--front">
+                <use href="#leaf" transform="translate(128 360) rotate(-106) scale(.92)"/>
+                <use href="#leafDark" transform="translate(438 366) rotate(102) scale(.9)"/>
+                <use href="#leaf" transform="translate(112 388) rotate(-128) scale(.66)"/>
+                <use href="#leafDark" transform="translate(452 392) rotate(126) scale(.62)"/>
+              </g>
+              <g class="bq-flowers bq-flowers--front">
+                <g transform="translate(292 332) rotate(8) scale(.70)"><g class="bq-flower bq-flower--rose" style="--d:.5s"><use href="#rose"/></g></g>
+                <g transform="translate(168 352) rotate(10) scale(.60)"><g class="bq-flower" style="--d:.54s"><use href="#daisy-yellow"/></g></g>
+              </g>
+
+              <!-- little filler blossoms -->
+              <g class="bq-fillers">
+                <g transform="translate(222 168) scale(.66)"><g class="bq-flower" style="--d:.6s"><use href="#floret-blue"/></g></g>
+                <g transform="translate(338 166) scale(.58)"><g class="bq-flower" style="--d:.64s"><use href="#floret-white"/></g></g>
+                <g transform="translate(430 186) scale(.56)"><g class="bq-flower" style="--d:.66s"><use href="#floret-blue"/></g></g>
+                <g transform="translate(86 214) scale(.56)"><g class="bq-flower" style="--d:.68s"><use href="#floret-white"/></g></g>
+                <g transform="translate(506 300) scale(.54)"><g class="bq-flower" style="--d:.7s"><use href="#floret-white"/></g></g>
+                <g transform="translate(86 296) scale(.6)"><g class="bq-flower" style="--d:.72s"><use href="#floret-blue"/></g></g>
+                <g transform="translate(150 404) scale(.56)"><g class="bq-flower" style="--d:.74s"><use href="#floret-white"/></g></g>
+                <g transform="translate(408 396) scale(.6)"><g class="bq-flower" style="--d:.76s"><use href="#floret-blue"/></g></g>
+              </g>
+
+              <!-- ============ 6. RIBBON ============ -->
+              <g class="bq-ribbon">
+                <path d="M 284 590 C 300 618 318 646 340 678 L 312 686 C 298 652 286 620 274 592 Z" fill="url(#gTail2)"/>
+                <path d="M 270 588 C 256 618 244 648 226 686 L 256 678 C 264 646 276 616 286 592 Z" fill="url(#gTail)"/>
+                <path d="M 264 614 C 254 638 244 660 234 678 M 300 614 C 312 638 324 660 336 674" fill="none" stroke="#fff0f3" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+                <path d="M 206 548 Q 280 574 354 548 L 347 584 Q 280 610 213 584 Z" fill="url(#gRibbon)"/>
+                <path d="M 206 548 Q 280 574 354 548 M 213 584 Q 280 610 347 584" fill="none" stroke="#f9dfa9" stroke-opacity=".8" stroke-width="1.4"/>
+                <!-- loops -->
+                <path d="M 278 575 C 258 546 214 522 190 540 C 170 556 182 592 214 596 C 238 598 262 590 280 583 Z" fill="url(#gRibbonLoop)"/>
+                <path d="M 268 576 C 250 556 220 542 204 552 C 192 562 200 582 222 586 C 238 588 256 584 272 580 Z" fill="url(#gRibbonInner)"/>
+                <path d="M 262 560 C 242 544 214 534 198 546" fill="none" stroke="#ffe7ec" stroke-opacity=".65" stroke-width="3" stroke-linecap="round"/>
+                <path d="M 282 575 C 302 546 346 522 370 540 C 390 556 378 592 346 596 C 322 598 298 590 280 583 Z" fill="url(#gRibbonLoopR)"/>
+                <path d="M 292 576 C 310 556 340 542 356 552 C 368 562 360 582 338 586 C 322 588 304 584 288 580 Z" fill="url(#gRibbonInner)"/>
+                <path d="M 298 560 C 318 544 346 534 362 546" fill="none" stroke="#ffe7ec" stroke-opacity=".65" stroke-width="3" stroke-linecap="round"/>
+                <path d="M 266 565 Q 280 557 294 565 Q 299 578 292 591 Q 280 597 268 591 Q 261 578 266 565 Z" fill="url(#gKnot)"/>
+                <path d="M 271 569 Q 280 564 289 569" fill="none" stroke="#ffe9ee" stroke-opacity=".7" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+
+              <!-- little gift tag -->
+              <g class="bq-tag">
+                <path d="M 296 580 C 314 600 334 618 350 632" fill="none" stroke="url(#gGold)" stroke-width="1.8" stroke-linecap="round"/>
+                <g transform="translate(342 608) rotate(12)">
+                  <rect x="0" y="0" width="86" height="48" rx="7" fill="url(#gTag)" stroke="#d9ad6c" stroke-width="1.5"/>
+                  <rect x="4" y="4" width="78" height="40" rx="4" fill="none" stroke="#d9ad6c" stroke-opacity=".55" stroke-width="1"/>
+                  <circle cx="13" cy="24" r="3.4" fill="#8e3d59"/>
+                  <text x="51" y="32" text-anchor="middle" font-family="'Great Vibes','Segoe Script',cursive" font-size="24" fill="#8c3250">for you</text>
+                </g>
+              </g>
+            </svg>
+            <span class="bouquet__petals" id="bouquetPetals" aria-hidden="true"></span>
+          </button>
+          <p class="flowers__hint" aria-hidden="true">
+            <svg><use href="#icon-sparkle"></use></svg>
+            <span>Tap the bouquet for a petal shower</span>
+            <svg><use href="#icon-sparkle"></use></svg>
+          </p>
+        </div>
+
+        <div class="flowers__note reveal reveal--blur" style="--delay: .28s;">
+          <span class="moment__note-mark" aria-hidden="true"><i></i><svg><use href="#icon-sparkle"></use></svg><i></i></span>
+          <p>
+            <em class="flowers__name" data-bind="to">Taraaa</em> — pink roses because you love them, blue is your favorite color, daisies for every bright ordinary day. I’d pick them all for you, again and again.
+          </p>
+        </div>
+
+        <div class="flowers__actions reveal" style="--delay: .38s;">
+          <a class="btn btn--ghost" href="#lantern" data-scroll>
+            <span>Let’s light a lantern</span>
+            <svg class="btn__icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+          </a>
+        </div>
+      </div>
     </section>
     <section class="chapter chapter--sky" id="lantern" data-chapter="lantern" aria-label="Sky lantern">
       <h2 class="chapter__title">Send a <em>little wish.</em></h2>
@@ -353,8 +847,9 @@
     <a class="mobile-nav__link is-active" href="#wish" data-nav="wish"><span>01</span>Wish</a>
     <a class="mobile-nav__link" href="#moment" data-nav="moment"><span>02</span>Us</a>
     <a class="mobile-nav__link" href="#letter" data-nav="letter"><span>03</span>Letter</a>
-    <a class="mobile-nav__link" href="#lantern" data-nav="lantern"><span>04</span>Sky</a>
-    <a class="mobile-nav__link" href="#finale" data-nav="finale"><span>05</span>End</a>
+    <a class="mobile-nav__link" href="#flowers" data-nav="flowers"><span>04</span>Flowers</a>
+    <a class="mobile-nav__link" href="#lantern" data-nav="lantern"><span>05</span>Sky</a>
+    <a class="mobile-nav__link" href="#finale" data-nav="finale"><span>06</span>End</a>
   </nav>
 
   <noscript>
@@ -373,5 +868,6 @@
   <script src="js/lanterns.js" defer></script>
   <script src="js/finale.js" defer></script>
   <script src="js/letter.js" defer></script>
+  <script src="js/bouquet.js" defer></script>
 </body>
 </html>

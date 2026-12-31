@@ -55,7 +55,7 @@
   if (metaDescription) {
     metaDescription.setAttribute(
       'content',
-      `A New Year wish for ${to}: a little wish, a turnable album of our favourite photos, and a letter from my heart to yours.`
+      `A New Year wish for ${to}: a little wish, a turnable album of our favourite photos, a letter from my heart to yours, and a bouquet of flowers.`
     );
   }
 
