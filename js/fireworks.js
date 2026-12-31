@@ -10,7 +10,7 @@
 
   const canvas = document.getElementById('fireworks');
   if (!canvas) return;
-  const ctx = canvas.getContext('2d', { alpha: true });
+  const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
   if (!ctx) return;
 
   const TAU = Math.PI * 2;
@@ -662,6 +662,8 @@
     }
     alpha *= alphaScale === undefined ? 1 : alphaScale;
     if (alpha <= 0.01) return;
+    // Off-screen sparks are invisible; skip drawing them but keep simulating.
+    if (p.x < -40 || p.x > W + 40 || p.y < -40 || p.y > H + 40) return;
 
     ctx.globalAlpha = alpha;
     ctx.strokeStyle = p.color;
@@ -732,11 +734,11 @@
     clock += dt;
 
     // If the device is struggling with all this sparkle, quietly lighten the load.
-    frameAvg = frameAvg * 0.95 + Math.min(rawDt, 0.12) * 0.05;
+    frameAvg = frameAvg * 0.94 + Math.min(rawDt, 0.12) * 0.06;
     slowTime += dt;
-    if (slowTime > 2.5) {
+    if (slowTime > 1.2) {
       slowTime = 0;
-      if (frameAvg > 0.03 && quality > 0.5) {
+      if (frameAvg > 0.024 && quality > 0.5) {
         quality = Math.max(0.5, quality * 0.84);
         maxParticles = Math.max(900, Math.round(maxParticles * 0.82));
         if (particles.length > maxParticles) particles.splice(0, particles.length - maxParticles);

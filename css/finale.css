@@ -29,9 +29,11 @@ body[data-chapter="finale"] .lantern { visibility: hidden; }
 .chapter--sky canvas, .chapter--finale canvas { contain: strict; }
 .sk-hero { box-shadow: 0 0 22px #ffa660; }
 /* Anti-lag: drop live blurs */
-.site-header, .site-header.is-scrolled, .mobile-nav, .sound { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.site-header, .site-header.is-scrolled, .mobile-nav, .sound, .btn--ghost, .album__arrow { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 .hero__halo, .sky__aurora { filter: none !important; }
 .js .reveal, .js .reveal--script, .hero__ch { filter: none !important; }
 @media (max-width: 759px) { .sky__grain { display: none; } }
+/* Off-screen chapters keep their look but stop burning frames */
+.chapter.is-idle *, .chapter.is-idle *::before, .chapter.is-idle *::after { animation-play-state: paused !important; }
 .fn-hue {display: none !important; min-height: 44px; padding: 0 18px; border-radius: 30px; border: 1px solid #eec48e66; background: #140b28cc; color: #ffe2b0; font: 500 .75rem var(--font-sans); }
 .chapter--finale.is-show > .chapter__title, .chapter--finale.is-show > .sk-clock, .chapter--finale.is-show > button { opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }

@@ -220,6 +220,15 @@
   else startReveals();
 
   if ('IntersectionObserver' in window) {
+    // Pause decorative CSS animations in chapters that are off screen.
+    const idleObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => entry.target.classList.toggle('is-idle', !entry.isIntersecting));
+      },
+      { rootMargin: '120px 0px' }
+    );
+    sections.forEach((section) => idleObserver.observe(section));
+
     // Whichever chapter is crossing the middle of the screen is the "current" one.
     const activeObserver = new IntersectionObserver(
       (entries) => {

@@ -10,7 +10,7 @@
     minGap: 2.2,              // gap in a lane, in lantern heights
     holdSeconds: 1.8,
     maxChars: 26, maxWords: 3,
-    riseSeconds: 0.4,         // time the finale rocket takes from ground to sky
+    riseSeconds: 1.4,         // user-defined launch time: seconds the firework takes to reach the sky before exploding (bigger = slower launch)
     defaultMessage: 'love always',
     names: ['Happy\nNew Year\n2027', 'Niruuu✨', 'Dhruva\n  &\n  Taraaa', 'Rupaaa\n  &\n  Neel', 'Ananya\n  &\n  Ayan'],
     audio: { master: 0.8, music: 1 },
@@ -285,7 +285,7 @@
       X[i] = cx; Y[i] = cy; VX[i] = Math.cos(a) * v; VY[i] = Math.sin(a) * v;
     }
     age = 0;
-    whoosh(0.8);
+    whoosh(1.5);
   }
   function stopShow() { counting = false; $('#finale').classList.remove('is-show'); run++; index = -1; queue.length = 0; SL.fill(0); flare = 0; count.textContent = ''; start.hidden = false; }
   const show = stage($('#finale'), $('#fnCanvas'), (c, dt, s) => {

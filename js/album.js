@@ -28,6 +28,7 @@
 
   const MAX_PHOTOS = 10;
   const FALLBACK_PHOTO = 'assets/us-placeholder.svg';
+  const BLANK_PHOTO = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   const TILTS = [-1.1, 0.9, -0.6, 1.2, -0.8, 0.7, -1.3, 0.6, -0.9, 1.1];
   const flipLock = () => (reduceMotion.matches ? 40 : 880);
   const pad = (n) => String(n).padStart(2, '0');
@@ -86,6 +87,7 @@
   let lastSwipeAt = -1000;
   let dragStart = null;
   let celebrateSide = 0; // toggles 0/1 before each call, so the first page turn blooms on the right
+  let near = false; // true once the album is close to the screen, so photos may load
 
   /* ---------- Markup builders ---------- */
   function coverMarkup() {
@@ -120,7 +122,7 @@
         <figure class="album-photo" style="--tilt: ${tilt}deg;">
           <div class="album-photo__print">
             <div class="album-photo__frame">
-              <img src="${esc(side.src)}" alt="${esc(alt)}" loading="${num <= 2 ? 'eager' : 'lazy'}" decoding="async" draggable="false" data-album-img>
+              <img src="${BLANK_PHOTO}" data-src="${esc(side.src)}" alt="${esc(alt)}" loading="lazy" decoding="async" draggable="false" data-album-img>
               <span class="album-photo__sheen" aria-hidden="true"></span>
             </div>
             <div class="album-photo__text">${date}${caption}</div>
@@ -216,15 +218,63 @@
       front: Number(el.dataset.front),
       back: el.dataset.back === '' ? null : Number(el.dataset.back),
     }));
+  }
 
-    // If a photo ever fails to load, show the illustrated placeholder instead.
-    book.querySelectorAll('img[data-album-img]').forEach((img) => {
-      img.addEventListener('error', () => {
-        if (img.dataset.fallbackApplied) return;
-        img.dataset.fallbackApplied = 'true';
-        img.src = FALLBACK_PHOTO;
-      });
-    });
+  /* ---------- Lazy photo loading ----------
+     Photos start as a blank pixel and are only fetched/decoded once the album
+     is near the screen — plus a couple of pages ahead, so turns stay smooth. */
+  function loadPhoto(img) {
+    const src = img.dataset.src;
+    if (!src) return;
+    delete img.dataset.src;
+    img.addEventListener('error', () => {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = 'true';
+      img.src = FALLBACK_PHOTO;
+    }, { once: true });
+    img.src = src;
+    if (typeof img.decode === 'function') img.decode().catch(() => {});
+  }
+
+  function preparePhoto(sideIndex) {
+    const side = sides[sideIndex];
+    if (!side || side.type !== 'photo') return;
+    const face = book.querySelector(`.album__face[data-side="${sideIndex}"]`);
+    const img = face && face.querySelector('img[data-src]');
+    if (img) loadPhoto(img);
+  }
+
+  function warmPhotos() {
+    if (!near) return;
+    const visible = visibleSides();
+    const first = Math.max(0, ...visible);
+    [...visible, first + 1, first + 2, first + 3].forEach(preparePhoto);
+  }
+
+  function startLoadingPhotos() {
+    if (near) return;
+    near = true;
+    warmPhotos();
+  }
+
+  const albumChapter = root.closest('.chapter') || root;
+  function watchAlbum() {
+    if (!('IntersectionObserver' in window)) {
+      startLoadingPhotos();
+      return;
+    }
+    const watcher = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      watcher.disconnect();
+      startLoadingPhotos();
+    }, { rootMargin: '500px 0px' });
+    watcher.observe(albumChapter);
+  }
+  // Wait for the entry gate so the first screen loads without photo traffic.
+  if (document.documentElement.classList.contains('is-gated')) {
+    window.addEventListener('gate:open', watchAlbum, { once: true });
+  } else {
+    watchAlbum();
   }
 
   /* ---------- What is on show right now? ---------- */
@@ -310,6 +360,7 @@
 
     updateChrome();
     updateFaces();
+    warmPhotos();
   }
 
   /* ---------- Turning pages ---------- */
