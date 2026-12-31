@@ -3862,3 +3862,15 @@ body[data-chapter="letter"] #fireworks {
   .lantern { bottom: var(--rest); animation: none; transform: scale(var(--scale)); }
   .lantern__body { animation: none; }
 }
+
+/* Warm moon */
+.sky__moon {
+  position: absolute; top: 12%; right: 8%;
+  width: clamp(72px, 14vmin, 130px); aspect-ratio: 1; border-radius: 50%;
+  background:
+    radial-gradient(circle at 62% 38%, rgba(190, 112, 45, .35) 0 9%, transparent 12%),
+    radial-gradient(circle at 40% 66%, rgba(190, 112, 45, .28) 0 12%, transparent 16%),
+    radial-gradient(circle at 70% 68%, rgba(190, 112, 45, .25) 0 6%, transparent 9%),
+    radial-gradient(circle at 36% 32%, #fff3d1, #ffd48a 55%, #e9a552);
+  box-shadow: 0 0 25px 6px rgba(255, 196, 112, .55), 0 0 80px 30px rgba(255, 160, 80, .25);
+}

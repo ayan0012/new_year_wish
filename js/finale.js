@@ -10,6 +10,8 @@
     minGap: 2.2,              // gap in a lane, in lantern heights
     holdSeconds: 1.8,
     maxChars: 26, maxWords: 3,
+    rocketSpacing: 38,        // pixels between the three rockets (bigger = farther apart)
+    rocketDrop: 60,           // pixels the left and right rockets stop below the middle one
     riseSeconds: 1.4,         // user-defined launch time: seconds the firework takes to reach the sky before exploding (bigger = slower launch)
     defaultMessage: 'love always',
     names: ['Happy\nNew Year\n2027', 'Niruuu✨', 'Dhruva\n  &\n  Taraaa', 'Rupaaa\n  &\n  Neel', 'Ananya\n  &\n  Ayan'],
@@ -305,15 +307,14 @@
       for (let i = 0; i < 8; i++) {
         c.globalAlpha = 1 - i / 8;
         c.drawImage(dots[0], cx - 7, s.h - (s.h - cy) * q + i * 9 - 7, 14, 14);
-        // two more rockets, left and right, launched together with the middle one
-        for (const side of [0.2, 0.8]) c.drawImage(dots[0], s.w * side - 7, s.h - (s.h - s.h * 0.74) * q + i * 9 - 7, 14, 14);
+        // two more rockets close beside the middle one, launched and bursting together
+        for (const side of [-1, 1]) c.drawImage(dots[0], cx + side * CONFIG.rocketSpacing - 7, s.h - (s.h - cy - CONFIG.rocketDrop) * q + i * 9 - 7, 14, 14);
       }
     } else {
       c.globalCompositeOperation = 'lighter';
       if (age - dt < CONFIG.riseSeconds) {
         boom(1);
-        // the side rockets burst below the text, so it stays readable
-        [0.2, 0.8].forEach((side, k) => queue.push({ wait: 0, x: s.w * side, y: s.h * 0.74, n: phone() ? 80 : 160, colour: k + 1, size: 0.6 }));
+        [-1, 1].forEach((side) => queue.push({ wait: 0, x: cx + side * CONFIG.rocketSpacing, y: cy + CONFIG.rocketDrop, n: phone() ? 56 : 110, colour: side + 1, size: 0.6 }));
       }
       const t = age - CONFIG.riseSeconds, stride = fps < 30 ? 3 : fps < 45 ? 2 : 1;
       const drag = Math.pow(0.96, dt * 60), sparks = Math.max(0, 1 - t / 2.4);
