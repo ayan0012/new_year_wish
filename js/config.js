@@ -54,7 +54,7 @@ window.LOVE_CONFIG = {
       { src: "assets/album/1.jpeg", caption: "Where it all began", date: "17 Nov, 2026, The Luckiest day" },
       { src: "assets/album/2.jpeg", caption: "My favourite is your cheeks", date: "Ahhh...I want to pull your cheeks!" },
       { src: "assets/album/3.jpeg", caption: "You, making everything brighter", date: "Admiring you alot!" },
-      { src: "assets/album/4.jpeg", caption: "Look we are so cute together", date: "Love, Life, Memories" },
+      { src: "assets/album/4.jpeg", caption: "Look we are so cute together", date: "Life, Love, Memories" },
       { src: "assets/album/5.jpeg", caption: "One of the best days", date: "It was Christmas & Golden Jubilee" },
       { src: "assets/album/6.jpeg", caption: "Look how we are smiling!", date: "Another day of Golden Jubilee" },
       { src: "assets/album/7.jpeg", caption: "btw we are looking good here", date: "It was cold so you got a shawl for me" },
