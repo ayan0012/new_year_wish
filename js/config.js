@@ -15,7 +15,7 @@ window.LOVE_CONFIG = {
 
   /* Who this little website is for. Appears in the header, tab title,
      and the letter's greeting ("My dearest love,"). */
-  to: "My Love",
+  to: "Taraaa",
 
   /* Your name. It appears under "Forever yours," in the letter.
      Leave it empty ("") and it will read "with all my heart" instead. */
@@ -23,7 +23,7 @@ window.LOVE_CONFIG = {
 
   /* The year on the page. "auto" picks the upcoming New Year
      (December 2026 → 2027, January 2027 → 2027). */
-  year: "auto",
+  year: "2027",
 
   /* ------------------------------------------------------------
      CHAPTER TWO · OUR PHOTO ALBUM
