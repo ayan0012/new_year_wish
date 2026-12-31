@@ -65,6 +65,7 @@
   let nextLaunchAt = 0.3;
   let nextVolleyAt = 6;
   let launchIndex = 0;
+  let lastBoom = 0;
   let burstCount = 0;
   let lastDustAt = 0;
   let resizeTimer = 0;
@@ -441,7 +442,11 @@
       maxLife: 0.45,
     });
     buildBurst(particles, x, y, rocket.kind, rocket.palette, scale);
-    if (window.SFX) window.SFX.boom(Math.min(1, 0.05 * scale));
+    // boom.mp3 for the background fireworks. 0.6 is the loudness (0 to 1). The finale has its own sounds.
+    if (window.SFX && document.body.dataset.chapter !== 'finale' && performance.now() - lastBoom > 400) {
+      lastBoom = performance.now();
+      window.SFX.boom(0.6);
+    }
   }
 
   /* ---------- Launching ---------- */
@@ -467,7 +472,6 @@
 
   function launchOne(kind, palette, target, duration, scale) {
     rockets.push(makeRocket(target.x, target.y, duration, kind, palette || pickPalette(kind), scale));
-    if (window.SFX) window.SFX.launch(0.5);
   }
 
   function autoTarget() {
@@ -913,7 +917,7 @@
   }
 
   window.addEventListener('click', (event) => {
-    if (event.button !== 0 || document.documentElement.classList.contains('is-gated')) return;
+    if (event.button !== 0) return;
     if (isInteractive(event.target)) return;
     launchAt(event.clientX, event.clientY);
   });
@@ -921,7 +925,6 @@
   window.addEventListener(
     'pointermove',
     (event) => {
-      if (document.documentElement.classList.contains('is-gated')) return;
       if (event.pointerType === 'touch' || reduced || coarseQuery.matches) return;
       const now = performance.now();
       if (now - lastDustAt < 55) return;

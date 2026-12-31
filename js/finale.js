@@ -2,8 +2,7 @@
 (() => {
   'use strict';
   const CONFIG = {
-    targetDate: null,                 // null = next 1 January, local time. Test: '2026-12-30T23:59:00'
-    // targetDate: '2026-12-31T11:55:00',         // null = next 1 January, local time. Test: '2026-12-30T23:59:00'
+    targetDate: null,         // null = next 1 January, local time. Test: '2026-12-30T23:59:00'
     greetingSize:1.35,
     previewFrom: 10,
     maxLanterns: 24, 
@@ -11,8 +10,9 @@
     minGap: 2.2,              // gap in a lane, in lantern heights
     holdSeconds: 1.8,
     maxChars: 26, maxWords: 3,
+    riseSeconds: 1.6,         // time the finale rocket takes from ground to sky
     defaultMessage: 'love always',
-    names: ['Happy\nNew Year\n2027', 'Niruuu✨', 'Dhruva\n  &\n  Taraaa', 'Neel\n  &\n  Rupaaa', 'Ananya\n  &\n  Ayan'],
+    names: ['Happy\nNew Year\n2027', 'Niruuu✨', 'Dhruva\n  &\n  Taraaa', 'Rupaaa\n  &\n  Neel', 'Ananya\n  &\n  Ayan'],
     audio: { master: 0.8, music: 1 },
     palettes: { gold: [42, 30, 52], cyan: [188, 200, 170], crimson: [350, 8, 335], multi: [45, 190, 340] },
     palette: 'multi',
@@ -300,16 +300,16 @@
     age += dt;
     c.globalCompositeOperation = 'lighter';
     background(c, dt, s);
-    if (age < 0.8) {                       // rocket rising with a short tail
-      const q = 1 - (1 - age / 0.8) ** 2;
+    if (age < CONFIG.riseSeconds) {                       // rocket rising with a short tail
+      const q = 1 - (1 - age / CONFIG.riseSeconds) ** 2;
       for (let i = 0; i < 8; i++) {
         c.globalAlpha = 1 - i / 8;
         c.drawImage(dots[0], cx - 7, s.h - (s.h - cy) * q + i * 9 - 7, 14, 14);
       }
     } else {
       c.globalCompositeOperation = 'lighter';
-      if (age - dt < 0.8) boom(1);
-      const t = age - 0.8, stride = fps < 30 ? 3 : fps < 45 ? 2 : 1;
+      if (age - dt < CONFIG.riseSeconds) boom(1);
+      const t = age - CONFIG.riseSeconds, stride = fps < 30 ? 3 : fps < 45 ? 2 : 1;
       const drag = Math.pow(0.96, dt * 60), sparks = Math.max(0, 1 - t / 2.4);
       for (let i = 0; i < MAX && sparks > 0; i += stride) {
         VX[i] *= drag; VY[i] = VY[i] * drag + 55 * dt;
