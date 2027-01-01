@@ -2,15 +2,15 @@
 (() => {
   'use strict';
   const CONFIG = {
-    targetDate: '2027-01-01T00:50:00',         // null = next 1 January, local time. Test: '2026-12-30T23:59:00'
+    targetDate: null,         // null = next 1 January, local time. Test: '2026-12-30T23:59:00'
     greetingSize:1.35,
-    previewFrom: 10,
+    countFrom: 5,             // the countdown before the fireworks
     maxLanterns: 24, 
     spawnEvery: 1.6,          // seconds between background lanterns
     minGap: 2.2,              // gap in a lane, in lantern heights
     holdSeconds: 1.8,
     maxChars: 26, maxWords: 3,
-    rocketSpacing: 38,        // pixels between the three rockets (bigger = farther apart)
+    rocketSpacing: 36,        // pixels between the three rockets (bigger = farther apart)
     rocketDrop: 60,           // pixels the left and right rockets stop below the middle one
     riseSeconds: 1.4,         // user-defined launch time: seconds the firework takes to reach the sky before exploding (bigger = slower launch)
     defaultMessage: 'love always',
@@ -350,32 +350,20 @@
     if (me !== run) return;
     counting = false; $('#finale').classList.add('is-show'); count.textContent = ''; index = 0; prepare(show);
   }
-  start.addEventListener('click', async () => {
+  // 5, 4, 3, 2, 1 as soon as she arrives, then the fireworks.
+  async function countdown() {
     stopShow(); const me = run; start.hidden = true;
-    for (let i = CONFIG.previewFrom; i > 0; i--) {
+    for (let i = CONFIG.countFrom; i > 0; i--) {
       beat(i); await sleep(1000);
       if (me !== run) return;
     }
     fireworks(me);
-  });
-
-  const preview = new URLSearchParams(location.search).has('preview');
-  const target = preview ? Date.now() + 12000
-    : CONFIG.targetDate ? new Date(CONFIG.targetDate).getTime()
-    : new Date(new Date().getFullYear() + 1, 0, 1).getTime();
-  let shown = -1;
-  const timer = setInterval(async () => {
-    if (document.documentElement.classList.contains('is-gated')) return;
-    const left = Math.max(0, Math.ceil((target - Date.now()) / 1000));
-    if (left === shown) return;
-    shown = left;
-    const two = (n) => String(n).padStart(2, '0');
-    clockEl.textContent = left ? `${Math.floor(left / 86400)}d ${two(Math.floor(left / 3600) % 24)}h ${two(Math.floor(left / 60) % 60)}m ${two(left % 60)}s` : 'Happy New Year!';
-    if (left > 10) return;
-    if (!show.on) $('a[href="#finale"]').click();
-    if (left) { if (index < 0) { start.hidden = true; beat(left); } return; }
-    clearInterval(timer);
-    await sleep(show.on ? 0 : 1500);
-    stopShow(); start.hidden = true; fireworks(run);
-  }, 250);
+  }
+  let here = false;
+  new MutationObserver(() => {
+    const now = document.body.dataset.chapter === 'finale';
+    if (now === here) return;
+    here = now;
+    if (here) countdown(); else stopShow();
+  }).observe(document.body, { attributes: true, attributeFilter: ['data-chapter'] });
 })();

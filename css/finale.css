@@ -37,3 +37,6 @@ body[data-chapter="finale"] .lantern { visibility: hidden; }
 .chapter.is-idle *, .chapter.is-idle *::before, .chapter.is-idle *::after { animation-play-state: paused !important; }
 .fn-hue {display: none !important; min-height: 44px; padding: 0 18px; border-radius: 30px; border: 1px solid #eec48e66; background: #140b28cc; color: #ffe2b0; font: 500 .75rem var(--font-sans); }
 .chapter--finale.is-show > .chapter__title, .chapter--finale.is-show > .sk-clock, .chapter--finale.is-show > button { opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
+
+/* No midnight clock or start button: the 5-second countdown starts by itself */
+#fnClock, #fnStart { display: none !important; }
